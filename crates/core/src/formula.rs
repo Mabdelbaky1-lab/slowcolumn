@@ -402,6 +402,47 @@ pub fn moves(text: &[u8]) -> bool {
     }
 }
 
+/// A formula as Excel shows it. In the file newer functions and the names inside LAMBDA carry a prefix (`_xlfn.MAP`, `_xlpm.x`), `A1#` is written as
+/// `_xlfn.ANCHORARRAY(A1)` and `@` as `_xlfn.SINGLE(...)`. Nobody has ever seen these words in a cell, and whoever pastes them may get #NAME?.
+pub fn shown(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    // For each open bracket: what has to stand in place of the closing one.
+    let mut open: Vec<&str> = Vec::new();
+    let (mut rest, mut inside) = (text, None);
+    while let Some(c) = rest.chars().next() {
+        if inside.is_none() && !out.ends_with(|c: char| c.is_alphanumeric() || c == '_' || c == '.') {
+            if let Some(r) = rest.strip_prefix("_xlfn.ANCHORARRAY(") {
+                open.push("#");
+                rest = r;
+                continue;
+            }
+            if let Some(r) = rest.strip_prefix("_xlfn.SINGLE(") {
+                open.push("");
+                out.push('@');
+                rest = r;
+                continue;
+            }
+            if let Some(r) = ["_xlfn._xlws.", "_xlfn.", "_xlpm.", "_xlws."].iter().find_map(|p| rest.strip_prefix(p)) {
+                rest = r;
+                continue;
+            }
+        }
+        rest = &rest[c.len_utf8()..];
+        match (inside, c) {
+            (Some(q), c) if q == c => inside = None,
+            (None, '"' | '\'') => inside = Some(c),
+            (None, '(') => open.push(")"),
+            (None, ')') => {
+                out.push_str(open.pop().unwrap_or(")"));
+                continue;
+            }
+            _ => {}
+        }
+        out.push(c);
+    }
+    out
+}
+
 /// The same formula, copied from one cell to another one. `None`: a reference would leave the sheet.
 pub fn copied(text: &[u8], from: (u32, u32), to: (u32, u32)) -> Option<Vec<u8>> {
     let mut l = Lexer::new(text, from.0 as i32, from.1 as i32);
@@ -984,6 +1025,19 @@ mod tests {
         assert_eq!(read("LAMBDA(x,x+1)(5)"), "LAMBDA(x,(x + 1))(5)");
         assert_eq!(read("LOG10(5)+XFE1+A1048577"), "((LOG10(5) + XFE1) + A1048577)");
         assert_eq!(read("مبيعات*2"), "(مبيعات * 2)");
+    }
+    #[test]
+    fn as_people_see_it() {
+        for (file, screen) in [
+            ("_xlfn.LET(_xlpm.x,1,_xlpm.x+1)", "LET(x,1,x+1)"),
+            ("SUM(_xlfn._xlws.FILTER(A1:A9,_xlfn.ANCHORARRAY(B1)>(1+2)))", "SUM(FILTER(A1:A9,B1#>(1+2)))"),
+            ("_xlfn.SINGLE(A1:A5)*2", "@A1:A5*2"),
+            ("\"_xlfn.LET(\"&'_xlfn.a'!A1&my_xlfn.x", "\"_xlfn.LET(\"&'_xlfn.a'!A1&my_xlfn.x"),
+            ("SUM(A1)", "SUM(A1)"),
+            ("COUNTIF(مبيعات,\")\")", "COUNTIF(مبيعات,\")\")"),
+        ] {
+            assert_eq!(shown(file), screen);
+        }
     }
     #[test]
     fn refuses() {

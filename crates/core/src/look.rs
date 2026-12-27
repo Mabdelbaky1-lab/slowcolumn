@@ -138,6 +138,32 @@ const BESIDE: &str = "ص م kr kr. chf fr fr. sfr rs rs. r rm rp ksh tsh ush k k
     mwk mxn myr mzn nad ngn nio nok npr nzd omr pab pen pgk php pkr pln pyg qar ron rsd rub rwf sar sbd scr sdg sek sgd shp sle sll sos srd ssp stn svc syp szl thb tjs tmt tnd top try ttd twd \
     tzs uah ugx usd uyu uzs ves vnd vuv wst xaf xcd xof xpf yer zar zmw zwl a.m a.m. p.m p.m. vorm nachm";
 
+/// TRUE and FALSE in other languages. In such an Excel a condition takes the word for the truth value and leaves the text out, `A=x` finds the text.
+const TRUTH: &str =
+    "wahr falsch vrai faux verdadero falso vero verdadeiro waar onwaar prawda fałsz истина ложь істина хибність pravda nepravda igaz hamis tosi epätosi sant falskt sann usann sand falsk \
+    doğru yanliş yanlış adevărat fals istina laž";
+
+/// The letters of the block U+FE80, each with the number of its forms: so a text looks that somebody has copied from a PDF.
+const FORMS: &str = "ء1آ2أ2ؤ2إ2ئ4ا2ب4ة2ت4ث4ج4ح4خ4د2ذ2ر2ز2س4ش4ص4ض4ط4ظ4ع4غ4ف4ق4ك4ل4م4ن4ه4و2ى2ي4";
+/// The usual letters for one that is drawn in its form.
+fn usual(c: char) -> [Option<char>; 2] {
+    match c {
+        '\u{FEF5}'..='\u{FEFC}' => [Some('ل'), Some('ا')],
+        '\u{FE80}'..='\u{FEF4}' => {
+            let mut left = c as u32 - 0xFE80;
+            let mut all = FORMS.chars();
+            while let (Some(letter), Some(n)) = (all.next(), all.next().and_then(|n| n.to_digit(10))) {
+                if left < n {
+                    return [Some(letter), None];
+                }
+                left -= n;
+            }
+            [Some(c), None]
+        }
+        c => [Some(c), None],
+    }
+}
+
 /// Would a condition take this text for a number, a date, a time or a truth value? In doubt yes. The answer is `LOOKS`, `TAGGED` or 0.
 fn looks(t: &str) -> u16 {
     let t = t.trim();
@@ -147,8 +173,12 @@ fn looks(t: &str) -> u16 {
     if t.eq_ignore_ascii_case("true") || t.eq_ignore_ascii_case("false") || t.starts_with('#') {
         return LOOKS;
     }
-    if t.len() > 80 || !t.contains(char::is_numeric) {
+    if t.len() > 80 {
         return 0;
+    }
+    if !t.contains(char::is_numeric) {
+        let small = t.to_lowercase();
+        return if TRUTH.split_whitespace().any(|w| w == small) { LOOKS } else { 0 };
     }
     let small = t.to_lowercase();
     // Other scripts write words together ("5مارس", "الربيع"); there a part of a word is enough. In Latin letters it has to be a whole word: "Main 5" is no month.
@@ -223,8 +253,9 @@ pub fn folded(t: &str) -> Option<(u64, bool)> {
         return None;
     }
     let mut o = String::with_capacity(t.len());
-    for c in t.chars().flat_map(char::to_lowercase) {
+    for c in t.chars().flat_map(usual).flatten().flat_map(char::to_lowercase) {
         match c {
+            '\u{FDF2}' => o.push_str("الله"),
             'أ' | 'إ' | 'آ' | 'ٱ' => o.push('ا'),
             'ؤ' => o.push('و'),
             'ئ' | 'ى' | '\u{6CC}' => o.push('ي'),
@@ -519,8 +550,32 @@ mod tests {
     use super::*;
     #[test]
     fn signs() {
-        for t in ["5 مارس", "٥ رمضان", "3 März", "12 ر.س", "003", "3", "1E5", "12.5%", "1/2", "5 pm", "Mar 5", "march1", "SEPT2", "TRUE", "false", "#N/A", "٣", "$ 1,200", "2026-12-25", "12:30"]
-        {
+        for t in [
+            "5 مارس",
+            "٥ رمضان",
+            "3 März",
+            "12 ر.س",
+            "003",
+            "3",
+            "1E5",
+            "12.5%",
+            "1/2",
+            "5 pm",
+            "Mar 5",
+            "march1",
+            "SEPT2",
+            "TRUE",
+            "false",
+            "#N/A",
+            "٣",
+            "$ 1,200",
+            "2026-12-25",
+            "12:30",
+            "VRAI",
+            "Wahr",
+            "ИСТИНА",
+            "doğru",
+        ] {
             assert!(text(t).0 & LOOKS != 0, "{t}");
         }
         for t in ["P-0042", "A12", "Shop 07", "x", "E10", "متجر 07", "May I", "March", "3rd", "1 Janet", "p 5"] {
@@ -564,8 +619,19 @@ mod tests {
             assert!(harmless(t) == Some(false), "{t}");
         }
         assert!(harmless("SAR 5").is_none());
-        for (a, b) in [("أحمد", "احمد"), ("محمّد", "محمد"), ("مدرسة", "مدرسه"), ("Straße", "STRASSE"), ("Ｓhop", "shop"), ("a\u{A0}b", "a b"), ("Café", "cafe"), ("على", "علي")]
-        {
+        for (a, b) in [
+            ("أحمد", "احمد"),
+            ("محمّد", "محمد"),
+            ("مدرسة", "مدرسه"),
+            ("Straße", "STRASSE"),
+            ("Ｓhop", "shop"),
+            ("a\u{A0}b", "a b"),
+            ("Café", "cafe"),
+            ("على", "علي"),
+            ("ﻣﺤﻤﺪ", "محمد"),
+            ("ﺷﺮﻛﺔ ﷲ", "شركة الله"),
+            ("ﻻ", "لا"),
+        ] {
             let (a, b) = (spelling(a), spelling(b));
             assert!(a.0 != b.0 && a.1 == b.1);
         }

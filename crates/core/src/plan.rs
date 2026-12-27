@@ -1230,6 +1230,16 @@ impl<'a> Maker<'a> {
                 let l = if longest { *l } else { Many { blank: ZERO, ..*l } };
                 self.empty(l, l.beyond, ctx, Why::Array, func);
             }
+            // A list that is laid on its side: a column meets it as a row, and then every value meets every other one.
+            if let ("TRANSPOSE", [l]) = (t.name, &lists[..]) {
+                return Ok(Got { val: Val::List(Many { rows: l.cols, cols: l.rows, ..*l }), moves, hash });
+            }
+            if let ("MMULT", [a, b]) = (t.name, &lists[..]) {
+                // Every row of the first table meets every column of the second one. Once was counted above.
+                self.work(price, Part::Cell, ZERO, a.scaled((b.cols - 1.0).max(0.0)).used, ctx, Why::Array, func);
+                let n = fixed(a.rows * b.cols);
+                return Ok(Got { val: Val::List(Many { least: ONE, used: n, rows: a.rows, cols: b.cols, ..Many::SINGLE }), moves, hash });
+            }
             if t.price == P::Array as usize && !matches!(t.name, "SUMPRODUCT" | "MDETERM") {
                 // FILTER, TAKE, TRANSPOSE ...: the result is a list, at most as long as the first one
                 let m = out.unwrap_or(Many::SINGLE);

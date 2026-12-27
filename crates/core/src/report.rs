@@ -3,7 +3,7 @@
 
 use crate::answer::{Answer, Code, ColumnAnswer, Part, Said, Sure, Verdict};
 use crate::book::{LinkKind, Mode, Version};
-use crate::formula::{column_name, copied, moves};
+use crate::formula::{column_name, copied, moves, shown};
 use crate::plan::{index_known, NONE};
 use crate::rules::{different, together};
 use crate::sheet::Rect;
@@ -318,7 +318,7 @@ impl Json {
             // Only here a new formula leaves the engine: it holds words of the file, so it needs the third step, it exists only when every condition holds,
             // and it is only given away when the real program has confirmed this kind.
             if show >= Show::Formulas && !b.formula.is_empty() && (b.proven || a.unproven) {
-                self.key("write").text(&b.formula);
+                self.key("write").text(&shown(&b.formula));
                 self.key("cell").text(&b.cell);
                 self.key("fill_to").text(&b.to);
             }
@@ -352,12 +352,12 @@ impl Json {
             let (at, now) = copied(text, from, at).map_or((from, text.to_vec()), |t| (at, t));
             self.key("formula").open('{');
             self.key("cell").text(&format!("{}{}", column_name(at.0), at.1));
-            self.key("text").text(&format!("={}", String::from_utf8_lossy(&now)));
+            self.key("text").text(&format!("={}", shown(&String::from_utf8_lossy(&now))));
             self.key("key").text(&format!("{:016x}", a.groups.fingerprint(c.group)));
             if all {
                 self.key("below").open('[');
                 for t in (at.1 + 1..=c.last.min(at.1 + 2)).filter_map(|r| copied(text, from, (at.0, r))) {
-                    self.text(&format!("={}", String::from_utf8_lossy(&t)));
+                    self.text(&format!("={}", shown(&String::from_utf8_lossy(&t))));
                 }
                 self.close(']');
             }
@@ -383,7 +383,7 @@ impl Json {
                     let (g, i) = (*r.formulas.get(n)?, *r.formulas.get(n)? as usize);
                     let (from, text) = ((a.groups.all[i].col as u32, a.groups.all[i].row), a.groups.text(g));
                     let now = if moves(text) { copied(text, from, corner.filter(|_| !r.adrift)?)? } else { text.to_vec() };
-                    Some(format!("={}", String::from_utf8_lossy(&now)))
+                    Some(format!("={}", shown(&String::from_utf8_lossy(&now))))
                 };
                 self.open('{');
                 self.key("kind").text(r.kind);

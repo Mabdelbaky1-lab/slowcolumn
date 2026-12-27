@@ -520,6 +520,22 @@ def a_formula_that_nobody_can_read_with_the_time_in_it():
 
 
 @case
+def a_list_that_meets_itself():
+    """TRANSPOSE lays a column on its side: 3,000 values meet 3,000 values, nine million comparisons in one cell. E does the same work through MAP. Whoever counts D as 3,000 blames E alone"""
+    s = Sheet('Matrix').fill('A', 1, 3000, lambda r: r).put('D', 1, F('SUM(--(A1:A3000>TRANSPOSE(A1:A3000)))', 1, 't="array" ref="D1"'))
+    s.put('E', 1, F('SUM(_xlfn.MAP(A1:A3000,_xlfn.LAMBDA(_xlpm.x,SUM(--(A1:A3000<_xlpm.x)))))', 1)).put('G', 1, F('SUM(MMULT(--(A1:A3000>TRANSPOSE(A1:A3000)),A1:A3000^0))', 1, 't="array" ref="G1"'))
+
+    def look(a):
+        for k, r in a.items():
+            for x in 'DG':
+                if by(r, '1!' + x)['verdict'] == 'fine' and head(r)['felt'] != 'no':
+                    yield '%s: %s is called harmless' % (k, x)
+            if head(r)['code'] == 'one_column' and head(r)['columns'] == ['1!E']:
+                yield '%s: E alone is accused' % k
+    return Book(s), look
+
+
+@case
 def a_fiftieth_of_a_second():
     """20,000 rows of a running total need 0.04 seconds. Only a computer that is fifty times slower could make it felt, so no column is named"""
     s = running(Sheet('Sales').fill('A', 1, 20000, lambda r: r), 'B', 'A', 1, 20000)
