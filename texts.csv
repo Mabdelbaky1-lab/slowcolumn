@@ -631,6 +631,7 @@ card.one.block,Several columns take {share} of it: {kind},عدة أعمدة تأ
 card.one.block.pair,Two columns take {share} of it: {kind},عمودان يأخذان {share} من هذا الوقت: {kind},the same for exactly two
 card.sheet,Sheet {i},الورقة {i},on the card instead of the name
 card.foot,Calculated from the file. The file was not uploaded.,محسوب من الملف. لم يُرفع الملف إلى أي مكان.,"on the card, small, when the waiting time was calculated"
+card.foot.estimate,"An estimate, calculated from the file. The file was not uploaded.",تقدير محسوب من الملف. لم يُرفع الملف إلى أي مكان.,"the same, as long as the times rest on estimated prices"
 card.foot.mine,"I measured the calculation. The shares are calculated from the file, which was not uploaded.",وقت الحساب قِسته بنفسي، والنسب محسوبة من الملف، ولم يُرفع إلى أي مكان.,"on the card, small, when the person typed the waiting time"
 kind.grow,running total,مجموع تراكمي,kind of formula
 kind.growany,reading everything before it in every cell,قراءة كل ما قبلها في كل خلية,kind of formula

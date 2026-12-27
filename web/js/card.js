@@ -32,7 +32,7 @@
     // foot: sign, name, address, and what the card is
     const f = H - 34; sign(SIDE, H - 60, 32); text(t['app.name'], SIDE + 44, f, '600 24px')
     if (address) text(address, SIDE + 44 + long(t['app.name'], '600 24px') + 16, f, '400 21px', C.quiet)
-    const small = t[own ? 'card.foot.mine' : 'card.foot'], left = SIDE + 44 + long(t['app.name'], '600 24px') + (address ? 16 + long(address, '400 21px') : 0) + 30, fp = [21, 20, 19, 18, 17].find(z => long(small, `400 ${z}px`) <= W - SIDE - left) || 16
+    const small = t[own ? 'card.foot.mine' : result.spread ? 'card.foot.estimate' : 'card.foot'], left = SIDE + 44 + long(t['app.name'], '600 24px') + (address ? 16 + long(address, '400 21px') : 0) + 30, fp = [21, 20, 19, 18, 17].find(z => long(small, `400 ${z}px`) <= W - SIDE - left) || 16
     text(small, W - SIDE, f, `400 ${fp}px`, C.quiet, 'end')
 
     function sign(x, y, s) { const u = s / 16, bar = (a, b, w, h, c) => box(x + a * u, y + b * u, w * u, h * u, c); for (const [a, w, c, d] of [[0, 2, '#74858F', '#B4BFC6'], [3, 2, '#74858F', '#B4BFC6'], [6, 7, '#B36B00', '#F2A600'], [14, 2, '#74858F', '#B4BFC6']]) { bar(a, 0, w, 3, c); bar(a, 4, w, 12, d) } }

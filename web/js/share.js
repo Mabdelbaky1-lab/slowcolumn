@@ -13,7 +13,7 @@
     const save = async () => { const a = el('a'); a.href = URL.createObjectURL(await png()); a.download = 'card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000) } // Safari needs the address a little longer
     const saved = button('button main save', t['share.save'], async () => { await save(); ctx.flash(saved, 'share.saved') })
     const copied = button('button copy', t['share.copy'], async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); ctx.flash(copied, 'share.copied') } catch { await save(); ctx.tell(t['share.saved.instead'], true) } })
-    const text = button('button text', t['share.text'], async () => { if (await ctx.copy([said.join('. ') + '.', t[ctx.own ? 'card.foot.mine' : 'card.foot'], t['app.address']].join('\n'))) ctx.flash(text, 'share.copied'); else ctx.failed() })
+    const text = button('button text', t['share.text'], async () => { if (await ctx.copy([said.join('. ') + '.', t[ctx.own ? 'card.foot.mine' : data.spread ? 'card.foot.estimate' : 'card.foot'], t['app.address']].join('\n'))) ctx.flash(text, 'share.copied'); else ctx.failed() })
     head.id = 'share-head'; head.tabIndex = -1; head.autofocus = true; off.id = 'share-off'; canvas.width = Card.W; canvas.height = Card.H; dialog.setAttribute('aria-labelledby', 'share-head'); names.onchange = draw
     // When no column stands out, no name would stand on the card: then there is no switch
     const some = [data, before].some(d => d && d.sheets.some(s => s.columns.some(c => c.said[view])))
