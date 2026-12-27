@@ -278,7 +278,10 @@ impl Page<'_> {
                 let places: Vec<String> = team
                     .iter()
                     .map(|i| &a.columns[*i])
-                    .map(|c| format!("{}!{}{}:{}{}", say.in_formula(c.sheet), engine_core::formula::column_name(c.col), c.first, engine_core::formula::column_name(c.to), c.last))
+                    .map(|c| {
+                        let (from, to) = (format!("{}{}", engine_core::formula::column_name(c.col), c.first), format!("{}{}", engine_core::formula::column_name(c.to), c.last));
+                        format!("{}!{}", say.in_formula(c.sheet), if from == to { from } else { format!("{from}:{to}") })
+                    })
                     .collect();
                 let mut facts = Vec::new();
                 if team.len() == 1 {
@@ -318,7 +321,7 @@ impl Page<'_> {
                     self.formula("todo.instead", "(--show formulas)".into(), Tone::Quiet);
                     return;
                 };
-                self.formula("todo.instead", engine_say::words::clean(&b.formula), Tone::Strong);
+                self.formula("todo.instead", engine_say::words::clean(&engine_core::formula::shown(&b.formula)), Tone::Strong);
                 let mut same = t.fill("cli.same", &[("list", &list(&x.checked))]);
                 // What else is true about the new formula, without the sentences that explain it: those stand on the page.
                 for l in x.how.iter().filter(|l| matches!(l.key, "grow.rounding" | "grow.simple.why" | "product.again")) {

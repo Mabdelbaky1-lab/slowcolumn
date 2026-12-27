@@ -38,7 +38,7 @@
         top = [el('h1', '', say.fill('boss.head', { time: time(pair.before), after: time(pair.after) })), day, el('p', 'caption', say.fill('boss.now', { time: time(pair.before) })), picture(pair.before), file(pair.before), el('p', 'caption', say.fill('boss.after', { time: time(pair.after) })),
           el('div', 'pair', less, el('div', part < .05 ? 'saved alone' : 'saved', el('span', '', say.fill('again.saved', { time: both.gap() })))), file(pair.after)]
       } else top = [el('h1', '', words.outside(answer.report.say.card[0], answer.data, ctx.own)), el('p', 'caption', say.fill('boss.now', { time: time(answer) })), picture(answer), file(answer)]
-      const sure = !ctx.own ? 'boss.sure.text' : pair ? 'boss.sure.mine' : 'card.foot.mine'
+      const sure = !ctx.own ? answer.data.state === 'estimate' ? 'boss.sure.estimate' : 'boss.sure.text' : pair ? 'boss.sure.mine' : 'card.foot.mine'
       article.replaceChildren(...top, ...(rows.length ? [el('h2', '', t['boss.what']), el('p', '', t['boss.what.text'], ...(only ? [' ', t['boss.what.only']] : added ? [' ', t['boss.what.extra']] : [])), table(rows)] : []),
         el('div', 'two', ...(same ? [block('boss.same', t['boss.same.text'])] : []), block('boss.sure', t[sure])), el('div', 'end', sign, el('b', '', t['app.name']), el('span', '', t['boss.foot'])))
       daily()

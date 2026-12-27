@@ -874,6 +874,18 @@
         "n": 3145729
        }
       }
+     },
+     {
+      "key": "today.why",
+      "with": {
+       "name": {
+        "fixed": "TODAY"
+       },
+       "n": {
+        "count": "say.formulas",
+        "n": 200
+       }
+      }
      }
     ],
     "offer": {

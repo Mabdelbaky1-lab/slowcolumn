@@ -690,7 +690,13 @@
   ],
   "ask": {
    "key": "ask.start.rest",
-   "with": {}
+   "with": {
+    "list": {
+     "texts": [
+      "has.macros"
+     ]
+    }
+   }
   },
   "own": {
    "about": 0.0002781,

@@ -655,7 +655,13 @@
   ],
   "ask": {
    "key": "ask.start.rest",
-   "with": {}
+   "with": {
+    "list": {
+     "texts": [
+      "has.macros"
+     ]
+    }
+   }
   },
   "own": {
    "about": 7.484e-05,

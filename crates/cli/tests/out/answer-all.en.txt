@@ -19,8 +19,8 @@ What makes the file big
 Who needs which sheet?
    Report: No formula of this file reads it
    Orders: 12 formulas on “Report”
-   Charts, pivot tables, lists and other files may read it too. We do not look
-   there.
+   Charts, pivot tables, lists, colour rules and other files may read it too.
+   We do not look there.
 
 These times are for the computer on which we measured. A part of the work
 rests on an estimate, because we have not measured every function yet. Trust

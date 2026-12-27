@@ -9,7 +9,7 @@
   const MAC = /Mac/.test(navigator.platform), WINDOWS = /Win/.test(navigator.platform), bytes64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0))
   const askEngine = engineWith(bytes64(MODULE), WORKER), asked = new URLSearchParams(location.search).get('lang')
   let lang = Object.hasOwn(PAGES, asked) ? asked : FIXED || (/^ar\b/i.test(navigator.language) ? 'ar' : 'en')
-  const state = { screen: 'home', ready: false, answer: null, pair: null, problem: null, reading: null, typed: '', basis: null, separator: ',', chosen: Outside.fresh(), names: true, often: '40' }
+  const state = { screen: 'home', ready: false, answer: null, pair: null, problem: null, reading: null, typed: '', basis: null, separator: ',', chosen: Outside.fresh(), names: true, often: '' }
   let question = null, turn = 0
 
   /* Texts are measured, so the fonts must be there first. The Arabic ones too, because a workbook can have Arabic headings on an English page */
@@ -55,10 +55,16 @@
 
   /* ---- The frame of every screen ---- */
   /* The only place that tells the browser something about this page. Both stand in its history, so only words of ours */
-  function browser(address) { document.title = `${TEXTS[lang]['app.name']}: ${TEXTS[lang][KIND === 'practice' ? 'practice.head' : 'start.head']}`; if (address && location.protocol !== 'file:') history.replaceState(null, '', '?lang=' + lang) }
+  function browser(address) { document.title = `${TEXTS[lang]['app.name']}: ${TEXTS[lang][KIND === 'practice' ? 'practice.head' : 'start.head']}`; if (address && location.protocol !== 'file:') history.replaceState(history.state, '', '?lang=' + lang) }
   function language() { lang = lang === 'ar' ? 'en' : 'ar'; browser(true); render() }
-  function go(screen) { state.screen = screen; render(); scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }) }
-  function home() { question?.stop(); question = null; Object.assign(state, { screen: 'home', answer: null, pair: null, problem: null, reading: null, typed: '', basis: null, chosen: Outside.fresh() }); render(); scrollTo(0, 0) }
+  function go(screen) { state.screen = screen; render(); step(); scrollTo(0, 0); $('h1')?.focus({ preventScroll: true }) }
+  /* The Back button of the browser goes one screen back and never out of the page with an answer in it. The history gets the name of a screen, nothing else */
+  function step() { if (history.state?.screen !== state.screen) try { history.pushState({ screen: state.screen }, '') } catch { /* a browser that allows no steps here: then Back leaves the page, as everywhere */ } }
+  addEventListener('popstate', e => {
+    question?.stop(); $('dialog[open]')?.close(); const to = e.state?.screen ?? 'home', there = to === 'home' || (to === 'mistake' ? state.problem : to === 'pair' ? state.pair : state.answer)
+    state.screen = there ? to : state.answer ? state.pair ? 'pair' : 'answer' : 'home'; render(); scrollTo(0, 0)
+  })
+  function home() { question?.stop(); question = null; Object.assign(state, { screen: 'home', answer: null, pair: null, problem: null, reading: null, typed: '', basis: null, chosen: Outside.fresh() }); render(); step(); scrollTo(0, 0) }
 
   function render({ grow = false } = {}) {
     if (state.screen === 'home' && !state.reading && KIND === 'practice' && lang !== FIXED) { lang = FIXED; browser(true) } // the files inside this page are in this language
@@ -125,22 +131,22 @@
     over(); state.problem = null
     if (list.length === 2) { two(...earlier(...done)) }
     else if (again) { const a = done[0]; a.saved = old.saved; a.ui.open = old.ui.open; a.view = a.data.view; Object.assign(state, { answer: a, basis: a.data.own, screen: 'answer', pair: null }); render(); return seen() }
-    else if (old && !old.example && !example && Compare.alike(old, done[0]) >= .5) two(old, done[0], '')
+    else if (old && !old.example && !example && Compare.alike(old, done[0]) >= .5) { const [a, b, why] = earlier(old, done[0]); if (a === old) two(old, done[0], ''); else two(a, b, why, true) }
     else one(done[0])
-    render({ grow: true }); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); seen()
+    render({ grow: true }); step(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }); seen()
   }
   const seen = () => { window.seen = (window.seen ?? 0) + 1 } // only for the tests
   function one(a) { Object.assign(state, { screen: 'answer', answer: a, pair: null, typed: '', basis: a.data.own, chosen: Outside.fresh() }) }
-  /* order: the sentence that says which file is taken as the one before, 'none' without a reason, '' when one file came after the other. A typed time belongs to the old file and stays with it */
-  function two(before, after, order) {
-    if (order) Object.assign(state, { typed: '', basis: before.data.own }); after.view = after.data.view
-    const pair = state.pair = { before, after, order, view: 'full' }; Object.assign(state, { screen: 'pair', answer: after })
+  /* order: the sentence that says which file is taken as the one before, 'none' without a reason, '' when one file came after the other. A typed time belongs to the old file and stays with it, also when the second file turns out to be the older one (keep) */
+  function two(before, after, order, keep = false) {
+    if (order && !keep) Object.assign(state, { typed: '', basis: before.data.own }); after.view = after.data.view
+    const pair = state.pair = { before, after, order, keep, view: 'full' }; Object.assign(state, { screen: 'pair', answer: after })
     // Compared is the time for everything. After each change only when that is the trouble of both files, or of one of them and everything together takes as long as before
     const views = [before, after].filter(a => a.data.view === 'edit').length, { shown } = views === 1 ? Compare.words(context(), pair) : {}; if (views === 2 || views === 1 && shown(before) === shown(after)) pair.view = 'edit'
   }
 
   /* ---- The screens ---- */
-  function wrong(problem, file) { state.problem = { ...problem, name: file?.name ?? '', size: file?.size ?? 0 }; state.screen = 'mistake'; render(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }) }
+  function wrong(problem, file) { state.problem = { ...problem, name: file?.name ?? '', size: file?.size ?? 0 }; state.screen = 'mistake'; render(); step(); scrollTo(0, 0); $('h1').focus({ preventScroll: true }) }
   const WRONG = { password: 'password', cut_off: 'damaged', damaged: 'damaged', old_xls: 'old', binary_workbook: 'old', other_document: 'other', not_a_workbook: 'other', too_big: 'large', read_failed: 'moved', many: 'many', engine: 'engine' }
   function mistake(ctx) {
     const { t, words } = ctx, p = state.problem, file = el('bdi', '', p.name), far = (part, text) => { const a = document.importNode($(`#far`).content.querySelector('.' + part), true); a.textContent = text; return a } // fixed links, written when the page was built
@@ -166,7 +172,7 @@
   }
   function outside(ctx) {
     const { t, answer: { report: r, data }, words } = ctx, h = el('h1', '', t['out.page.head']), back = Object.assign(el('a', '', t['boss.back']), { href: '#', id: 'back', onclick(e) { e.preventDefault(); ctx.act.back() } }); h.tabIndex = -1
-    return [el('section', 'answer', el('div', 'wide', h, el('p', '', ...words.fill('out.page.text', { time: words.time(data.seconds.full, data, ctx.own) })), el('p', 'row', back))), ...Outside.steps(ctx, r.say.ask)]
+    return [el('section', 'answer', el('div', 'wide', h, el('p', '', ...(data.calm.full && data.view === 'full' ? [t['out.page.text.fast']] : words.fill('out.page.text', { time: words.time(data.seconds.full, data, ctx.own) }))), el('p', 'row', back))), ...Outside.steps(ctx, r.say.ask)]
   }
   const manager = ctx => Manager.page(ctx, state.pair)
 
@@ -179,7 +185,7 @@
     const acts = [button('button little', t['share.open'], ctx.act.share), ...(list.better === 'yes' ? [button('button little', t['boss.open'], ctx.act.manager)] : [])]; acts[0].dataset.share = ''; if (acts[1]) acts[1].dataset.boss = ''
     const top = Answer.first(ctx, { head: () => words.fill(fast ? 'again.head.fast' : 'again.head' + how, { time: times[1], before: times[0] }), rest: () => [rest], acts, hurry: !b.data.asked && !b.data.calm.full })
     if (more) $('.wide', top).prepend(el('p', 'note', el('span', '', t['again.other'])))
-    if (p.order) { const swap = button('plain', t['again.swap'], () => { two(b, a, p.back ?? 'again.order.swapped'); state.pair.back = p.back ? undefined : p.order; render({ grow: true }) }); swap.id = 'swap'; $('.first > div', top).append(el('p', 'small quiet swap', ...(p.order === 'none' ? [] : [t[p.order], ' ']), swap)) }
+    if (p.order) { const swap = button('plain', t['again.swap'], () => { two(b, a, p.back ?? 'again.order.swapped', p.keep); state.pair.back = p.back ? undefined : p.order; render({ grow: true }) }); swap.id = 'swap'; $('.first > div', top).append(el('p', 'small quiet swap', ...(p.order === 'none' ? [] : [t[p.order], ' ']), swap)) }
     const strip = (x, key) => {
       const host = el('div', 'picture'), part = most ? time(x) / most : 1, calm = x.data.calm[view], file = Answer.fileLine({ ...ctx, view }, x.data, { key: !calm, sample: x.ours, time: () => [shown(x)] }), out = [el('div', 'over wide', el('p', 'caption', say.fill(key, { time: shown(x) })), ...(view === 'edit' ? [el('p', 'small quiet', t['when.edit'])] : []))]
       ctx.ready(() => { if (host.clientWidth > 60) Picture.draw(host, x.data, t, { view, quiet: calm, even: calm, fixed: true, still: true, scale: ctx.own?.scale }) })
@@ -225,5 +231,5 @@
   window.started = true
   const late = setTimeout(() => { if (!state.ready) wrong({ code: 'engine' }) }, 20000)
   askEngine.ready.then(() => { state.ready = true; clearTimeout(late) }, () => { clearTimeout(late); wrong({ code: 'engine' }) })
-  render()
+  history.replaceState({ screen: 'home' }, ''); render()
 })()

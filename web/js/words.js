@@ -10,7 +10,7 @@
 
   /* Digits of an Arabic or Persian keyboard are numbers too. null: nothing stands there. NaN: something else than a number */
   function number(text) {
-    const s = text.trim().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/[,،٫]/g, '.').replace(/٬/g, '')
+    const s = text.trim().replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/^(\d{1,2})[,،٬](\d{3})$/, '$1$2').replace(/[,،٫]/g, '.') // 1,200 seconds are twenty minutes, not one second
     return !s ? null : /^\d+(\.\d+)?$/.test(s) ? +s : NaN
   }
   function typed(text, own) {
@@ -43,7 +43,7 @@
     /* From a million on in words, but only for what is counted: "1.8 billion cells" */
     function count(key, n) {
       if (n < 1e6) return me.say.plural(key, n)
-      const big = n < 1.5e6 ? t['num.million.one'] : n >= 1e9 ? me.say.fill('num.billion', { n: String(+(n / 1e9).toFixed(1)) }) : me.say.fill('num.million', { n: Math.round(n / 1e6) })
+      const b = +(n / 1e9).toFixed(1), big = n < 1e9 ? me.say.plural('num.million', Math.round(n / 1e6)) : Number.isInteger(b) ? me.say.plural('num.billion', b) : me.say.fill('num.billion.many', { n: String(b) })
       return (t[key + '.many'] ?? t[key + '.other']).replace('{n} ', '{n}\u00A0').replace('{n}', big)
     }
 
@@ -51,7 +51,7 @@
     function hole(name, line, view, own, here) {
       const v = line.with?.[name]
       if (name === 'wait' && (!v || 'wait' in v)) return [own && view.felt.full === 'perhaps' ? me.say.fill('ans.wait.mine', { mine: exact(own.seconds) }) : t[view.felt.full === 'yes' ? 'ans.wait' : 'ans.wait.maybe']]
-      if (name === 'each' && (!v || 'each' in v)) return [t[view.felt.edit === 'yes' ? 'ans.each' : 'ans.each.maybe']]
+      if (name === 'each' && (!v || 'each' in v)) return [t[view.felt.edit === 'yes' || own && (view.seconds?.edit.about ?? 0) * own.scale >= 1 ? 'ans.each' : 'ans.each.maybe']] // measured, and at least a second of it comes back: words.rs says the same
       if (!v) throw new Error(`${line.key}: no value for ${name}`)
       if ('columns' in v) {
         const all = v.columns.map(place)

@@ -248,6 +248,101 @@ def macros_in_a_quick_file():
     return Book(Sheet('Plan').put('A', 1, 1).put('B', 1, F('A1+1', 2)), parts={'xl/vbaProject.bin': (b'nothing in it', 'http://schemas.microsoft.com/office/2006/relationships/vbaProject')})
 
 
+# Something in the file can open slowly, and the page says so further down. Then "this file is not the reason" would be false.
+def quick(after='', **more):
+    s = Sheet('Plan').put('A', 1, 1).put('B', 1, F('A1+1', 2))
+    s.after = after
+    return Book(s, **more)
+
+
+@book(today='ans.fine.rest ans.fine.but', faint='ans.fine.rest ans.fine.but')
+def shared_in_the_old_way():
+    r = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/'
+    return quick(parts={'xl/revisions/revisionHeaders.xml': ('<headers xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" guid="{0}"/>', r + 'revisionHeaders')})
+
+
+@book(today='ans.fine.rest ans.fine.but')
+def a_password_on_the_structure():
+    b = quick()
+    b.build += '<workbookProtection lockStructure="1"/>'
+    return b
+
+
+@book(today='ans.fine.rest ans.fine.but')
+def a_pivot_table_that_fetches_when_it_opens():
+    return quick(parts={'xl/pivotCache/pivotCacheDefinition1.xml': '<pivotCacheDefinition xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" refreshOnLoad="1"/>'})
+
+
+@book(today='ans.fine.rest ans.fine.but')
+def thousands_of_hyperlinks():
+    return quick('<hyperlinks>%s</hyperlinks>' % ('<hyperlink ref="A1" location="x"/>' * 5200))
+
+
+@book(today='ans.fine.rest ans.fine.but')
+def thousands_of_lists():
+    return quick('<dataValidations count="1500">%s</dataValidations>' % ('<dataValidation sqref="D1" type="list"/>' * 1500))
+
+
+@book(today='ans.fine.rest ans.fine.but')
+def thousands_of_comments_formats_and_pages():
+    b = much_beside_the_formulas()
+    s = quick().sheets[0]
+    s.rels, s.parts = [x for x in b.sheets[0].rels if 'comments' in x], {k: v for k, v in b.sheets[0].parts.items() if 'comments' in k}
+    s.before = '<sheetViews><sheetView view="pageLayout" workbookViewId="0"/></sheetViews>'
+    return Book(s, styles=b.styles)
+
+
+@book(slow=SLOW + ' ans.hidden')
+def the_slow_column_stands_on_a_hidden_sheet():
+    b = shops()
+    b.sheets[0].state = 'hidden'
+    return b
+
+
+@book(slow=SLOW + ' ans.hidden.very')
+def the_slow_column_stands_on_a_sheet_that_only_macros_show():
+    b = shops()
+    b.sheets[0].state = 'veryHidden'
+    return b
+
+
+@book(old='ans.together ans.time.spread ans.hidden.several')
+def one_search_on_two_hidden_sheets():
+    b = one_search_on_two_sheets()
+    for s in b.sheets[:2]:
+        s.state = 'hidden'
+    return b
+
+
+# "After every change" is false in a file that is calculated by hand.
+def by_hand(formula):
+    s, d = wide('B')
+    s.fill('B', 2, 301, lambda r: F(formula % r, 1))
+    return Book(s, d, calc='<calcPr calcId="191029" calcMode="manual"/>')
+
+
+@book()
+def offset_by_hand():
+    return by_hand('SUM(OFFSET(Data!$A$1,1,0,3000,1))+A%d')
+
+
+@book()
+def dice_by_hand():
+    return by_hand('SUMPRODUCT((Data!$A$2:$A$3001>A%d)*RAND())')
+
+
+@book()
+def today_by_hand():
+    return by_hand('A%d+TODAY()')
+
+
+@book()
+def a_date_in_one_cell():
+    """The dear column does not hold TODAY itself, it hangs on the cell that does"""
+    s, d = wide('B', '+0*$F$1')
+    return Book(s.put('F', 1, F('TODAY()', 1)), d)
+
+
 @book(heavy='ans.one ans.time ans.change.sheet')
 def two_lists_of_two_sizes():
     """A typed number starts only a part of the work"""
@@ -292,6 +387,13 @@ def dice_in_every_row():
 def whole_columns_without_a_condition():
     s, d = wide('B')
     s.fill('B', 2, 301, lambda r: F('SUMPRODUCT(Data!$A:$A*A%d)' % r, 1))
+    return Book(s, d)
+
+
+@book()
+def a_sorted_list_in_every_row():
+    s, d = wide('B')
+    s.fill('B', 2, 301, lambda r: F('SUM(_xlfn._xlws.SORT(Data!$A$2:$A$3001,1,A%d))' % r, 1))
     return Book(s, d)
 
 

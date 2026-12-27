@@ -97,6 +97,8 @@ impl Read {
 
 const RANKS: [&str; 7] = ["RANK", "RANK.EQ", "RANK.AVG", "PERCENTRANK", "PERCENTRANK.INC", "PERCENTRANK.EXC", "_RANK"];
 
+const DAYS: [&str; 2] = ["TODAY", "NOW"];
+const DICE: [&str; 3] = ["RAND", "RANDBETWEEN", "RANDARRAY"];
 const TRIES: [&str; 3] = ["IRR", "XIRR", "FORECAST.ETS"];
 
 /// Only names of functions that the engine knows itself are ever given back.
@@ -234,6 +236,27 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
     let name = |all: &[&'static str]| Value::Fixed(function(all).or(name_of(t, c.func)).unwrap_or(all[0]));
     // Formulas that are calculated again because of this column, with its own.
     let after = || Value::Count("say.formulas", a.starts.iter().find(|s| s.0 == i).map_or(c.again.formulas, |s| s.1.formulas));
+    // Set to "by hand", nothing happens after a change: Excel calculates only with F9.
+    let asked = a.book.calc.mode == Mode::Manual;
+    let when = |auto: &'static str, by_hand: &'static str| line(if asked { by_hand } else { auto });
+    let always_title = || when("offset.title", "offset.title.asked");
+    let cannot_know = |f| when("offset.why", "offset.why.asked").with("name", Value::Fixed(f));
+    let day = || {
+        let l = when("today.why", "today.why.asked").with("name", name(&DAYS));
+        if asked {
+            l
+        } else {
+            l.with("n", after())
+        }
+    };
+    let dice = || {
+        let l = when("random.why", "random.why.asked").with("name", name(&DICE));
+        if asked {
+            l
+        } else {
+            l.with("n", after())
+        }
+    };
     let dearest = |id: &str| c.patterns.iter().filter(|p| p.id == id).max_by(|x, y| x.dear.total_cmp(&y.dear)).and_then(|p| name_of(t, p.func));
 
     let (title, mut why, offer) = match k {
@@ -283,10 +306,10 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
         "filter" => (line("filter.title"), vec![line("growany.why").with("total", total())], Offer::Help(line("filter.helps.plain"))),
         "solve" => (line("solve.title"), vec![line("solve.why").with("name", name(&TRIES))], Offer::None(line("solve.none"))),
         "circle" => (line("circle.title"), vec![line("circle.why").with("n", Value::Number(a.book.calc.iterations.max(1) as u64))], Offer::Help(line("circle.helps"))),
-        "offset" => (line("offset.title"), vec![line("offset.why").with("name", Value::Fixed("OFFSET"))], Offer::Help(line("offset.helps"))),
-        "indirect" => (line("offset.title"), vec![line("offset.why").with("name", Value::Fixed("INDIRECT"))], Offer::Help(line("indirect.helps"))),
-        "today" => (line("offset.title"), vec![line("today.why").with("name", name(&["TODAY", "NOW"])).with("n", after())], Offer::Help(line("today.helps"))),
-        "random" => (line("offset.title"), vec![line("random.why").with("name", name(&["RAND", "RANDBETWEEN", "RANDARRAY"])).with("n", after())], Offer::Help(line("random.helps"))),
+        "offset" => (always_title(), vec![cannot_know("OFFSET")], Offer::Help(line("offset.helps"))),
+        "indirect" => (always_title(), vec![cannot_know("INDIRECT")], Offer::Help(line("indirect.helps"))),
+        "today" => (always_title(), vec![day()], Offer::Help(line("today.helps"))),
+        "random" => (always_title(), vec![dice()], Offer::Help(line("random.helps"))),
         "name" => {
             let offer = match function(&["OFFSET"]) {
                 Some(f) => Offer::Help(line("name.helps").with("old", Value::Fixed(f))),
@@ -296,9 +319,34 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
         }
         _ => (line("other.title"), vec![reads()], none()),
     };
+    // One single formula: there is no "every row" and no "together".
+    let (mut title, offer) = (title, offer);
+    if n == 1 && matches!(k, "growany" | "product" | "count" | "helper" | "once" | "rank" | "lookup" | "totals" | "filter" | "twice" | "other") {
+        title = line("other.title.one");
+        if k != "twice" {
+            why = vec![line("other.why.one").with("total", total())];
+        }
+    }
     // Followed cell by cell, and not even two cores can help: every cell waits for the one before. One formula alone is no chain.
     if a.played.is_some() && n > 1 && c.par.1 < 1.5 && !c.one_core && k != "circle" {
         why.push(line("chain.text"));
+    }
+    // The work is one thing, that it is done again after every change another. Without this line nobody would know what to look for.
+    if c.again.formulas > 0 && !asked && !matches!(k, "offset" | "indirect" | "today" | "random") {
+        let mine = |all: &[&'static str]| function(all).is_some();
+        match () {
+            _ if c.volatile == 0 => {
+                let start: Vec<(u16, u32, u32)> = c.hangs_on.iter().filter(|x| **x != i).map(|x| (a.columns[*x].sheet, a.columns[*x].col, a.columns[*x].to)).collect();
+                if !start.is_empty() && start.len() <= 3 {
+                    why.push(line("again.why").with("list", Value::Columns(start)));
+                }
+            }
+            _ if mine(&DAYS) => why.push(day()),
+            _ if mine(&DICE) => why.push(dice()),
+            _ if mine(&["OFFSET"]) => why.push(cannot_know("OFFSET")),
+            _ if mine(&["INDIRECT"]) => why.push(cannot_know("INDIRECT")),
+            _ => {}
+        }
     }
     let mut x = Advice { about: About::Column(i), kind: k, title, why, warn: None, offer, how: vec![], checked: vec![], broken: vec![], later: vec![], sure: how_sure(a, t, Some(c), sure) };
     if let Some(b) = &c.better {
@@ -355,7 +403,7 @@ fn instead(x: &mut Advice, a: &Answer, c: &ColumnAnswer, b: &Better) {
                 let per = |v: f64| cells(v / c.formulas.max(1) as f64);
                 x.how.push(line("product.whole").with("n", per(c.cells.hi)).with("total", per(c.cells.hi + c.voids.hi)));
             }
-            if c.volatile > 0 {
+            if c.volatile > 0 && a.book.calc.mode != Mode::Manual {
                 x.how.push(line("product.again"));
             }
             if needs(&["K1", "K7", "K18"]) {

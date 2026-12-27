@@ -91,9 +91,11 @@ impl Texts {
     pub fn count(&self, key: &str, n: u64) -> String {
         let big = match n {
             0..=999_999 => return self.plural(key, n),
-            1_000_000..=1_499_999 => self.get("num.million.one").to_string(),
-            1_500_000..=999_999_999 => self.fill("num.million", &[("n", &whole(n as f64 / 1e6).to_string())]),
-            _ => self.fill("num.billion", &[("n", &tenth(n as f64 / 1e9))]),
+            1_000_000..=999_999_999 => self.plural("num.million", whole(n as f64 / 1e6)),
+            _ => {
+                let b = tenth(n as f64 / 1e9);
+                b.parse().map_or_else(|_| self.fill("num.billion.many", &[("n", &b)]), |b| self.plural("num.billion", b))
+            }
         };
         let many = [".many", ".other"].iter().find_map(|r| self.all.get(&format!("{key}{r}")));
         many.map_or(String::new(), |t| t.replace("{n}", &big))
@@ -174,7 +176,7 @@ impl Texts {
         match n {
             0 if sure == Sure::Low => self.get("share.more.little").into(),
             0 => self.get("share.under").into(),
-            1..=89 if sure == Sure::Low => self.fill("share.more", &[("share", &about())]),
+            1..=89 if sure == Sure::Low => self.fill("share.more", &[("n", &n.to_string())]),
             _ => about(),
         }
     }
@@ -260,7 +262,7 @@ impl Speaker<'_> {
             _ => self.texts.known(s),
         }
     }
-    /// The same for one column. When we are not sure about it, it never takes less than this.
+    /// The same for one column. When we are not sure about it, the words say so: it can be more or less.
     pub fn when(&self, t: &Time, sure: Sure) -> String {
         match sure {
             Sure::Low if t.most.is_some() && !self.estimate() => match round(t.about * self.own.map_or(1.0, |o| o.scale)) {
@@ -321,7 +323,8 @@ impl Speaker<'_> {
                 (Felt::Perhaps, Some(o)) => t.fill("ans.wait.mine", &[("mine", &t.typed(o.seconds))]),
                 _ => t.get("ans.wait.maybe").into(),
             },
-            Value::Each => t.get(if self.a.again_code.felt == Felt::Yes { "ans.each" } else { "ans.each.maybe" }).into(),
+            // The person has measured the whole file, and at least a second of it comes back with every change: then nothing is "maybe on a slow computer".
+            Value::Each => t.get(if self.a.again_code.felt == Felt::Yes || self.own.is_some_and(|o| self.a.about_all(true) * o.scale >= 1.0) { "ans.each" } else { "ans.each.maybe" }).into(),
         }
     }
     /// The formula of a column as it stands in its first cell. `None`: the person did not ask for formulas.
@@ -333,7 +336,7 @@ impl Speaker<'_> {
         let (g, text) = (&self.a.groups.all[c.group as usize], self.a.groups.text(c.group));
         let (from, to) = ((g.col as u32, g.row), (c.col, if c.different == 1 { c.first } else { g.row }));
         let now = engine_core::formula::copied(text, from, to).unwrap_or(text.to_vec());
-        Some(clean(&format!("={}", String::from_utf8_lossy(&now))))
+        Some(clean(&format!("={}", engine_core::formula::shown(&String::from_utf8_lossy(&now)))))
     }
     /// Why nobody can know the time of this column, with the name of the function when there is one.
     pub fn unknown(&self, column: usize, t: &engine_core::table::Tables) -> String {
@@ -413,10 +416,15 @@ mod tests {
         assert_eq!([90.0, 9000.0, 2.5, 40.0].map(|s| en.typed(s)), ["90 seconds", "150 minutes", "2.5 seconds", "40 seconds"]);
         assert_eq!([999_999, 1_000_000, 5_600_000, 1_800_030_000].map(|n| en.count("say.cells", n)), ["999,999 cells", "1 million cells", "6 million cells", "1.8 billion cells"]);
         assert_eq!([1, 2, 5, 11, 100, 103].map(|n| ar.count("count.columns", n)), ["عمود واحد", "عمودين", "5 أعمدة", "11 عمودًا", "100 عمود", "103 أعمدة"]);
+        assert_eq!(
+            [1, 2, 4, 40, 1000, 2000, 3400].map(|n| ar.count("say.cells", n * 1_000_000)),
+            ["مليون خلية", "مليوني خلية", "4 ملايين خلية", "40 مليون خلية", "مليار خلية", "ملياري خلية", "3.4 مليار خلية"]
+        );
+        assert_eq!([en.span(0.2, 5.0), ar.span(0.2, 480.0)], ["up to 5 seconds", "8 دقائق على الأكثر"]);
         assert_eq!([900, 1_200_000, 123_400_000].map(|n| en.size(n)), ["1 kB", "1.2 MB", "123 MB"]);
         let list = |n: usize| ["A", "B", "C"][..n].iter().map(|s| s.to_string()).collect::<Vec<_>>();
         assert_eq!([en.list(&list(2)), en.list(&list(3)), ar.list(&list(3))], ["A and B", "A, B, and C", "A وB وC"]);
-        assert_eq!([en.share(62.4, Sure::High), en.share(21.0, Sure::Low), en.share(100.0, Sure::Low), en.share(0.2, Sure::Mid)], ["about 62%", "about 21% or more", "about 100%", "under 1%"]);
+        assert_eq!([en.share(62.4, Sure::High), en.share(21.0, Sure::Low), en.share(100.0, Sure::Low), en.share(0.2, Sure::Mid)], ["about 62%", "perhaps 21%", "about 100%", "under 1%"]);
         assert_eq!(clean("a\u{1b}[31m\u{202e}b\u{a0}c"), "a[31mb c");
     }
 }

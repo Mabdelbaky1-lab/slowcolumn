@@ -113,7 +113,8 @@ pub fn notes(a: &Answer) -> Vec<Line> {
     v
 }
 
-/// Things in the file whose time nobody can see in it.
+/// Things in the file whose time nobody can see in it. Whoever adds a line to "also in this file" that says "this can be slow" adds it here too:
+/// "This file is not the reason" may not stand above it.
 fn unseen(a: &Answer) -> Vec<&'static str> {
     let mut v = Vec::new();
     if a.book.macros {
@@ -125,6 +126,17 @@ fn unseen(a: &Answer) -> Vec<&'static str> {
     if a.size.iter().any(|p| p.kind == "data_model") {
         v.push("has.model");
     }
+    const SLOW: [(&str, &str); 8] = [
+        ("shared_workbook", "has.shared"),
+        ("protected_structure", "has.protected"),
+        ("many_hyperlinks", "has.hyperlinks"),
+        ("many_lists", "has.lists"),
+        ("many_comments", "has.comments"),
+        ("many_styles", "has.styles"),
+        ("asks_for_new_data_when_it_opens", "has.refresh"),
+        ("page_view", "has.pages"),
+    ];
+    v.extend(SLOW.iter().filter(|x| !(x.1 == "has.refresh" && v.contains(&"has.queries")) && a.findings.iter().any(|f| f.id == x.0)).map(|x| x.1).collect::<Vec<_>>());
     v
 }
 fn far(a: &Answer) -> u64 {
@@ -142,6 +154,23 @@ pub fn sentences(a: &Answer, t: &Tables, newer: Option<&Answer>) -> (View, Said)
         said.then.push(Line::new("but.links").with("n", Value::Number(far(a))));
     }
     (view, said)
+}
+
+/// A sheet that is named and that nobody finds, because Excel does not show it.
+fn hidden(a: &Answer, named: &[&ColumnAnswer], table: Option<u16>) -> Vec<Line> {
+    let mut all: Vec<u16> = named.iter().map(|c| c.sheet).chain(table).collect();
+    all.sort_unstable();
+    all.dedup();
+    let some = |very: bool| all.iter().copied().filter(|s| a.book.sheets.get(*s as usize).is_some_and(|x| x.hidden && x.very_hidden == very)).collect::<Vec<_>>();
+    let (quiet, secret) = (some(false), some(true));
+    let mut v = Vec::new();
+    if !quiet.is_empty() {
+        v.push(Line::new(if quiet.len() == 1 { "ans.hidden" } else { "ans.hidden.several" }).with("list", Value::Sheets(quiet)));
+    }
+    if !secret.is_empty() {
+        v.push(Line::new("ans.hidden.very").with("list", Value::Sheets(secret)));
+    }
+    v
 }
 
 fn but(a: &Answer, again: bool, then: &mut Vec<Line>) {
@@ -214,6 +243,7 @@ fn each_change(a: &Answer, t: &Tables) -> Option<Said> {
         then.push(Line::new("ans.again.time").with("time", time()));
         Line::new("ans.again.many").with("n", Value::Number(a.again.formulas))
     };
+    then.extend(hidden(a, &named, table.map(|b| a.beside[b].sheet)));
     if a.again.perhaps > 0 {
         then.push(Line::new("ans.again.perhaps").with("n", Value::Number(a.again.perhaps)));
     }
@@ -278,7 +308,8 @@ fn not_slow(a: &Answer) -> Said {
         then.extend(also());
         let rest = if other.is_empty() { Line::new("card.hardly") } else { Line::new("card.rest").with("list", list()) };
         let [first, head, ask] = if hardly { ["ans.hardly", "card.head.hardly", "ask.start.hardly"] } else { ["ans.fine.rest", "card.head.rest", "ask.start.rest"] };
-        return Said { not_the_reason: false, first: Line::new(first), then, card: vec![Line::new(head), rest], ask: Line::new(ask) };
+        let ask = if hardly { Line::new(ask) } else { Line::new(ask).with("list", list()) };
+        return Said { not_the_reason: false, first: Line::new(first), then, card: vec![Line::new(head), rest], ask };
     }
     let [first, then, card, ask] =
         if a.open_code.code == Code::NoFormulas { ["ans.none", "ans.none.text", "card.none", "ask.start.none"] } else { ["ans.fine", "ans.fine.text", "card.fine", "ask.start"] };
@@ -319,6 +350,7 @@ fn slow(a: &Answer, t: &Tables, newer: Option<&Answer>) -> Said {
     if let Some(new) = newer.filter(|x| x.open_code.code == Code::NotTheFormulas && clear && searches_named(a) && without_index(a, t)) {
         let keys = if felt == Felt::Yes { ["ans.old", "ans.old.block.pair", "ans.old.block"] } else { ["ans.old.maybe", "ans.old.maybe.block.pair", "ans.old.maybe.block"] };
         then.push(Line::new("ans.old.time").with("time", everything(a)).with("new", everything(new)));
+        then.extend(hidden(a, &named, None));
         but(a, false, &mut then);
         card.extend(card_share(a, t, &named, false));
         return Said { not_the_reason: false, first: on(Line::new(form(n, keys)), &named), then, card, ask };
@@ -382,6 +414,7 @@ fn slow(a: &Answer, t: &Tables, newer: Option<&Answer>) -> Said {
             card.extend(card_share(a, t, &named, false));
         }
     }
+    then.extend(hidden(a, &named, (code == Code::WhatIfTable).then(|| what_if(a)).flatten().map(|b| a.beside[b].sheet)));
     let from = then.len();
     but(a, false, &mut then);
     if says_unknown {

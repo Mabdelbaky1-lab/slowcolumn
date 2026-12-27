@@ -7,7 +7,9 @@ second.
 
 1. Every cell goes through the whole list
    Overdue!B2:B201, Amount, about 100%, less than 1 second
-   200 cells hold this formula, and each reads 3 million cells.
+   200 cells hold this formula, and each reads 3 million cells. The result of
+   TODAY can change at any moment. So Excel calculates it after every change,
+   together with everything that depends on it (200 formulas).
    Now
      =SUMPRODUCT((Invoices!$C:$C=$A2)*(Invoices!$A:$A<TODAY()-30),Invoices!$D:$D)
    Write instead

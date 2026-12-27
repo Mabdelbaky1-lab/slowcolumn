@@ -118,6 +118,10 @@ def untrue(r):
         yield 'sentence, card and not_the_reason do not agree'
     if fine and (E['felt'] != 'no' or 'columns_with_unknown_time' in E['but'] or r['file']['macros'] or say['advice'] or say['marks']):
         yield 'the file is cleared, but something speaks against it'
+    if fine and any(l['key'] in ('also.shared.do', 'also.protected.do', 'also.hyperlinks.do', 'also.lists.do', 'also.comments.do', 'also.styles.do', 'also.formats.do', 'also.refresh.do', 'out.view.do') for l in lines(say['also'])):
+        yield 'the file is cleared, and further down stands what makes it slow'
+    if r['typing_calculates'] == 'when_asked' and any(l['key'] in ('offset.title', 'offset.why', 'today.why', 'random.why', 'again.why', 'product.again') for l in lines(say['advice'])):
+        yield 'calculated by hand, but something is said to happen after every change'
     if not all(l['key'].startswith('card.') for l in say['card']) or not 1 <= len(say['card']) <= 2:
         yield 'the card'
     if any(k in v for l in say['card'] for v in l['with'].values() for k in ('sheet', 'columns', 'cell', 'formula')):

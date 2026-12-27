@@ -105,9 +105,9 @@
     const range = (a, b) => a === b ? a : a + '\u2060–\u2060' + b // no line break inside B–M
     const where = (sheet, a, b) => fill(a === b ? 'say.column' : wide({ from: a, to: b }) === 2 ? 'say.columns.pair' : 'say.columns', { sheet, col: range(a, b) })
     const mark = s => lang === 'ar' ? s.replace(/\d+%/g, '\u200E$&\u200E') : s // 62% keeps its order inside an Arabic sentence
-    const share = (n, sure) => mark(sure === 'low' && n < 90 ? (n < 1 ? t['share.more.little'] : fill('share.more', { share: fill('share.about', { n }) })) : n < 1 ? t['share.under'] : fill('share.about', { n }))
+    const share = (n, sure) => mark(sure === 'low' && n < 90 ? (n < 1 ? t['share.more.little'] : fill('share.more', { n })) : n < 1 ? t['share.under'] : fill('share.about', { n }))
     // ends: [least, most] of one column. As long as prices are estimates each column has its own
-    const when = (s, sure, ends) => me.spread && ends ? ends[1] == null ? round(s) < 1 ? t['time.more.little'] : fill('time.least', { time: lower(s) }) : round(ends[1]) > 0 ? span(...ends) : known(s) : sure !== 'low' || me.spread ? time(s) : round(s) < 1 ? t['time.more.little'] : fill('time.more', { time: time(s) }) // a column that we are not sure about: never less than this
+    const when = (s, sure, ends) => me.spread && ends ? ends[1] == null ? round(s) < 1 ? t['time.more.little'] : fill('time.least', { time: lower(s) }) : round(ends[1]) > 0 ? span(...ends) : known(s) : sure !== 'low' || me.spread ? time(s) : round(s) < 1 ? t['time.more.little'] : fill('time.more', { time: time(s) }) // a column that we are not sure about: more or less
     const mega = b => b >= 1e6 ? fill('size.mb', { n: (b / 1e6).toFixed(b < 1e8 ? 1 : 0).replace(/\.0$/, '') }) : fill('size.kb', { n: Math.max(1, Math.round(b / 1e3)) })
     const me = { spread, t, lang, group, plural, fill, time, span, when, plain, lower, range, where, share, mega }
     return me
