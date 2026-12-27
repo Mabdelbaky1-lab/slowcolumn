@@ -177,6 +177,8 @@ with ThreadPoolExecutor(6) as pool:
             for k in words_in(l):
                 reached.setdefault(k, (name, way))
         said[name, way] = r['say']
+        if name in own_books.NO_FORMULA and any((c.get('better') or {}).get('same_result') for c in r['columns']):
+            wrong.append('a new formula is offered, and nobody knows whether it gives the same result')
         if wrong:
             bad += 1
             print('BAD ', name, way, '; '.join(map(str, wrong))[:400])

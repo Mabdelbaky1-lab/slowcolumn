@@ -111,6 +111,10 @@ fn twice(t: &Text, root: N, c: &ColumnAnswer) -> Found {
     if inside.len() != 1 || x != y || t.call(args[2]).is_none() || !never_empty(t, args[1]) {
         return None;
     }
+    // These hand over a cell and not only its value, and it can be empty. The proof workbooks ask that for IFERROR (line 57), for IFNA only around a VLOOKUP.
+    if new.1 == "IFNA" && t.call(args[2]).is_some_and(|c| ["INDEX", "OFFSET", "INDIRECT", "CHOOSE", "IF", "IFS", "SWITCH", "XLOOKUP"].contains(&c.0.as_str())) {
+        return None;
+    }
     Some((new.0, vec!["K10"], format!("={}({x},{})", new.1, t.of(args[1]))))
 }
 

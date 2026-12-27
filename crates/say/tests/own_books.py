@@ -410,6 +410,36 @@ def every_error_is_caught_twice():
     return Book(s, Sheet('List').fill('A', 2, 3001, lambda r: 'P-%05d x' % (r - 1)).fill('B', 2, 3001, lambda r: r), build=OLD)
 
 
+def caught(search, ask):
+    s = Sheet('Orders').fill('A', 2, 1001, lambda r: 'P-%05d x' % (r + 1000))
+    s.fill('B', 2, 1001, lambda r: F('IF(%s(%s),0,%s)' % (ask, search % r, search % r), 1))
+    return Book(s, Sheet('List').fill('A', 2, 3001, lambda r: 'P-%05d x' % (r - 1)).fill('B', 2, 3001, lambda r: r if r % 9 else None), build=OLD)
+
+
+@book()
+def an_empty_cell_may_come_out_of_index():
+    """IFNA may show nothing where IF showed 0. No line of the proof workbooks asks that, so no formula is offered: NO_FORMULA in rows.py"""
+    return caught('INDEX(List!$B$2:$B$3001,MATCH(A%d,List!$A$2:$A$3001,0))', 'ISNA')
+
+
+# Workbooks for which nobody may get a new formula, not even one that waits for the test in Excel
+def words(key):
+    return lambda: shops(lambda s, d: (s.put('A', 5, key), d.put('A', 9, key)))
+
+
+for i, key in enumerate(('VRAI', 'Wahr', 'ИСТИНА')):
+    ALL['true_in_another_language_%d' % (i + 1)] = words(key)
+
+
+@book()
+def a_word_that_was_copied_from_a_pdf():
+    """The letters look the same and are others"""
+    return shops(lambda s, d: (s.put('A', 5, 'شركة'), d.put('A', 9, '\ufeb7\ufeae\ufedb\ufe94')))
+
+
+NO_FORMULA = ['an_empty_cell_may_come_out_of_index', 'a_word_that_was_copied_from_a_pdf', 'two_spellings', 'true_in_another_language_1', 'true_in_another_language_2', 'true_in_another_language_3']
+
+
 RULES = ''.join('<conditionalFormatting sqref="A%d:C%d"><cfRule type="expression" dxfId="0" priority="%d"><formula>$A%d&gt;100</formula></cfRule></conditionalFormatting>' % (i, i + 1, i, i) for i in range(1, 501))
 
 

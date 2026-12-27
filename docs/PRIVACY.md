@@ -10,7 +10,7 @@
 |---|---|---|
 | Your file is not uploaded | The first lines of the page hold a rule for the browser: `connect-src 'none'`. With it the browser refuses every connection that the page could try to make, also from the part that reads your file | Open the page, switch off your internet, then open your file. Or press <kbd>F12</kbd>, choose Network, and open your file: no request to any website appears |
 | Nothing is stored | No cookies, no storage of the browser, no database. When you close the page, everything is gone | <kbd>F12</kbd>, Application (in Firefox and Safari: Storage) |
-| No name in your history | The title and the address of the page hold only our own words, never the name of your file or of a sheet | Look at the history of your browser |
+| No name in your history | The title and the address of the page hold only our own words, never the name of your file or of a sheet. The steps for the Back button hold only the name of a screen, such as "answer" | Look at the history of your browser |
 | Nobody watches you | No statistics, no trackers, no parts from other sites. Fonts, engine and examples stand inside the page | Network, as above |
 | Your file is not changed | The page has no way to write into it | Compare the date of the file |
 

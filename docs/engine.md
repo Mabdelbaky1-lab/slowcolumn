@@ -55,6 +55,7 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | C8. The version number of the file is translated: minus 10,000 for new files from Windows, "old" for a small `lastEdited`, "not known" for the Mac, whose number is a date. | each program writes another number |
 | C9. A search word that can hold `*` or `?` gets the price of a pattern without an index as its upper border. The engine knows it from the formula and from the cells. | no page says whether an index helps there |
 | C10. Inside a colour rule no index is counted on, and all of it is work for one core. | nobody has seen an index there |
+| C11. A column that meets a row makes a table: `A1:A3000=TRANSPOSE(A1:A3000)` is nine million comparisons, not 3,000. The same holds for `MMULT`. | one cell can do more than a whole column beside it |
 
 ### After every change
 
@@ -73,7 +74,7 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | B1. **Sure**: the column is above all others for every mixture of prices between the borders, and it does at least 30 percent of the work. | the guard against a wrong blame |
 | B2. **Fairly sure**: it is the worst with cheap and with dear prices, each time at least 1.5 times ahead and with at least 30 percent. | close pairs are named together |
 | B3. Beside a column of unknown time another one is named only when it alone surely needs a second. | "it is one of these" would be a promise that the unknown one can break |
-| B4. "The formulas are not the reason" is said only when the dear case on the slowest computer stays below 1 second, after a change below 0.3 seconds. | the middle never decides |
+| B4. "The formulas are not the reason" is said only when the dear case on the slowest computer stays below 1 second, after a change below 0.3 seconds. "This file is not the reason" needs more: nothing in it that can open slowly, such as the old way of sharing, a protected structure, macros, queries, or thousands of links, lists, comments or formats. | the middle never decides, and a fast formula clears only the formulas |
 | B5. `but` lists what could be just as bad: unknown columns, circles, colour rules. With one entry the answer is at most "fairly sure". | a sentence that names a reason has to name its doubt |
 | B6. When the work is spread, `spread_over` adds up the same kind of work on all sheets. | forty sheets with the same running total have one cause |
 | B7. One place decides which columns a sentence names: `Answer::named`. | page, command and JSON cannot differ |
