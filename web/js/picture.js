@@ -104,7 +104,7 @@
     const plain = s => { const r = round(s); return r > 600 ? long(Math.ceil(s / 60), Math.ceil) : r < 60 ? plural('plain.s', Math.max(1, r)) : plural('plain.m', r / 60) } // an upper end, without "about". Over ten minutes in whole minutes, rounded up
     const range = (a, b) => a === b ? a : a + '\u2060–\u2060' + b // no line break inside B–M
     const where = (sheet, a, b) => fill(a === b ? 'say.column' : wide({ from: a, to: b }) === 2 ? 'say.columns.pair' : 'say.columns', { sheet, col: range(a, b) })
-    const mark = s => lang === 'ar' ? s.replace(/\d+%/g, '\u200E$&\u200E') : s // 62% keeps its order inside an Arabic sentence
+    const mark = s => lang === 'ar' ? s.replace(/\d+%/g, '\u200E$&\u200E\u200F') : s // 62% keeps its order inside an Arabic sentence, and a number behind it does not jump in front of it
     const share = (n, sure) => mark(sure === 'low' && n < 90 ? (n < 1 ? t['share.more.little'] : fill('share.more', { n })) : n < 1 ? t['share.under'] : fill('share.about', { n }))
     // ends: [least, most] of one column. As long as prices are estimates each column has its own
     const when = (s, sure, ends) => me.spread && ends ? ends[1] == null ? round(s) < 1 ? t['time.more.little'] : fill('time.least', { time: lower(s) }) : round(ends[1]) > 0 ? span(...ends) : known(s) : sure !== 'low' || me.spread ? time(s) : round(s) < 1 ? t['time.more.little'] : fill('time.more', { time: time(s) }) // a column that we are not sure about: more or less

@@ -35,6 +35,6 @@ export async function visit(c, site, lang, { page = 'index.html', platform = 'Wi
   }
   return me
 }
-export const plain = s => s.replace(/[\u00A0\n]+/g, ' ').replace(/[\u2060\u200E]/g, '')
+export const plain = s => s.replace(/[\u00A0\n]+/g, ' ').replace(/[\u2060\u200E\u200F]/g, '')
 /** Does this text stand in x? Its holes may hold anything. */
 export const stands = (text, x) => plain(text).split(/\{\w+\}/).map(s => s.trim()).filter(s => s.length > 3).every(s => plain(x).includes(s))
