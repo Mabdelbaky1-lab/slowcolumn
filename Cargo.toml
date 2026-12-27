@@ -1,0 +1,22 @@
+[workspace]
+members = ["crates/core", "crates/say", "crates/cli", "crates/web"]
+# The web part only links for the web: cargo build --release --target wasm32-unknown-unknown -p engine-web
+default-members = ["crates/core", "crates/say", "crates/cli"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+overflow-checks = true
+
+[profile.test]
+opt-level = 2

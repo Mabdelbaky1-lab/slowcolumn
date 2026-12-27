@@ -1,0 +1,1277 @@
+{
+ "format": "sheet-cost-report/1",
+ "engine": "1.0.0",
+ "shows": "formulas",
+ "file": {
+  "bytes": 675926,
+  "unpacked": 5573064,
+  "written_by": "excel_windows",
+  "strict": false,
+  "macros": false,
+  "formulas": 25000
+ },
+ "program": {
+  "chosen_by": "file",
+  "build": "old",
+  "index_for_searches": false,
+  "index_for_conditions": false
+ },
+ "answer": {
+  "calculate_everything": {
+   "code": "columns_together",
+   "sure": "fairly_sure",
+   "felt": "perhaps",
+   "columns": [
+    "1!C",
+    "1!D",
+    "1!E",
+    "1!F",
+    "1!G"
+   ],
+   "but": [],
+   "seconds": {
+    "least": 0.01409,
+    "about": 0.8274,
+    "most": 23.33
+   }
+  },
+  "after_every_change": {
+   "code": "nothing",
+   "sure": "sure",
+   "felt": "no",
+   "columns": [],
+   "but": [],
+   "formulas": 0,
+   "formulas_perhaps": 0,
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0
+   },
+   "starts": [],
+   "counted": "cell_by_cell"
+  },
+  "when_it_opens": {
+   "calculates": "depends",
+   "because": [
+    "newer_versions_calculate_everything"
+   ]
+  }
+ },
+ "columns": [
+  {
+   "id": "1!C",
+   "sheet": 1,
+   "column": "C",
+   "to_column": "C",
+   "first_row": 2,
+   "last_row": 5001,
+   "formulas": 5000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 56273386,
+    "most": 56278386
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "cells_until_found": {
+    "least": 56268386,
+    "most": 56268386
+   },
+   "work_ns": {
+    "least": 563433860,
+    "most": 3110761230
+   },
+   "seconds": {
+    "least": 0.002817,
+    "about": 0.1655,
+    "most": 4.67
+   },
+   "useful_cores": {
+    "least": 5000,
+    "most": 5000
+   },
+   "verdict": "main",
+   "sure": "fairly_sure",
+   "proof": "worst_with_cheap_and_with_dear_prices",
+   "share": {
+    "least": 0.04332,
+    "most": 0.5799
+   },
+   "why": {
+    "code": "exact_search",
+    "function": "VLOOKUP",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "exact_search",
+     "function": "VLOOKUP",
+     "share_cheap": 0.375,
+     "share_dear": 0.9967
+    },
+    {
+     "id": "same_search_in_columns",
+     "function": "VLOOKUP",
+     "share_cheap": 0.8,
+     "share_dear": 0.8
+    }
+   ],
+   "functions": [
+    "VLOOKUP"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "together_with": [
+    "1!D",
+    "1!E",
+    "1!F",
+    "1!G"
+   ],
+   "share_together": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "checks": [
+    {
+     "id": "K8",
+     "holds": true,
+     "looked_at": [
+      "2!A"
+     ]
+    },
+    {
+     "id": "K9",
+     "holds": false,
+     "looked_at": [
+      "2!A"
+     ],
+     "first": {
+      "sheet": 2,
+      "cell": "A3"
+     }
+    },
+    {
+     "id": "K10",
+     "holds": true
+    },
+    {
+     "id": "K12",
+     "holds": true
+    },
+    {
+     "id": "K13",
+     "holds": true
+    }
+   ],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "heading": "Name",
+   "formula": {
+    "cell": "C2",
+    "text": "=VLOOKUP($A2,'Price list'!$A$2:$F$12001,2,FALSE)",
+    "below": [
+     "=VLOOKUP($A3,'Price list'!$A$2:$F$12001,2,FALSE)",
+     "=VLOOKUP($A4,'Price list'!$A$2:$F$12001,2,FALSE)"
+    ]
+   }
+  },
+  {
+   "id": "1!D",
+   "sheet": 1,
+   "column": "D",
+   "to_column": "D",
+   "first_row": 2,
+   "last_row": 5001,
+   "formulas": 5000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 56273386,
+    "most": 56278386
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "cells_until_found": {
+    "least": 56268386,
+    "most": 56268386
+   },
+   "work_ns": {
+    "least": 563433860,
+    "most": 3110761230
+   },
+   "seconds": {
+    "least": 0.002817,
+    "about": 0.1655,
+    "most": 4.67
+   },
+   "useful_cores": {
+    "least": 5000,
+    "most": 5000
+   },
+   "verdict": "main",
+   "sure": "fairly_sure",
+   "proof": "worst_with_cheap_and_with_dear_prices",
+   "share": {
+    "least": 0.04332,
+    "most": 0.5799
+   },
+   "why": {
+    "code": "exact_search",
+    "function": "VLOOKUP",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "exact_search",
+     "function": "VLOOKUP",
+     "share_cheap": 0.375,
+     "share_dear": 0.9967
+    },
+    {
+     "id": "same_search_in_columns",
+     "function": "VLOOKUP",
+     "share_cheap": 0.8,
+     "share_dear": 0.8
+    }
+   ],
+   "functions": [
+    "VLOOKUP"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "together_with": [
+    "1!C",
+    "1!E",
+    "1!F",
+    "1!G"
+   ],
+   "share_together": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "checks": [
+    {
+     "id": "K8",
+     "holds": true,
+     "looked_at": [
+      "2!A"
+     ]
+    },
+    {
+     "id": "K9",
+     "holds": false,
+     "looked_at": [
+      "2!A"
+     ],
+     "first": {
+      "sheet": 2,
+      "cell": "A3"
+     }
+    },
+    {
+     "id": "K10",
+     "holds": true
+    },
+    {
+     "id": "K12",
+     "holds": true
+    },
+    {
+     "id": "K13",
+     "holds": true
+    }
+   ],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "heading": "Unit",
+   "formula": {
+    "cell": "D2",
+    "text": "=VLOOKUP($A2,'Price list'!$A$2:$F$12001,3,FALSE)",
+    "below": [
+     "=VLOOKUP($A3,'Price list'!$A$2:$F$12001,3,FALSE)",
+     "=VLOOKUP($A4,'Price list'!$A$2:$F$12001,3,FALSE)"
+    ]
+   }
+  },
+  {
+   "id": "1!E",
+   "sheet": 1,
+   "column": "E",
+   "to_column": "E",
+   "first_row": 2,
+   "last_row": 5001,
+   "formulas": 5000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 56273386,
+    "most": 56278386
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "cells_until_found": {
+    "least": 56268386,
+    "most": 56268386
+   },
+   "work_ns": {
+    "least": 563433860,
+    "most": 3110761230
+   },
+   "seconds": {
+    "least": 0.002817,
+    "about": 0.1655,
+    "most": 4.67
+   },
+   "useful_cores": {
+    "least": 5000,
+    "most": 5000
+   },
+   "verdict": "main",
+   "sure": "fairly_sure",
+   "proof": "worst_with_cheap_and_with_dear_prices",
+   "share": {
+    "least": 0.04332,
+    "most": 0.5799
+   },
+   "why": {
+    "code": "exact_search",
+    "function": "VLOOKUP",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "exact_search",
+     "function": "VLOOKUP",
+     "share_cheap": 0.375,
+     "share_dear": 0.9967
+    },
+    {
+     "id": "same_search_in_columns",
+     "function": "VLOOKUP",
+     "share_cheap": 0.8,
+     "share_dear": 0.8
+    }
+   ],
+   "functions": [
+    "VLOOKUP"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "together_with": [
+    "1!C",
+    "1!D",
+    "1!F",
+    "1!G"
+   ],
+   "share_together": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "checks": [
+    {
+     "id": "K8",
+     "holds": true,
+     "looked_at": [
+      "2!A"
+     ]
+    },
+    {
+     "id": "K9",
+     "holds": false,
+     "looked_at": [
+      "2!A"
+     ],
+     "first": {
+      "sheet": 2,
+      "cell": "A3"
+     }
+    },
+    {
+     "id": "K10",
+     "holds": true
+    },
+    {
+     "id": "K12",
+     "holds": true
+    },
+    {
+     "id": "K13",
+     "holds": true
+    }
+   ],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "heading": "Price",
+   "formula": {
+    "cell": "E2",
+    "text": "=VLOOKUP($A2,'Price list'!$A$2:$F$12001,4,FALSE)",
+    "below": [
+     "=VLOOKUP($A3,'Price list'!$A$2:$F$12001,4,FALSE)",
+     "=VLOOKUP($A4,'Price list'!$A$2:$F$12001,4,FALSE)"
+    ]
+   }
+  },
+  {
+   "id": "1!F",
+   "sheet": 1,
+   "column": "F",
+   "to_column": "F",
+   "first_row": 2,
+   "last_row": 5001,
+   "formulas": 5000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 56273386,
+    "most": 56278386
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "cells_until_found": {
+    "least": 56268386,
+    "most": 56268386
+   },
+   "work_ns": {
+    "least": 563433860,
+    "most": 3110761230
+   },
+   "seconds": {
+    "least": 0.002817,
+    "about": 0.1655,
+    "most": 4.67
+   },
+   "useful_cores": {
+    "least": 5000,
+    "most": 5000
+   },
+   "verdict": "main",
+   "sure": "fairly_sure",
+   "proof": "worst_with_cheap_and_with_dear_prices",
+   "share": {
+    "least": 0.04332,
+    "most": 0.5799
+   },
+   "why": {
+    "code": "exact_search",
+    "function": "VLOOKUP",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "exact_search",
+     "function": "VLOOKUP",
+     "share_cheap": 0.375,
+     "share_dear": 0.9967
+    },
+    {
+     "id": "same_search_in_columns",
+     "function": "VLOOKUP",
+     "share_cheap": 0.8,
+     "share_dear": 0.8
+    }
+   ],
+   "functions": [
+    "VLOOKUP"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "together_with": [
+    "1!C",
+    "1!D",
+    "1!E",
+    "1!G"
+   ],
+   "share_together": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "checks": [
+    {
+     "id": "K8",
+     "holds": true,
+     "looked_at": [
+      "2!A"
+     ]
+    },
+    {
+     "id": "K9",
+     "holds": false,
+     "looked_at": [
+      "2!A"
+     ],
+     "first": {
+      "sheet": 2,
+      "cell": "A3"
+     }
+    },
+    {
+     "id": "K10",
+     "holds": true
+    },
+    {
+     "id": "K12",
+     "holds": true
+    },
+    {
+     "id": "K13",
+     "holds": true
+    }
+   ],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "heading": "Weight",
+   "formula": {
+    "cell": "F2",
+    "text": "=VLOOKUP($A2,'Price list'!$A$2:$F$12001,5,FALSE)",
+    "below": [
+     "=VLOOKUP($A3,'Price list'!$A$2:$F$12001,5,FALSE)",
+     "=VLOOKUP($A4,'Price list'!$A$2:$F$12001,5,FALSE)"
+    ]
+   }
+  },
+  {
+   "id": "1!G",
+   "sheet": 1,
+   "column": "G",
+   "to_column": "G",
+   "first_row": 2,
+   "last_row": 5001,
+   "formulas": 5000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 56273386,
+    "most": 56278386
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "cells_until_found": {
+    "least": 56268386,
+    "most": 56268386
+   },
+   "work_ns": {
+    "least": 563433860,
+    "most": 3110761230
+   },
+   "seconds": {
+    "least": 0.002817,
+    "about": 0.1655,
+    "most": 4.67
+   },
+   "useful_cores": {
+    "least": 5000,
+    "most": 5000
+   },
+   "verdict": "main",
+   "sure": "fairly_sure",
+   "proof": "worst_with_cheap_and_with_dear_prices",
+   "share": {
+    "least": 0.04332,
+    "most": 0.5799
+   },
+   "why": {
+    "code": "exact_search",
+    "function": "VLOOKUP",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "exact_search",
+     "function": "VLOOKUP",
+     "share_cheap": 0.375,
+     "share_dear": 0.9967
+    },
+    {
+     "id": "same_search_in_columns",
+     "function": "VLOOKUP",
+     "share_cheap": 0.8,
+     "share_dear": 0.8
+    }
+   ],
+   "functions": [
+    "VLOOKUP"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "together_with": [
+    "1!C",
+    "1!D",
+    "1!E",
+    "1!F"
+   ],
+   "share_together": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "checks": [
+    {
+     "id": "K8",
+     "holds": true,
+     "looked_at": [
+      "2!A"
+     ]
+    },
+    {
+     "id": "K9",
+     "holds": false,
+     "looked_at": [
+      "2!A"
+     ],
+     "first": {
+      "sheet": 2,
+      "cell": "A3"
+     }
+    },
+    {
+     "id": "K10",
+     "holds": true
+    },
+    {
+     "id": "K12",
+     "holds": true
+    },
+    {
+     "id": "K13",
+     "holds": true
+    }
+   ],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "heading": "Shelf",
+   "formula": {
+    "cell": "G2",
+    "text": "=VLOOKUP($A2,'Price list'!$A$2:$F$12001,6,FALSE)",
+    "below": [
+     "=VLOOKUP($A3,'Price list'!$A$2:$F$12001,6,FALSE)",
+     "=VLOOKUP($A4,'Price list'!$A$2:$F$12001,6,FALSE)"
+    ]
+   }
+  }
+ ],
+ "typing_calculates": "at_once",
+ "typing": [
+  {
+   "into": "1!A",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 5,
+     "seconds": {
+      "least": 4e-09,
+      "about": 1.821e-05,
+      "most": 0.009948
+     }
+    },
+    {
+     "row": 2501,
+     "formulas": 5,
+     "seconds": {
+      "least": 4e-09,
+      "about": 1.821e-05,
+      "most": 0.009948
+     }
+    },
+    {
+     "row": 5001,
+     "formulas": 5,
+     "seconds": {
+      "least": 4e-09,
+      "about": 1.821e-05,
+      "most": 0.009948
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!A",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!B",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!C",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!D",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!E",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  },
+  {
+   "into": "2!F",
+   "dearest": "1!C",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 6001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    },
+    {
+     "row": 12001,
+     "formulas": 25000,
+     "seconds": {
+      "least": 2e-05,
+      "about": 0.09105,
+      "most": 49.74
+     }
+    }
+   ]
+  }
+ ],
+ "beside": [],
+ "order_of_calculation": {
+  "longest_chain": 1,
+  "circles": 0,
+  "share_of_work_in_one_chain": 4e-05,
+  "share_of_work_on_one_core": 0
+ },
+ "sheets": [
+  {
+   "sheet": 1,
+   "name": "Orders",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": false,
+   "cells": 35007,
+   "formulas": 25000,
+   "filled_to": "G5001",
+   "used_to": "G5001",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "Item"
+    },
+    {
+     "column": "B",
+     "heading": "Pieces"
+    }
+   ]
+  },
+  {
+   "sheet": 2,
+   "name": "Price list",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": false,
+   "cells": 72006,
+   "formulas": 0,
+   "filled_to": "F12001",
+   "used_to": "F12001",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [
+    {
+     "sheet": 1,
+     "formulas": 25000
+    }
+   ],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "Item"
+    },
+    {
+     "column": "B",
+     "heading": "Name"
+    },
+    {
+     "column": "C",
+     "heading": "Unit"
+    },
+    {
+     "column": "D",
+     "heading": "Price"
+    },
+    {
+     "column": "E",
+     "heading": "Weight"
+    },
+    {
+     "column": "F",
+     "heading": "Shelf"
+    }
+   ]
+  }
+ ],
+ "size": {
+  "parts": [
+   {
+    "kind": "cells",
+    "sheet": 2,
+    "parts": 1,
+    "bytes": 385095,
+    "unpacked": 2403691
+   },
+   {
+    "kind": "cells",
+    "sheet": 1,
+    "parts": 1,
+    "bytes": 249568,
+    "unpacked": 2608521
+   },
+   {
+    "kind": "texts",
+    "parts": 1,
+    "bytes": 38485,
+    "unpacked": 556089
+   },
+   {
+    "kind": "rest",
+    "parts": 4,
+    "bytes": 923,
+    "unpacked": 2461
+   },
+   {
+    "kind": "formats",
+    "parts": 1,
+    "bytes": 500,
+    "unpacked": 1751
+   },
+   {
+    "kind": "names_and_settings",
+    "parts": 1,
+    "bytes": 313,
+    "unpacked": 551
+   }
+  ]
+ },
+ "findings": [],
+ "settings": {
+  "calculation": "automatic",
+  "engine": 162913,
+  "everything_when_it_opens": false,
+  "everything_at_every_change": false,
+  "circles_allowed": 0,
+  "one_core_only": false,
+  "rounds_like_displayed": false
+ },
+ "outside": {
+  "links_web": 0,
+  "links_network": 0,
+  "links_disk": 0,
+  "links_same_folder": 0,
+  "links_program": 0,
+  "links_unknown": 0,
+  "connections": 0,
+  "refresh_when_it_opens": 0,
+  "power_query": false
+ },
+ "prices": {
+  "for": "one core",
+  "yardstick": "a computer of 2015",
+  "this_computer": {
+   "least": 0.05,
+   "most": 3.0
+  },
+  "cores": 10.0,
+  "cores_at_least": 2.0,
+  "people_notice_ms": 100.0,
+  "people_wait_ms": 1000,
+  "cores_used": 8.0,
+  "state": "estimate",
+  "measured_share": 0,
+  "list": {
+   "state": "estimate",
+   "not_measured": [
+    "cores_used",
+    "SUM",
+    "SUM running",
+    "SUMIFS =",
+    "COUNTIF =",
+    "COUNTIF >",
+    "COUNTIF running",
+    "SUMPRODUCT",
+    "MATCH exact",
+    "VLOOKUP exact",
+    "array compare text",
+    "array math"
+   ]
+  },
+  "table": [
+   {
+    "key": "formula",
+    "call_ns": {
+     "least": 100.0,
+     "most": 2000
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "read",
+    "program": "2007 to 2015",
+    "day": "2026-12-25"
+   },
+   {
+    "key": "value",
+    "call_ns": {
+     "least": 0,
+     "most": 100.0
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "own",
+    "program": "-",
+    "day": "2026-12-25"
+   },
+   {
+    "key": "search",
+    "call_ns": {
+     "least": 50.0,
+     "most": 1000
+    },
+    "cell_ns": {
+     "least": 10.0,
+     "most": 55.0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.3
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "read",
+    "program": "2010 to 2013",
+    "day": "2026-12-25"
+   }
+  ]
+ },
+ "not_known": [
+  "prices_are_not_measured",
+  "computer_and_program"
+ ],
+ "say": {
+  "view": "everything",
+  "not_the_reason": false,
+  "notes": [],
+  "first": {
+   "key": "app.name",
+   "with": {}
+  },
+  "then": [],
+  "card": [
+   {
+    "key": "card.head.unknown",
+    "with": {}
+   }
+  ],
+  "ask": {
+   "key": "ask.start.unknown",
+   "with": {}
+  },
+  "own": {
+   "about": 0.8274,
+   "most": 23.33
+  },
+  "marks": [],
+  "times": {
+   "key": "ans.calculated.estimate",
+   "with": {}
+  },
+  "advice": [],
+  "big": [],
+  "also": [],
+  "sheets": []
+ }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "engine-cli"
+description = "The command line program: the same engine and the same sentences as the page."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "slowcolumn"
+path = "src/main.rs"
+
+[dependencies]
+engine-core = { path = "../core" }
+engine-say = { path = "../say", features = ["words"] }

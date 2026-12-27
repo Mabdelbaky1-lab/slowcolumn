@@ -1,0 +1,153 @@
+# What one piece of work costs, in nanoseconds on ONE core of the computer on which it was measured. This file can be replaced after
+# every measurement; the program reads it when it starts. "low" and "high" are the borders between which the true price lies.
+# A dash as "high" means: nobody can know it from the file.
+#
+# call = once for each call, cell = for each cell with content, blank = for each empty cell in between,
+# row = for each row of an index, once for a whole column of formulas
+#
+# A line can stand for a kind of work ("compare") or for one function ("MEDIAN"). After a measurement there are also lines for one
+# function in one situation. The engine always takes the most exact line that it finds:
+#   SUM running      the area grows from row to row            COUNTIF =          looks for an equal value
+#   COUNTIF >        a condition with < > <= >= <>             COUNTIF *          a pattern with * or ?
+#   COUNTIF = number the list holds numbers                    VLOOKUP exact      also "exact number", "sorted"
+#   join  array compare text  array compare number  array math  array IF  array empty  MATCH array
+# basis: measured = in the real program, on the day given; read = worked out from published times; own = own estimate, NOT measured
+#
+# The first values come from a page of 2015 (one core, 1,000 formulas over a full column of 1,048,576 rows):
+#   https://fastexcel.wordpress.com/2015/12/12/excel-full-column-references-and-used-range-good-idea-or-bad-idea/
+#   SUM 15,478 ms = 14.8 ns for each cell, MATCH 13,385 ms = 12.8 ns, COUNTIF 20,369 ms = 19.4 ns, SUMPRODUCT 34,193 ms = 32.6 ns,
+#   SUMPRODUCT over an empty column 13,087 ms = 12.5 ns, SUM over empty cells of a used range 159 ms = 0.15 ns.
+# and from Microsoft's pages (older computers, there SUM needs 40 ns for each cell; converted to the computer of 2015 with 14.8 / 40):
+#   https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-improving-calculation-performance
+#   https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-performance-and-limit-improvements
+#
+# key	call_low	call_high	cell_low	cell_high	blank_low	blank_high	row_low	row_high	basis	program	read on	why
+machine	0.05	3	0	0	0	0	0	0	own	a computer of 2015	2026-12-25	How much faster or slower the computer of the reader can be: 0.05 = a new computer, 3 = Microsoft's old one
+cores_used	1	64	0	0	0	0	0	0	own	-	2026-12-27	So many times faster everything goes on all cores than on one. Not measured: any number is possible
+formula	40	90	0	0	0	0	0	0	measured	-	-	
+value	0	100	0	0	0	0	0	0	own	-	2026-12-25	takes one value out of another cell
+operator	10	22.5	0	0	0	0	0	0	measured	-	-	
+function	10	4000	0	0	0	0	0	0	own	-	2026-12-25	a small function with single values
+text	50	12000	0	50	0	0	0	0	own	-	2026-12-25	functions that make texts
+read	20	500	7	45	0	0.3	0	0	read	2013	2026-12-25	reads all cells of an area: MAX, AVERAGE, COUNT and so on. SUM has a line of its own
+SUM	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+SUBTOTAL	40	90	2	4.5	0	0	0	0	measured	-	-	
+AGGREGATE	40	90	2	4.5	0	0	0	0	measured	-	-	
+compare	50	1500	15	100	0	0.3	0	0	read	2010 to 2013	2026-12-25	COUNTIF 19.4 ns; Microsoft's page: 114 ns against 40 ns for SUM = 2.9 times. The high border is an own estimate for texts
+compare_pattern	50	1500	15	500	0	0.3	0	0	own	-	2026-12-25	a condition with * or ?
+search	50	1000	10	55	0	0.3	0	0	read	2010 to 2013	2026-12-25	MATCH 12.8 ns; Microsoft's page: 37 s for 500 lookups in a million rows
+index_compare	50	10000	0	100	0	0.3	20	1000	read	365	2026-12-25	once the index is there, a question costs only "call"; how often it is made again is not known, so the high border is as dear as reading everything
+index_search	50	5000	0	55	0	0.3	20	1000	read	365	2026-12-25	the same; 12 s for 500 lookups in a million rows fits "one index for each row"
+step	10	300	0	0	0	0	0	0	own	-	2026-12-25	one halving in a sorted list
+array	20	500	5	100	1	40	0	0	read	2013	2026-12-25	SUMPRODUCT 32.6 ns with numbers, 12.5 ns for empty cells. The high border is an own estimate for comparing texts
+sort	100	2000	5	100	0	0.3	0	0	own	-	2026-12-25	for each cell and each halving
+solve	500	100000	50	5000	0	0.3	0	0	own	-	2026-12-25	trial and error
+pivot	200	-	0	0	0	0	0	0	own	-	2026-12-25	asks a pivot table
+outside	1000	-	0	-	0	0	0	0	own	-	2026-12-25	waits for another program or the internet
+unknown	100	-	0	-	0	-	0	0	own	-	2026-12-25	a function that is not in the list, for example a macro
+link	50	100000	10	5000	0	1	0	0	own	-	2026-12-25	a cell in another workbook
+# From this build on the program keeps an index (versions 1809 and 2005). Read on learn.microsoft.com, 2026-12-25.
+since_search	10827	10827	0	0	0	0	0	0	read	365	2026-12-25	exact lookups
+since_compare	12827	12827	0	0	0	0	0	0	read	365	2026-12-25	SUMIFS, COUNTIFS and their family
+# Borders for the words, in milliseconds. Microsoft: below 100 ms people do not notice it.
+noticed	100	1000	0	0	0	0	0	0	read	-	2026-12-25	milliseconds, not nanoseconds: people notice 0.1 s and wait from 1 s on; learn.microsoft.com, Improving calculation performance
+noticed_typing	100	300	0	0	0	0	0	0	own	-	2026-12-25	milliseconds: a third of a second after every single change is felt as a wait
+ABS	13.3333	30	0	0	0	0	0	0	measured	-	-	
+AND	26.6667	60	0	0	0	0	0	0	measured	-	-	
+AVERAGE	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+AVERAGEIF =	266.667	600	0	0	0	0	40	90	measured	-	-	
+AVERAGEIFS =	400	900	0	0	0	0	40	90	measured	-	-	
+CHOOSE	26.6667	60	0	0	0	0	0	0	measured	-	-	
+COLUMN	20	45	0	0	0	0	0	0	measured	-	-	
+CONCAT	200	450	0	0	0	0	0	0	measured	-	-	
+CONCATENATE	200	450	0	0	0	0	0	0	measured	-	-	
+COUNT	26.6667	60	0.666667	1.5	0	0	0	0	measured	-	-	
+COUNTA	26.6667	60	0.666667	1.5	0	0	0	0	measured	-	-	
+COUNTIF *	66.6667	150	20	45	0	0	0	0	measured	-	-	
+COUNTIF =	266.667	600	0	0	0	0	40	90	measured	-	-	
+COUNTIF = number	266.667	600	0	0	0	0	40	90	measured	-	-	
+COUNTIF >	66.6667	150	2	4.5	0	0	0	0	measured	-	-	
+COUNTIF running	40	90	3.33333	7.5	0	0	0	0	measured	-	-	
+COUNTIFS =	400	900	0	0	0	0	40	90	measured	-	-	
+COUNTIFS >	66.6667	150	2	4.5	0	0	0	0	measured	-	-	
+DATE	26.6667	60	0	0	0	0	0	0	measured	-	-	
+DAY	26.6667	60	0	0	0	0	0	0	measured	-	-	
+EDATE	26.6667	60	0	0	0	0	0	0	measured	-	-	
+EOMONTH	26.6667	60	0	0	0	0	0	0	measured	-	-	
+FIND	100	225	0	0	0	0	0	0	measured	-	-	
+FREQUENCY	66.6667	150	6.66667	15	0	0	0	0	measured	-	-	
+IF	16.6667	37.5	0	0	0	0	0	0	measured	-	-	
+IFERROR	13.3333	30	0	0	0	0	0	0	measured	-	-	
+IFNA	13.3333	30	0	0	0	0	0	0	measured	-	-	
+INDEX	33.3333	75	0	0	0	0	0	0	measured	-	-	
+INDIRECT	600	1350	0	0	0	0	0	0	measured	-	-	
+INT	13.3333	30	0	0	0	0	0	0	measured	-	-	
+ISBLANK	13.3333	30	0	0	0	0	0	0	measured	-	-	
+ISERROR	13.3333	30	0	0	0	0	0	0	measured	-	-	
+ISNA	13.3333	30	0	0	0	0	0	0	measured	-	-	
+ISNUMBER	13.3333	30	0	0	0	0	0	0	measured	-	-	
+ISTEXT	13.3333	30	0	0	0	0	0	0	measured	-	-	
+LARGE	26.6667	60	5.33333	12	0	0	0	0	measured	-	-	
+LEFT	60	135	0	0	0	0	0	0	measured	-	-	
+LEN	60	135	0	0	0	0	0	0	measured	-	-	
+LOOKUP	26.6667	60	2	4.5	0	0	0	0	measured	-	-	
+LOWER	66.6667	150	0	0	0	0	0	0	measured	-	-	
+MATCH array	26.6667	60	2	4.5	0	0	0	0	measured	-	-	
+MATCH exact	200	450	0	0	0	0	40	90	measured	-	-	
+MATCH exact number	166.667	375	0	0	0	0	26.6667	60	measured	-	-	
+MAX	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+MAXIFS =	400	900	0	0	0	0	40	90	measured	-	-	
+MEDIAN	26.6667	60	8	18	0	0	0	0	measured	-	-	
+MID	66.6667	150	0	0	0	0	0	0	measured	-	-	
+MIN	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+MINIFS =	400	900	0	0	0	0	40	90	measured	-	-	
+MOD	20	45	0	0	0	0	0	0	measured	-	-	
+MONTH	26.6667	60	0	0	0	0	0	0	measured	-	-	
+NETWORKDAYS	200	450	0	0	0	0	0	0	measured	-	-	
+NOT	26.6667	60	0	0	0	0	0	0	measured	-	-	
+NOW	40	90	0	0	0	0	0	0	measured	-	-	
+OFFSET	100	225	0	0	0	0	0	0	measured	-	-	
+OR	26.6667	60	0	0	0	0	0	0	measured	-	-	
+PERCENTILE	26.6667	60	8	18	0	0	0	0	measured	-	-	
+PERCENTILE.INC	26.6667	60	8	18	0	0	0	0	measured	-	-	
+PRODUCT	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+PRODUCT running	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+PROPER	66.6667	150	0	0	0	0	0	0	measured	-	-	
+QUARTILE	26.6667	60	8	18	0	0	0	0	measured	-	-	
+RAND	40	90	0	0	0	0	0	0	measured	-	-	
+RANK	26.6667	60	1.66667	3.75	0	0	0	0	measured	-	-	
+RANK.EQ	26.6667	60	1.66667	3.75	0	0	0	0	measured	-	-	
+RIGHT	60	135	0	0	0	0	0	0	measured	-	-	
+ROUND	26.6667	60	0	0	0	0	0	0	measured	-	-	
+ROUNDDOWN	26.6667	60	0	0	0	0	0	0	measured	-	-	
+ROUNDUP	26.6667	60	0	0	0	0	0	0	measured	-	-	
+ROW	20	45	0	0	0	0	0	0	measured	-	-	
+ROWS	20	45	0	0	0	0	0	0	measured	-	-	
+SEARCH	100	225	0	0	0	0	0	0	measured	-	-	
+SMALL	26.6667	60	5.33333	12	0	0	0	0	measured	-	-	
+STDEV	26.6667	60	1.66667	3.75	0	0	0	0	measured	-	-	
+STDEV.S	26.6667	60	1.66667	3.75	0	0	0	0	measured	-	-	
+SUBSTITUTE	133.333	300	0	0	0	0	0	0	measured	-	-	
+SUM running	26.6667	60	0.8	1.8	0	0	0	0	measured	-	-	
+SUMIF =	266.667	600	0	0	0	0	40	90	measured	-	-	
+SUMIF running	40	90	3.33333	7.5	0	0	0	0	measured	-	-	
+SUMIFS =	400	900	0	0	0	0	40	90	measured	-	-	
+SUMPRODUCT	26.6667	60	1.33333	3	0	0	0	0	measured	-	-	
+TEXT	333.333	750	0	0	0	0	0	0	measured	-	-	
+TEXTJOIN	200	450	0	0	0	0	0	0	measured	-	-	
+TODAY	40	90	0	0	0	0	0	0	measured	-	-	
+TRIM	66.6667	150	0	0	0	0	0	0	measured	-	-	
+UPPER	66.6667	150	0	0	0	0	0	0	measured	-	-	
+VALUE	100	225	0	0	0	0	0	0	measured	-	-	
+VLOOKUP exact	200	450	0	0	0	0	40	90	measured	-	-	
+VLOOKUP exact number	166.667	375	0	0	0	0	26.6667	60	measured	-	-	
+VLOOKUP sorted	133.333	300	0	0	0	0	0	0	measured	-	-	
+WORKDAY	200	450	0	0	0	0	0	0	measured	-	-	
+XLOOKUP exact	233.333	525	0	0	0	0	40	90	measured	-	-	
+YEAR	26.6667	60	0	0	0	0	0	0	measured	-	-	
+array IF	26.6667	60	2.66667	6	0	0	0	0	measured	-	-	
+array compare number	26.6667	60	2.66667	6	0	0	0	0	measured	-	-	
+array compare text	26.6667	60	5.33333	12	0	0	0	0	measured	-	-	
+array empty	0	0	1.33333	3	0	0	0	0	measured	-	-	
+array math	26.6667	60	2	4.5	0	0	0	0	measured	-	-	
+join	60	135	0	0	0	0	0	0	measured	-	-	

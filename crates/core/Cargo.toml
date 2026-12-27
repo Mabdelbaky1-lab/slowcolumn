@@ -1,0 +1,12 @@
+[package]
+name = "engine-core"
+description = "Reads a workbook and counts what every column of formulas costs. No dependencies, no unsafe code, no file or network access."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

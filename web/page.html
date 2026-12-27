@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<!-- The rule for this page. "connect-src 'none'": it can send nothing to anybody, and your browser enforces that. -->
+<meta http-equiv="Content-Security-Policy" content="{{policy}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{app.line}}">
+<link rel="canonical" href="{{here}}">
+<link rel="alternate" hreflang="en" href="{{here.en}}">
+<link rel="alternate" hreflang="ar" href="{{here.ar}}">
+<link rel="icon" href="{{icon}}">
+<style>{{css}}</style>
+</head>
+<body data-kind="{{kind}}" data-lang="{{fixed}}">
+{{body}}
+<script type="application/json" id="texts">{{texts}}</script>
+<script type="application/json" id="pages">{{pages}}</script>
+{{files}}
+{{scripts}}
+</body>
+</html>

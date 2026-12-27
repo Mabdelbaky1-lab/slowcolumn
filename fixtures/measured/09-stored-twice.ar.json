@@ -1,0 +1,291 @@
+{
+ "format": "sheet-cost-report/1",
+ "engine": "1.0.0",
+ "shows": "formulas",
+ "file": {
+  "bytes": 172094,
+  "unpacked": 1385226,
+  "written_by": "excel_windows",
+  "strict": false,
+  "macros": false,
+  "formulas": 0
+ },
+ "program": {
+  "chosen_by": "file",
+  "build": 20625,
+  "index_for_searches": true,
+  "index_for_conditions": true
+ },
+ "answer": {
+  "calculate_everything": {
+   "code": "no_formulas",
+   "sure": "sure",
+   "felt": "no",
+   "columns": [],
+   "but": [],
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0
+   }
+  },
+  "after_every_change": {
+   "code": "nothing",
+   "sure": "sure",
+   "felt": "no",
+   "columns": [],
+   "but": [],
+   "formulas": 0,
+   "formulas_perhaps": 0,
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0
+   },
+   "starts": [],
+   "counted": "cell_by_cell"
+  },
+  "when_it_opens": {
+   "calculates": "nothing",
+   "because": []
+  }
+ },
+ "columns": [],
+ "typing_calculates": "at_once",
+ "typing": [],
+ "beside": [],
+ "order_of_calculation": {
+  "longest_chain": 0,
+  "circles": 0,
+  "share_of_work_in_one_chain": 0,
+  "share_of_work_on_one_core": 0
+ },
+ "sheets": [
+  {
+   "sheet": 1,
+   "name": "المبيعات",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": true,
+   "cells": 20005,
+   "formulas": 0,
+   "filled_to": "E4001",
+   "used_to": "E4001",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "التاريخ"
+    },
+    {
+     "column": "B",
+     "heading": "المتجر"
+    },
+    {
+     "column": "C",
+     "heading": "الصنف"
+    },
+    {
+     "column": "D",
+     "heading": "العدد"
+    },
+    {
+     "column": "E",
+     "heading": "المبلغ"
+    }
+   ]
+  },
+  {
+   "sheet": 2,
+   "name": "حسب المتجر",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": true,
+   "cells": 28,
+   "formulas": 0,
+   "filled_to": "B16",
+   "used_to": "B16",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "المتجر"
+    },
+    {
+     "column": "B",
+     "heading": "المجموع: المبلغ"
+    }
+   ]
+  },
+  {
+   "sheet": 3,
+   "name": "حسب الصنف",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": true,
+   "cells": 84,
+   "formulas": 0,
+   "filled_to": "B44",
+   "used_to": "B44",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "الصنف"
+    },
+    {
+     "column": "B",
+     "heading": "المجموع: المبلغ"
+    }
+   ]
+  }
+ ],
+ "size": {
+  "parts": [
+   {
+    "kind": "cells",
+    "sheet": 1,
+    "parts": 1,
+    "bytes": 94716,
+    "unpacked": 728527
+   },
+   {
+    "kind": "pivot_data",
+    "parts": 10,
+    "bytes": 69961,
+    "unpacked": 640630
+   },
+   {
+    "kind": "rest",
+    "parts": 6,
+    "bytes": 1394,
+    "unpacked": 4608
+   },
+   {
+    "kind": "cells",
+    "sheet": 3,
+    "parts": 1,
+    "bytes": 1072,
+    "unpacked": 4117
+   },
+   {
+    "kind": "cells",
+    "sheet": 2,
+    "parts": 1,
+    "bytes": 653,
+    "unpacked": 1860
+   },
+   {
+    "kind": "formats",
+    "parts": 1,
+    "bytes": 500,
+    "unpacked": 1751
+   },
+   {
+    "kind": "texts",
+    "parts": 1,
+    "bytes": 406,
+    "unpacked": 3005
+   },
+   {
+    "kind": "names_and_settings",
+    "parts": 1,
+    "bytes": 390,
+    "unpacked": 728
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "same_pivot_data_twice",
+   "count": 2,
+   "bytes": 33167,
+   "unpacked": 315184
+  }
+ ],
+ "settings": {
+  "calculation": "automatic",
+  "engine": 191029,
+  "everything_when_it_opens": false,
+  "everything_at_every_change": false,
+  "circles_allowed": 0,
+  "one_core_only": false,
+  "rounds_like_displayed": false
+ },
+ "outside": {
+  "links_web": 0,
+  "links_network": 0,
+  "links_disk": 0,
+  "links_same_folder": 0,
+  "links_program": 0,
+  "links_unknown": 0,
+  "connections": 0,
+  "refresh_when_it_opens": 0,
+  "power_query": false
+ },
+ "prices": {
+  "for": "one core",
+  "yardstick": "the computer of the measurement",
+  "this_computer": {
+   "least": 0.8,
+   "most": 8.0
+  },
+  "cores": 7.8,
+  "cores_at_least": 2.0,
+  "people_notice_ms": 100.0,
+  "people_wait_ms": 1000,
+  "cores_used": 6.0,
+  "state": "none",
+  "measured_share": 1.0,
+  "list": {
+   "state": "measured",
+   "not_measured": []
+  },
+  "table": []
+ },
+ "not_known": [
+  "computer_and_program"
+ ],
+ "say": {
+  "view": "everything",
+  "not_the_reason": false,
+  "notes": [],
+  "first": {
+   "key": "app.name",
+   "with": {}
+  },
+  "then": [],
+  "card": [
+   {
+    "key": "card.head.unknown",
+    "with": {}
+   }
+  ],
+  "ask": {
+   "key": "ask.start.unknown",
+   "with": {}
+  },
+  "own": {
+   "about": 0,
+   "most": 0
+  },
+  "marks": [],
+  "times": {
+   "key": "ans.calculated.estimate",
+   "with": {}
+  },
+  "advice": [],
+  "big": [],
+  "also": [],
+  "sheets": []
+ }
+}

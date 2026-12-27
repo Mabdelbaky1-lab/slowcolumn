@@ -1,0 +1,241 @@
+{
+ "format": "sheet-cost-report/1",
+ "engine": "1.0.0",
+ "shows": "formulas",
+ "file": {
+  "bytes": 104024,
+  "unpacked": 1132289,
+  "written_by": "excel_windows",
+  "strict": false,
+  "macros": false,
+  "formulas": 0
+ },
+ "program": {
+  "chosen_by": "file",
+  "build": 20625,
+  "index_for_searches": true,
+  "index_for_conditions": true
+ },
+ "answer": {
+  "calculate_everything": {
+   "code": "no_formulas",
+   "sure": "sure",
+   "felt": "no",
+   "columns": [],
+   "but": [],
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0
+   }
+  },
+  "after_every_change": {
+   "code": "nothing",
+   "sure": "sure",
+   "felt": "no",
+   "columns": [],
+   "but": [],
+   "formulas": 0,
+   "formulas_perhaps": 0,
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0
+   },
+   "starts": [],
+   "counted": "cell_by_cell"
+  },
+  "when_it_opens": {
+   "calculates": "nothing",
+   "because": []
+  }
+ },
+ "columns": [],
+ "typing_calculates": "at_once",
+ "typing": [],
+ "beside": [
+  {
+   "kind": "colour_rules",
+   "sheet": 1,
+   "count": 6000,
+   "cells": 30000,
+   "seconds": {
+    "least": 0,
+    "about": 0,
+    "most": 0.02639
+   },
+   "verdict": "fine",
+   "sure": "sure",
+   "proof": "too_small_even_in_the_dear_case",
+   "share": {
+    "least": 0,
+    "most": 0
+   }
+  }
+ ],
+ "order_of_calculation": {
+  "longest_chain": 0,
+  "circles": 0,
+  "share_of_work_in_one_chain": 0,
+  "share_of_work_on_one_core": 0
+ },
+ "sheets": [
+  {
+   "sheet": 1,
+   "name": "Tasks",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": false,
+   "cells": 10005,
+   "formulas": 0,
+   "filled_to": "E2001",
+   "used_to": "E2001",
+   "empty_cells_with_format": 0,
+   "colour_rules": 6000,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "Task"
+    },
+    {
+     "column": "B",
+     "heading": "Due"
+    },
+    {
+     "column": "C",
+     "heading": "Person"
+    },
+    {
+     "column": "D",
+     "heading": "State"
+    },
+    {
+     "column": "E",
+     "heading": "Age in days"
+    }
+   ]
+  }
+ ],
+ "size": {
+  "parts": [
+   {
+    "kind": "cells",
+    "sheet": 1,
+    "parts": 1,
+    "bytes": 95908,
+    "unpacked": 1034997
+   },
+   {
+    "kind": "texts",
+    "parts": 1,
+    "bytes": 5491,
+    "unpacked": 92857
+   },
+   {
+    "kind": "rest",
+    "parts": 4,
+    "bytes": 910,
+    "unpacked": 2184
+   },
+   {
+    "kind": "formats",
+    "parts": 1,
+    "bytes": 500,
+    "unpacked": 1751
+   },
+   {
+    "kind": "names_and_settings",
+    "parts": 1,
+    "bytes": 297,
+    "unpacked": 500
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "copied_colour_rules",
+   "sheet": 1,
+   "count": 6000,
+   "different": 3
+  }
+ ],
+ "settings": {
+  "calculation": "automatic",
+  "engine": 191029,
+  "everything_when_it_opens": false,
+  "everything_at_every_change": false,
+  "circles_allowed": 0,
+  "one_core_only": false,
+  "rounds_like_displayed": false
+ },
+ "outside": {
+  "links_web": 0,
+  "links_network": 0,
+  "links_disk": 0,
+  "links_same_folder": 0,
+  "links_program": 0,
+  "links_unknown": 0,
+  "connections": 0,
+  "refresh_when_it_opens": 0,
+  "power_query": false
+ },
+ "prices": {
+  "for": "one core",
+  "yardstick": "the computer of the measurement",
+  "this_computer": {
+   "least": 0.8,
+   "most": 8.0
+  },
+  "cores": 7.8,
+  "cores_at_least": 2.0,
+  "people_notice_ms": 100.0,
+  "people_wait_ms": 1000,
+  "cores_used": 6.0,
+  "state": "none",
+  "measured_share": 1.0,
+  "list": {
+   "state": "measured",
+   "not_measured": []
+  },
+  "table": []
+ },
+ "not_known": [
+  "time_of_colour_rules",
+  "computer_and_program"
+ ],
+ "say": {
+  "view": "everything",
+  "not_the_reason": false,
+  "notes": [],
+  "first": {
+   "key": "app.name",
+   "with": {}
+  },
+  "then": [],
+  "card": [
+   {
+    "key": "card.head.unknown",
+    "with": {}
+   }
+  ],
+  "ask": {
+   "key": "ask.start.unknown",
+   "with": {}
+  },
+  "own": {
+   "about": 0,
+   "most": 0
+  },
+  "marks": [],
+  "times": {
+   "key": "ans.calculated.estimate",
+   "with": {}
+  },
+  "advice": [],
+  "big": [],
+  "also": [],
+  "sheets": []
+ }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "engine-say"
+description = "Chooses the true sentences for an answer of the engine. No dependencies, no unsafe code, and no word out of a file."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+engine-core = { path = "../core" }
+
+[features]
+# The words themselves, for the terminal. The page has its own copy of the texts, so the module for the web leaves them out.
+words = []

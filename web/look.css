@@ -1,0 +1,218 @@
+/* The look. Every colour and every size stands at the top; LOOK.md explains them. Works from left to right and from right to left. */
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Regular-Latin1.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-SemiBold-Latin1.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF }
+
+:root {
+  color-scheme: light dark;
+  --page: #FFFFFF; --tint: #F4F6F7; --cell: #FFFFFF; --head: #E8ECEF; --line: #CFD6DB; --ink: #1A2329; --quiet: #54616A;
+  --worst: #F2A600; --worst-line: #D89200; --slow: #FCE5B0; --slow-line: #EBCB84; --on: #1A2329; --read: #1F6FCC; --size: #5F7480;
+  --void: #D5DCE0;
+  --side: clamp(16px, 3.4vw, 48px); --row: 28px; --text: 17px; --small: 15px;
+}
+@media (prefers-color-scheme: dark) { :root:not(.paper) {
+  --page: #182026; --tint: #1F2930; --cell: #1F2930; --head: #2D3941; --line: #414E57; --ink: #EEF2F4; --quiet: #AAB6BD;
+  --worst: #D28E05; --worst-line: #B87B00; --slow: #4D3E17; --slow-line: #6B5721; --on: #13191D; --read: #4A98EA; --size: #8A9EAA; --void: #35434C;
+} }
+
+* { box-sizing: border-box }
+main { flex: 1 0 auto } body > * { width: 100% } body > script { display: none } .paper body { display: block } .paper body > :not(.a4) { width: auto }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--page); color: var(--ink); font: 400 var(--text)/1.55 Plex, system-ui, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: break-word }
+:lang(ar) { line-height: 1.75 }
+p, li, dd, figcaption { text-wrap: pretty }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0 }
+h1, h2, h3, b, th { font-weight: 600 }
+h1 { font-size: clamp(27px, 2.9vw, 40px); line-height: 1.2; letter-spacing: -.012em; text-wrap: balance }
+h2 { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.3; letter-spacing: -.006em }
+h3 { font-size: 18px; line-height: 1.4 }
+:lang(ar) h1, :lang(ar) h2, h1:lang(ar), h2:lang(ar) { letter-spacing: 0; line-height: 1.45 }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+code, .formula, .place { font: inherit; direction: ltr; unicode-bidi: isolate } .do code, dd p code, .big code, .plainer code, .checked code { background: var(--tint); box-shadow: 0 0 0 1px var(--line); border-radius: 2px; padding: 1px 5px; margin-inline: 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone } .f { overflow-wrap: anywhere } .f span:not(.long) { white-space: nowrap }
+button, input { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--read); outline-offset: 2px }
+[hidden] { display: none !important }
+bdi, .plainer tbody th { overflow-wrap: anywhere } /* names come out of a file and can be one word of any length */
+.quiet { color: var(--quiet) } .small { font-size: var(--small); line-height: 1.5 } :lang(ar) .small { line-height: 1.7 }
+.wide { max-width: 1440px; margin-inline: auto; padding-inline: var(--side) }
+.read { max-width: 68ch }
+
+/* Top line */
+.top { display: flex; align-items: center; gap: 28px; min-height: 64px }
+.top .name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 19px; text-decoration: none; margin-inline-end: auto; white-space: nowrap }
+.top .name svg { width: 26px; height: 26px; flex: none }
+.top a:not(.name) { font-size: var(--small); white-space: nowrap }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; font-weight: 600; font-size: var(--text); cursor: pointer; text-decoration: none; white-space: nowrap }
+.button.main { background: var(--ink); color: var(--page) }
+.button:hover { box-shadow: 0 0 0 1.5px var(--ink) }
+.button:active { transform: translateY(1px) }
+.button.little { min-height: 36px; padding: 0 14px; font-size: var(--small) }
+.plain { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: var(--small) }
+
+/* The picture. All rows lie on lines of 28 px, like the rows of a sheet */
+.picture { display: flex; gap: 6px; background: var(--tint); border-block: 1px solid var(--line); overflow: hidden; position: relative }
+.picture.small { gap: 4px; --row: 26px }
+.gutter { width: 40px; flex: none; margin-inline-end: -6px; background: var(--head); color: var(--quiet); font-size: 13px; text-align: center; border-inline-end: 1px solid var(--line); height: calc(var(--row) * 8) }
+.gutter span { display: block; height: var(--row); line-height: var(--row); border-bottom: 1px solid var(--line) } .gutter span:nth-last-child(-n+1) { border: 0 }
+.sheet { flex: none; display: flex; flex-direction: column }
+.cols { display: flex; background: var(--cell) }
+.col { flex: none; position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; height: calc(var(--row) * 8); margin: 0; padding: 0; border: 0; border-inline-end: 1px solid var(--line); border-radius: 0; text-align: start; overflow: hidden; white-space: nowrap; cursor: pointer; font-size: 14px; color: var(--ink);
+  background: linear-gradient(var(--line), var(--line)) 0 calc(var(--row) - 1px) / 100% 1px no-repeat, repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)) }
+.col > span { flex: none; display: block; height: var(--row); line-height: var(--row); padding-inline: 9px } .small .col > span { padding-inline: 6px }
+.picture .col > .letter { padding: 0 } .col .letter.little { font-size: 12px } .col .letter { background: var(--head); color: var(--quiet); text-align: center; padding: 0; border-bottom: 1px solid var(--line); direction: ltr }
+.col .formula { text-align: left; padding-inline: 9px } [dir=rtl] > .col .formula { text-align: right } .col .formula:nth-of-type(4) { opacity: .62 } .col .formula:nth-of-type(5) { opacity: .34 }
+.col .percent { position: absolute; inset-inline: 0; bottom: 0; height: calc(var(--row) * 2 + 1px); display: flex; align-items: center; gap: 12px; padding: 0 9px; line-height: 1; background: var(--cell) } .col.worst .percent { background: var(--worst) } .col.slow .percent { background: var(--slow); inset: auto 1px 1px } .col.unknown .percent { background: none }
+.small .col .percent { padding: 0 6px }
+.col .percent b { font-size: 32px; letter-spacing: -.01em } .small .col .percent b { font-size: 24px } .col .percent b.low { font-size: 14px; font-weight: 600; margin-inline: -7px } .small .col .percent b.low { margin-inline: -4px }
+.col .percent .seconds { height: auto; padding: 0; line-height: 1.2; padding-top: 9px }
+.col.group .percent:not(:has(b)) { background: none } .col.group:has(.percent b):not(.worst, .slow)::after { bottom: calc(var(--row) * 2 + 1px) }
+.col.group:not(.worst, .slow)::after { content: ""; position: absolute; inset: var(--row) 0 0; opacity: .75; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / var(--n))) }
+.col.slow { background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--slow-line) calc(var(--row) - 1px) var(--row)) var(--slow); box-shadow: inset 0 0 0 1px var(--size); border-inline-end-color: var(--size) }
+.col.slow .letter { color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--size) }
+.col.worst { background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--worst-line) calc(var(--row) - 1px) var(--row)) var(--worst); color: var(--on); box-shadow: 0 0 0 2px var(--ink); z-index: 1; border: 0 }
+.col.worst .letter { background: var(--ink); color: var(--page); font-weight: 600; border: 0 }
+.col.unknown { background: repeating-linear-gradient(135deg, var(--head) 0 5px, var(--cell) 5px 10px); box-shadow: inset 0 0 0 1px var(--size) }
+.col.unknown .letter { color: var(--ink); font-weight: 600 } .col.unknown .ask { position: absolute; inset: auto 0 50%; padding: 0; text-align: center; font-weight: 600; font-size: 17px }
+.col:hover:not(.worst), .col.here:not(.worst) { filter: brightness(.965) } .col:focus-visible { outline-offset: -4px; z-index: 2 }
+.tab { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: 32px; padding: 0 9px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; background: var(--head); cursor: pointer; font-size: 14px; white-space: nowrap; overflow: hidden; text-align: start }
+.small .tab { padding: 0 6px } .tab .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis } .tab span:not(.name) { color: var(--quiet) }
+.tab:hover { box-shadow: inset 0 -2px 0 var(--ink) } .tab:focus-visible { outline-offset: -4px }
+.picture.moving .sheet, .picture.moving .col { transition: width .68s cubic-bezier(.22, .8, .2, 1) } .picture.moving .percent, .picture.moving .formula, .picture.moving .heading { animation: come .3s .45s both }
+@keyframes come { from { opacity: 0 } }
+.picture + .file { display: flex; flex-wrap: wrap; gap: 4px 22px; min-height: 34px; align-items: center; background: var(--tint); border-bottom: 1px solid var(--line); font-size: 14px }
+.key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-inline-start: auto } .key span { display: inline-flex; align-items: center; gap: 7px } .key i { width: 15px; height: 15px; background: var(--worst); box-shadow: 0 0 0 1.5px var(--ink) } .key i.slow { background: var(--slow); box-shadow: 0 0 0 1px var(--size) } .key i.unknown { background: repeating-linear-gradient(135deg, var(--head) 0 3px, var(--cell) 3px 6px); box-shadow: 0 0 0 1px var(--size) }
+.line .say { display: flex; flex-wrap: wrap; gap: 2px 18px }
+.line { display: flex; flex-wrap: wrap; gap: 2px 18px; min-height: 52px; align-items: center; padding-block: 8px } .line bdi { unicode-bidi: isolate }
+.over { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; margin-block: 30px 10px } .over .caption { font-weight: 600 }
+.path { display: flex; gap: 14px; align-items: baseline }
+
+/* A column letter in a sentence looks like the head of a column, so nobody reads the letter I as a word */
+.token { display: inline-block; min-width: 1.35em; padding: 0 .3em; background: var(--ink); color: var(--page); text-align: center; line-height: 1.12; direction: ltr; unicode-bidi: isolate; letter-spacing: 0 }
+.row-file { display: flex; flex-wrap: wrap; gap: 4px 22px; width: 100%; align-items: center }
+.reads { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 12px }
+.progress { height: 4px; background: var(--head); margin-top: 26px } .progress i { display: block; height: 100%; background: var(--ink) }
+.pair { display: flex } .pair .less { flex: none; min-width: 0 } .pair .less .picture { border-inline-end: 1px solid var(--line) }
+.saved { flex: 1; min-width: 0; border: 2px dashed var(--size); border-inline-start: 0; display: grid; place-items: center; text-align: center; font-weight: 600; font-size: clamp(17px, 2vw, 28px); padding: 8px; line-height: 1.35; container-type: inline-size } @container (max-width: 74px) { .saved span { display: none } }
+.part > .wide > .row, .row { margin-top: 16px } fieldset { border: 0; margin: 0; padding: 0; min-width: 0 } fieldset.separator { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px } legend { float: inline-start; padding: 0; font-size: var(--small) } .views { margin-top: 24px }
+.again { margin-top: 18px; max-width: 72ch } .pair + .below { padding-top: 14px } .part h2 + table { margin-top: 14px } .places + p { margin-top: 24px } .places + p + .again { margin-top: 28px }
+.hurry { border-inline-start: 2px solid var(--ink); padding-inline-start: 18px; margin-top: 28px; max-width: 74ch } .hurry p { margin-top: 3px }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 48px; margin-top: 18px } .two .hurry { margin-top: 0 }
+.do { counter-reset: d; list-style: none; margin: 0; padding: 0 } * + .do { margin-top: 8px } .do li { counter-increment: d; position: relative; padding-inline-start: 27px } .do li::before { content: counter(d) "."; position: absolute; inset-inline-start: 2px; font-weight: 600 } .do li + li { margin-top: 2px }
+.mouse { display: inline } .touch { display: none } @media (pointer: coarse) { .mouse { display: none } .touch { display: inline } .ways .watch { display: none } }
+.todo .head .mini { flex: none } .todo .head { display: flex; gap: 24px; align-items: center; padding-block: 18px } .todo .head h3 { font-size: 20px }
+
+/* Two choices */
+.choice { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1.5px solid var(--ink); border-radius: 3px } .choice label { position: relative; padding: 8px 16px; cursor: pointer; font-size: var(--small); line-height: 1.35 } .choice label + label { border-inline-start: 1.5px solid var(--ink) }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer } .choice label:has(:checked) { background: var(--ink); color: var(--page) } .choice label:has(:focus-visible) { outline: 3px solid var(--read); outline-offset: 2px } .choice b { display: block }
+
+/* Empty page */
+.start { padding-block: clamp(22px, 4.6vh, 56px) 30px } .start h1 { font-size: clamp(33px, 4.1vw, 58px); line-height: 1.08; letter-spacing: -.02em } .start p { font-size: clamp(17px, 1.4vw, 20px); max-width: 60ch; margin-top: 16px; color: var(--quiet) } :lang(ar) .start h1 { letter-spacing: 0; line-height: 1.35 }
+.blank { position: relative; height: calc(var(--row) * 11 + 1px); border-block: 1px solid var(--line); overflow: hidden; background: var(--cell); --w: 112px; --g: 40px;
+  background-image: linear-gradient(var(--head), var(--head)), linear-gradient(var(--line), var(--line)); background-size: 100% var(--row), 100% 1px; background-position: 0 0, 0 calc(var(--row)); background-repeat: no-repeat }
+.blank .lines { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)) }
+.blank .letters { position: absolute; inset: 0; display: flex; padding-inline-start: var(--g); color: var(--quiet); font-size: 14px } .blank .letters span { flex: none; width: var(--w); border-inline-end: 1px solid var(--line); text-align: center; line-height: var(--row) }
+.blank .numbers { position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--g); background: var(--head); border-inline-end: 1px solid var(--line); color: var(--quiet); font-size: 13px; text-align: center } .blank .numbers span { display: block; height: var(--row); line-height: var(--row); border-bottom: 1px solid var(--line) }
+.drop { position: absolute; inset-inline-start: calc(var(--g) + var(--w)); top: calc(var(--row) * 2 - 1px); width: calc(var(--w) * 6 + 1px); height: calc(var(--row) * 7 + 1px); background: var(--cell); border: 2px solid var(--ink); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 28px }
+.drop::after { content: ""; position: absolute; width: 11px; height: 11px; inset-inline-end: -7px; bottom: -7px; background: var(--ink); border: 2px solid var(--cell) } .drop strong { font-size: 26px; line-height: 1.25; font-weight: 600 } :lang(ar) .drop strong { line-height: 1.5 } .drop .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.ants { border-color: transparent; background: var(--slow); --a: var(--ink) } .ants::before { content: ""; position: absolute; inset: -2px; pointer-events: none; animation: ants .5s linear infinite;
+  background: linear-gradient(90deg, var(--a) 60%, transparent 0) 0 0 / 14px 2px repeat-x, linear-gradient(90deg, var(--a) 60%, transparent 0) 0 100% / 14px 2px repeat-x, linear-gradient(var(--a) 60%, transparent 0) 0 0 / 2px 14px repeat-y, linear-gradient(var(--a) 60%, transparent 0) 100% 0 / 2px 14px repeat-y }
+@keyframes ants { to { background-position: 14px 0, -14px 100%, 0 -14px, 100% 14px } }
+.trust { padding-block: 34px 56px } .trust > p { margin-top: 8px } .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px 40px; margin-top: 24px; list-style: none } .ways h3 { margin-bottom: 2px } .ways p { font-size: var(--small); line-height: 1.55; color: var(--quiet) } .ways li { border-top: 2px solid var(--ink); padding-top: 10px }
+
+/* Answer */
+.answer { padding-block: 30px 0 } .answer .first { display: flex; gap: 24px 40px; align-items: flex-start; justify-content: space-between } .answer h1 { max-width: 25em } .answer h1 > span { display: block } .answer h1 + p, .answer .lead { margin-top: 12px; max-width: 68ch } .below { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 2px } .calc { max-width: 78ch }
+.mine { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px } .mine input:not([type=checkbox]) { width: 84px; height: 40px; border: 1.5px solid var(--size); border-radius: 3px; background: var(--cell); padding: 0 10px; text-align: end } .mine label { font-weight: 600 } .mine select { font: inherit; font-size: var(--small); height: 40px; max-width: 100%; min-width: 0; border: 1.5px solid var(--size); border-radius: 3px; background: var(--cell); color: var(--ink); padding: 0 10px } .mine [aria-invalid=true], .tools [aria-invalid=true] { border: 2.5px solid var(--ink); text-decoration: underline wavy } .mine .count-how { flex: 0 0 100%; order: -1 } .mine > label { order: -2 } .now { margin-top: 8px }
+.blankside { flex: 1; border-block: 1px solid var(--line) }
+.said { position: fixed; inset: auto auto 0 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .said.shown { position: sticky; inset: auto 0 12px; width: fit-content; max-width: calc(100% - 24px); height: auto; clip-path: none; margin: 14px auto 0; padding: 10px 18px; background: var(--ink); color: var(--page); font-weight: 600; font-size: var(--small); z-index: 3 } .aside { position: fixed; inset: 0 auto auto 0; opacity: 0; width: 1px; height: 1px }
+.part { padding-block: 44px 0 } .part > .wide > p { margin-top: 6px; max-width: 72ch }
+.separator { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; font-size: var(--small) } .separator .choice label { padding: 5px 13px } .separator .choice code { white-space: nowrap }
+
+/* One change */
+.todo { border-top: 1px solid var(--line); margin-top: 0 } .todos { margin-top: 20px; border-bottom: 1px solid var(--line) } .todo summary { display: grid; grid-template-columns: 76px 1fr auto; gap: 4px 24px; align-items: center; padding-block: 18px; cursor: pointer; list-style: none } .todo summary::-webkit-details-marker { display: none }
+.mini { grid-row: span 2; align-self: start; width: 76px; border: 2px solid var(--ink); background: var(--worst); color: var(--on); text-align: center; font-weight: 600; display: block } .mini b { display: block; background: var(--ink); color: var(--page); line-height: 28px; direction: ltr } .mini span { display: block; line-height: 40px; font-size: 20px } .mini.slow { background: var(--slow); color: var(--ink); border: 1px solid var(--size) } .mini.slow b { background: var(--head); color: var(--ink); border-bottom: 1px solid var(--size) } .mini.unknown { background: repeating-linear-gradient(135deg, var(--head) 0 5px, var(--cell) 5px 10px); border: 1px solid var(--size); color: var(--ink) } .mini.unknown b { background: var(--head); color: var(--ink) } .mini.empty { background: none; border: 1px solid var(--size) } .mini.empty b { background: var(--head); color: var(--ink); border-bottom: 1px solid var(--size) } .mini.empty span { height: 40px; background: var(--void) } .mini.rules { background: none; border: 1px solid var(--size) } .mini.rules b { background: var(--head); color: var(--ink) } .mini.rules i { display: block; height: 14px; border-top: 1px solid var(--size) }
+.todo summary h3 { font-size: 20px; align-self: end } .todo summary p { align-self: start; color: var(--quiet) } .todo .arrow { grid-row: span 2; width: 12px; height: 12px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-inline: 8px; transition: transform .15s } .todo[open] .arrow { transform: rotate(-135deg) } .todo summary:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px }
+.todo .body { padding: 0 0 30px; padding-inline-start: 100px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px } .todo dl { display: grid; grid-template-columns: minmax(112px, max-content) minmax(0, 1fr); gap: 12px 24px; align-content: start } .todo dt { font-weight: 600; padding-top: 0 } .todo dt.bar { line-height: 42px } .todo dd p + p { margin-top: 4px } .todo dd p + .plainer { margin-top: 10px }
+.bar { display: flex; align-items: stretch } dd.bar { min-height: 42px; border: 1px solid var(--size); background: var(--cell); direction: ltr } .bar .place { flex: 0 0 auto; max-width: 45%; overflow-wrap: anywhere; min-width: 62px; padding: 7px 12px; border-inline-end: 1px solid var(--size); background: var(--head); text-align: center } .bar code { flex: 1; padding: 7px 14px; overflow-wrap: anywhere; min-width: 0; text-align: left } .bar .button { border: 0; border-inline-start: 1px solid var(--size); border-radius: 0; background: var(--ink); color: var(--page); min-height: 40px; min-width: 92px }
+.bar .button:hover { box-shadow: none; text-decoration: underline; text-underline-offset: 3px }
+.checked { list-style: none; margin-top: 4px } .checked li { position: relative; padding-inline-start: 27px } .checked svg { position: absolute; inset-inline-start: 2px; top: .38em; width: 16px; height: 16px } :lang(ar) .checked svg { top: .5em }
+.drawing { width: 232px; font-size: 14px; line-height: 1.4; color: var(--quiet) } .drawing svg { display: block; width: 100%; height: auto; margin-bottom: 6px } .drawing figure + figure { margin-top: 18px } .drawing .r { fill: var(--read) } .drawing .e { fill: var(--head) } .drawing .f { fill: none; stroke: var(--read); stroke-width: 2 } .drawing .l { stroke: var(--line); stroke-width: 1 }
+
+/* What makes the file big */
+.big { width: 100%; margin-top: 16px; border-collapse: collapse } .big td, .big th { text-align: start; vertical-align: top; padding: 13px 0; border-top: 1px solid var(--line); padding-inline-end: 24px; font-weight: 400 } .big tr:last-child > * { border-bottom: 1px solid var(--line) } .big th { width: 31% } .big thead th { color: var(--quiet); font-size: var(--small); border: 0; padding-block: 0 6px } .big .meter { width: 25% } .big .open { width: 14%; white-space: nowrap } .big .meter div { display: grid; grid-template-columns: minmax(0, 1fr) 82px; align-items: center; gap: 12px; white-space: nowrap } .big:lang(ar) .meter div { grid-template-columns: minmax(0, 1fr) 96px } .big i { display: block; height: 18px; background: var(--size); border-start-end-radius: 4px; border-end-end-radius: 4px; min-width: 2px } .big .do { color: var(--quiet) }
+
+/* A sheet in true height: the list on top, coloured empty rows below */
+.tall { display: flex; margin-top: 28px; height: calc(var(--row) * 8); border-block: 1px solid var(--line); background: var(--tint) } .tall .gutter { width: 64px; display: flex; flex-direction: column; margin: 0; height: 100% } .tall .gutter span { height: var(--row); flex: none } .tall .gutter span:nth-child(2) { border: 0; line-height: 12px; height: 12px } .tall .gutter span:nth-child(3) { border: 0 } .tall .gutter span:last-child { margin-top: auto; border: 0 }
+.sheet-tall { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; background: var(--void) } .sheet-tall .heads { display: flex; background: var(--head); border-bottom: 1px solid var(--line); height: var(--row); flex: none } .sheet-tall .heads span { flex: 1; text-align: center; border-inline-end: 1px solid var(--line); color: var(--quiet); font-size: 14px; line-height: var(--row) }
+.sheet-tall .used { display: block; flex: none; min-height: 3px; background: var(--ink) } .sheet-tall .ends { font-size: 14px; line-height: 1.3; padding: 7px 14px 0 } .sheet-tall .void { position: absolute; inset-inline: 14px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px } .sheet-tall .void b { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.25 }
+.tall + .file { background: var(--tint); border-bottom: 1px solid var(--line); min-height: 34px; display: flex; align-items: center; font-size: 14px }
+
+/* Practice files */
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px } .files { width: 100%; border-collapse: collapse; margin-top: 26px } .files th, .files td { text-align: start; vertical-align: top; padding: 12px 0; padding-inline-end: 26px; border-top: 1px solid var(--line); font-weight: 400 } .files tbody tr:last-child > * { border-bottom: 1px solid var(--line) } .files tbody th { font-weight: 600; white-space: nowrap } .files thead th { color: var(--quiet); font-size: var(--small); border: 0; padding-block: 0 6px } .files .n { white-space: nowrap; text-align: end } .files p.reason { margin-top: 2px; font-weight: 600 } .acts-file { white-space: nowrap } .files .acts-file { padding-block: 8px; padding-inline-end: 0; text-align: end } .acts-file > * + * { margin-inline-start: 18px } .acts-file a:not(.button) { font-size: var(--small) }
+
+/* Steps, mistakes */
+.look-first { border-inline-start: 2px solid var(--ink); padding-inline-start: 18px; margin: 22px 0 28px; max-width: 78ch } .look-first .seen { margin-top: 10px }
+.tests { list-style: none; counter-reset: s; margin-top: 18px; border-bottom: 1px solid var(--line) } .tests li { counter-increment: s; border-top: 1px solid var(--line); padding-block: 20px; display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px 28px } .tests li::before { content: counter(s); font-weight: 600; font-size: 26px; line-height: 1.1 } .tests h3 + p { margin-top: 2px } .tests .skip { color: var(--quiet) } .tests .skip .seen { display: none }
+.seen { display: grid; gap: 8px; align-content: start } .seen label { position: relative; display: grid; grid-template-columns: 22px 62px minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 9px 14px; border: 1px solid var(--size); border-radius: 3px; cursor: pointer } .seen input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); position: relative; top: 3px } .seen label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--tint) } .seen label:hover { border-color: var(--ink) }
+.places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 48px; margin-top: 20px } .places > div { border-top: 2px solid var(--ink); padding-top: 10px } .places p { margin-top: 2px }
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px }
+.no { padding-block: clamp(30px, 8vh, 90px) 70px } .no p { margin-top: 14px; max-width: 64ch } .no .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px } .no .kept { color: var(--quiet) }
+.no .how { display: block; border-inline-start: 2px solid var(--ink); padding-inline-start: 18px }
+
+/* More about the file: closed rows */
+.more { border-top: 1px solid var(--line) } .more:last-of-type { border-bottom: 1px solid var(--line) } .more summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding-block: 16px; padding-inline-end: 44px; position: relative; cursor: pointer; list-style: none } .more summary::-webkit-details-marker { display: none } .more h2 { font-size: 20px } .more summary p { color: var(--quiet) } .more .arrow { position: absolute; inset-inline-end: 8px; top: 23px; width: 12px; height: 12px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s } .more[open] .arrow { transform: rotate(-135deg); top: 29px } .more summary:hover h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px } .more .body { padding-bottom: 22px } .more .body > p { margin-top: 12px; max-width: 72ch } .mores { margin-top: 36px }
+.plainer { border-collapse: collapse; width: 100%; max-width: 900px } .plainer th, .plainer td { text-align: start; vertical-align: top; padding: 9px 0; padding-inline-end: 28px; border-top: 1px solid var(--line); font-weight: 400 } .plainer thead th { color: var(--quiet); font-size: var(--small); border: 0; padding-block: 0 6px } .plainer tbody th { font-weight: 600; width: 28%; min-width: 7.5em } .plainer .swatch { display: inline-block; width: 26px; height: 18px; border: 1px solid var(--size); vertical-align: -3px; margin-inline-end: 12px } .note + .note { margin-top: -8px }
+.diff { max-width: none } .diff th { width: 26% } .diff td { width: 37% } .diff td p { color: var(--quiet) }
+.note { display: flex; gap: 12px; align-items: baseline; background: var(--tint); border: 1px solid var(--size); border-radius: 3px; padding: 10px 16px; margin-block: 0 18px; max-width: 74ch }
+.see { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 20px 48px; align-items: center; padding-block: 0 20px } .see h2 + p { margin-top: 6px } .see .links { margin-top: 10px; font-size: var(--small) }
+/* The plain drawing on the empty page: letters and widths, nothing invented */
+.lesson { display: flex; border: 1px solid var(--line); background: var(--cell) } .lesson i { flex: 1 1 0; min-width: 0; height: calc(var(--row) * 4); font-style: normal; border-inline-start: 1px solid var(--line); background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)) } .lesson i:first-child { border: 0 } .lesson b { display: block; height: var(--row); line-height: var(--row); text-align: center; background: var(--head); color: var(--quiet); font-weight: 400; font-size: 14px }
+.lesson .worst { background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--worst-line) calc(var(--row) - 1px) var(--row)) var(--worst); box-shadow: 0 0 0 2px var(--ink); position: relative } .lesson .worst b { background: var(--ink); color: var(--page); font-weight: 600 } .lesson .slow { background: repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--slow-line) calc(var(--row) - 1px) var(--row)) var(--slow) } .lesson .slow b { color: var(--ink); font-weight: 600 }
+
+/* Table */
+.numbers { width: 100%; border-collapse: collapse; font-size: var(--small) } .numbers th, .numbers td { text-align: start; padding: 7px 14px 7px 0; padding-inline: 0 18px; border-bottom: 1px solid var(--line); vertical-align: top } .numbers thead th { color: var(--quiet); font-weight: 400; background: var(--page) } .numbers .n { text-align: end } .numbers .worst > :first-child { box-shadow: inset 4px 0 0 var(--worst); padding-inline-start: 12px } [dir=rtl] .numbers .worst > :first-child { box-shadow: inset -4px 0 0 var(--worst) } .scroll { overflow-x: auto }
+
+/* Share */
+dialog { border: 2px solid var(--ink); background: var(--page); color: var(--ink); padding: 26px 28px; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; border-radius: 3px } dialog::backdrop { background: rgb(20 28 34 / .55) } dialog canvas { display: block; width: 100%; height: auto; border: 1px solid var(--line); margin-block: 16px } dialog h2:focus { outline: none } dialog .made { margin-top: 12px } dialog .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px } dialog label { display: flex; gap: 10px; align-items: center; margin-top: 12px } dialog input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ink) }
+
+.acts { display: flex; flex-direction: column; gap: 10px; flex: none }
+
+/* One page for the manager: always light, A4 */
+.paper { color-scheme: light } .paper body { background: #DDE2E5; font-size: 16px } .tools { max-width: 794px; margin: 0 auto; padding: 18px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: var(--small) } .tools label { font-weight: 600 } .names-line { flex-basis: 100% } .names-line input { width: 20px !important; height: 20px !important; margin: 0; margin-inline-end: 8px !important; vertical-align: -4px; accent-color: var(--ink) } .names-line span { margin-inline-start: 14px } .tools input { width: 74px; height: 38px; margin-inline-start: 10px; border: 1.5px solid var(--size); border-radius: 3px; background: var(--cell); padding: 0 10px; text-align: end } .tools .button { margin-inline-start: auto; background: var(--page) }
+.a4 { width: 794px; min-height: 1123px; margin: 0 auto 40px; background: var(--page); padding: 48px 52px 34px; display: flex; flex-direction: column; line-height: 1.45 } .a4:lang(ar) { line-height: 1.6 } .a4 h1 { font-size: 28px } .a4 .day { font-size: 18px; margin-top: 8px } .a4 .caption { font-weight: 600; margin: 16px 0 6px } .a4 h2 { font-size: 18px; margin-top: 18px } .a4 h2 + p { margin-top: 0 } .a4 .plainer { margin-top: 8px; font-size: 14px } .a4 .plainer th, .a4 .plainer td { padding-block: 6px } .a4 .picture { --row: 19px } .a4 .col > span { line-height: 19px } .a4 .gutter { font-size: 11px } .a4 .tab { height: 26px; font-size: 13px } .a4 .picture + .file { min-height: 28px; font-size: 13px } .a4 .file .wide { padding-inline: 10px } .a4 .plainer td { padding-inline-end: 14px } .a4 .two { grid-template-columns: 1fr 1fr; margin-block: 0 16px; gap: 0 36px } .a4 .end { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--quiet) } .a4 .end svg { width: 20px; height: 20px } .a4 .end b { color: var(--ink) } .a4 .end span { margin-inline-start: auto } .a4 .picture { border-inline: 1px solid var(--line) }
+@page { size: A4; margin: 0 }
+
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 40px; margin-top: 18px } .how p { color: var(--quiet); font-size: var(--small); line-height: 1.55 }
+.foot { margin-top: 60px; border-top: 1px solid var(--line); padding-block: 22px 34px; color: var(--quiet); font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 28px }
+
+/* Tablets and small windows: one column of cells less, and the small drawings below the text */
+@media (max-width: 1040px) { .drop { width: calc(var(--w) * 5 + 1px) } .todo .body { grid-template-columns: minmax(0, 1fr) } .drawing { width: auto; display: flex; gap: 24px } .drawing figure { flex: 0 1 232px } .drawing figure + figure { margin-top: 0 } }
+@media (max-width: 760px) {
+  :root { --text: 16px; --small: 15px }
+  .top { min-height: 56px; gap: 18px } .top .away { display: none }
+  .blank { --w: 96px; --g: 30px; height: calc(var(--row) * 12 + 1px) } .drop { inset-inline-start: var(--g); width: calc(var(--w) * 3 + 1px); height: calc(var(--row) * 9 + 1px); padding: 0 18px } .drop strong { font-size: 23px } .drop .button { width: 100% }
+  .see { grid-template-columns: minmax(0, 1fr) }
+  .answer { padding-top: 14px } .answer .first { display: block } 
+  .over { margin-top: 22px } .picture + .file { padding-block: 6px } .key { margin-inline-start: 0 }
+  .choice { display: flex } .choice label { flex: 1; padding: 8px 10px }
+  .views .choice, .many .choice { width: 100% } .many .choice { flex-direction: column } .many .choice label { padding: 10px 14px } .many .choice label + label { border-inline-start: 0; border-top: 1.5px solid var(--ink) } .mine label { flex-basis: 100% } .mine select { width: 100% }
+  .part { padding-top: 36px }
+  .todo summary { grid-template-columns: 64px 1fr; gap: 2px 14px } .todo .head { gap: 14px; align-items: start } .mini { width: 64px } .mini span { font-size: 18px } .todo .arrow { display: none } .todo summary h3 { font-size: 18px } .todo .body { padding-inline-start: 0; grid-template-columns: minmax(0, 1fr) } .todo dl { grid-template-columns: minmax(0, 1fr); gap: 4px } .todo dd { margin-bottom: 14px } .todo dt.bar { line-height: 1.5 }
+  dd.bar { flex-wrap: wrap } .bar code { flex-basis: calc(100% - 62px) } .bar .button { flex: 1 0 100%; border-inline-start: 0; border-top: 1px solid var(--size) } .drawing { width: 100%; display: flex; gap: 20px } .drawing figure { flex: 1; max-width: 232px } .drawing figure + figure { margin-top: 0 }
+  .big, .big tbody, .big tr { display: block } .big thead { display: none } .big .open::before { content: attr(data-name) ": "; color: var(--quiet) } .big .open { font-size: var(--small) } .big td, .big th { display: block; width: auto !important; border: 0; padding: 0 } .big tr { border-top: 1px solid var(--line); padding-block: 12px } .big tr:last-child > * { border: 0 }
+  .tests li { grid-template-columns: 30px minmax(0, 1fr); gap: 12px 10px } .tests .seen { grid-column: 1 / -1 } .seen label { grid-template-columns: 22px minmax(0, 1fr) } .seen span { grid-column: 2 }
+  .files, .files tbody, .files tr, .files td, .files th { display: block } .files thead { display: none } .files tr { border-top: 1px solid var(--line); padding-block: 12px } .files th, .files td { border: 0 !important; padding: 0 } .files .n { text-align: start; color: var(--quiet); font-size: var(--small) } .files .acts-file { text-align: start; padding-top: 6px } .tall .gutter { width: 52px; font-size: 12px }
+  .acts { flex-direction: row; flex-wrap: wrap; margin-top: 14px } .diff, .diff tbody, .diff tr, .diff td, .diff th { display: block; width: auto } .plainer.diff tbody th { width: auto } .diff thead { display: none } .diff tr { border-top: 1px solid var(--line); padding-block: 10px } .diff th, .diff td { border: 0; padding-block: 3px } .more summary { padding-block: 13px }
+  .a4 { width: auto; min-height: 0; padding: 24px 16px } .a4 .two { grid-template-columns: 1fr } .tools { padding-inline: 16px }
+  dialog { padding: 18px 16px } dialog .button { width: 100% }
+}
+@media (max-width: 380px) { .plainer .f span { white-space: normal } .separator .choice { width: 100% } .separator .choice label { padding: 7px 4px; text-align: center } .separator .choice code { font-size: 14px } .top { flex-wrap: wrap; gap: 0 12px; padding-block: 8px } .top a[href="start.html"]:not(.name) { order: 1; flex-basis: 100%; padding-block: 4px } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important } }
+@media (forced-colors: active) { .col, .tab, .button, dd.bar { border: 1px solid } .col.worst { border: 4px solid Highlight } .key i, .drawing .r, .big i { forced-color-adjust: none } }
+@media print { .top a:not(.name), .separator, .mine, .line, .plain, .button, .again, .foot a, .tools { display: none } .paper body { background: none } .a4 { margin: 0 } * { print-color-adjust: exact; -webkit-print-color-adjust: exact } .todo { break-inside: avoid } body { font-size: 11pt } }
+
+/* What stands in the way of a better formula: no ticks */
+.checked.stands li { padding-inline-start: 0; }

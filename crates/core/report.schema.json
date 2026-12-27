@@ -1,0 +1,2415 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "What a workbook costs",
+ "description": "The same answer for the page, the command line and other programs. Every number that depends on a price is a pair: least and most. The middle of the two means nothing.",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/report"
+  },
+  {
+   "$ref": "#/$defs/problem"
+  }
+ ],
+ "$defs": {
+  "report": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "engine",
+    "shows",
+    "file",
+    "program",
+    "answer",
+    "columns",
+    "typing_calculates",
+    "typing",
+    "beside",
+    "order_of_calculation",
+    "sheets",
+    "size",
+    "findings",
+    "settings",
+    "outside",
+    "prices",
+    "not_known",
+    "say"
+   ],
+   "properties": {
+    "format": {
+     "const": "sheet-cost-report/1"
+    },
+    "engine": {
+     "type": "string"
+    },
+    "shows": {
+     "oneOf": [
+      {
+       "const": "bare",
+       "description": "numbers and column letters only: safe to share"
+      },
+      {
+       "const": "names",
+       "description": "also names of sheets, headings and unknown functions"
+      },
+      {
+       "const": "formulas",
+       "description": "also one formula for each column"
+      }
+     ]
+    },
+    "file": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "bytes",
+      "unpacked",
+      "written_by",
+      "strict",
+      "macros",
+      "formulas"
+     ],
+     "properties": {
+      "bytes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "unpacked": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "written_by": {
+       "enum": [
+        "excel_windows",
+        "excel_mac",
+        "excel_web",
+        "excel",
+        "libreoffice",
+        "google_sheets",
+        "library",
+        "other",
+        "unknown"
+       ]
+      },
+      "strict": {
+       "type": "boolean"
+      },
+      "macros": {
+       "type": "boolean"
+      },
+      "formulas": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    "program": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "chosen_by",
+      "build",
+      "index_for_searches",
+      "index_for_conditions"
+     ],
+     "properties": {
+      "chosen_by": {
+       "enum": [
+        "file",
+        "person"
+       ]
+      },
+      "build": {
+       "type": [
+        "integer",
+        "string",
+        "null"
+       ]
+      },
+      "index_for_searches": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "index_for_conditions": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      }
+     },
+     "description": "the program for which the work was counted; null: not known, then both cases stand in the borders"
+    },
+    "answer": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "calculate_everything",
+      "after_every_change",
+      "when_it_opens"
+     ],
+     "properties": {
+      "calculate_everything": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "code",
+        "sure",
+        "felt",
+        "columns",
+        "but",
+        "seconds"
+       ],
+       "properties": {
+        "code": {
+         "$ref": "#/$defs/code"
+        },
+        "sure": {
+         "$ref": "#/$defs/sure"
+        },
+        "felt": {
+         "oneOf": [
+          {
+           "const": "no",
+           "description": "under the limit even with dear prices on a slow computer"
+          },
+          {
+           "const": "hardly",
+           "description": "below a fifth of the limit on the computer of the measurement, and over it only on a very old one; comes only with not_the_formulas, fairly_sure"
+          },
+          {
+           "const": "perhaps",
+           "description": "depends on the computer and the program"
+          },
+          {
+           "const": "yes",
+           "description": "over the limit even with cheap prices on a fast computer"
+          }
+         ]
+        },
+        "columns": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/id"
+         },
+         "description": "exactly the columns that the word in \"code\" means, the dearest first: \"one_column\" has one, \"columns_together\" one block or several, \"one_of_these\" and \"spread\" the candidates, \"not_known\" the columns whose time nobody knows, all others none"
+        },
+        "but": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "columns_with_unknown_time",
+           "circles_with_rounds",
+           "colour_rules"
+          ]
+         },
+         "description": "what stands beside the answer and could be as bad; a sentence that names a reason must say this too. With one entry the answer is at most \"fairly_sure\"."
+        },
+        "seconds": {
+         "$ref": "#/$defs/time"
+        },
+        "spread_over": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "code",
+           "function",
+           "grows",
+           "columns",
+           "sheets",
+           "formulas",
+           "share"
+          ],
+          "properties": {
+           "code": {
+            "type": "string"
+           },
+           "function": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "grows": {
+            "type": "boolean"
+           },
+           "columns": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "sheets": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "formulas": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "share": {
+            "$ref": "#/$defs/between"
+           }
+          }
+         },
+         "description": "only for \"spread\": the same kind of work in several columns together, at most three"
+        }
+       }
+      },
+      "after_every_change": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "code",
+        "sure",
+        "felt",
+        "columns",
+        "but",
+        "formulas",
+        "formulas_perhaps",
+        "seconds",
+        "starts",
+        "counted"
+       ],
+       "properties": {
+        "code": {
+         "$ref": "#/$defs/code"
+        },
+        "sure": {
+         "$ref": "#/$defs/sure"
+        },
+        "felt": {
+         "oneOf": [
+          {
+           "const": "no",
+           "description": "under the limit even with dear prices on a slow computer"
+          },
+          {
+           "const": "hardly",
+           "description": "below a fifth of the limit on the computer of the measurement, and over it only on a very old one; comes only with not_the_formulas, fairly_sure"
+          },
+          {
+           "const": "perhaps",
+           "description": "depends on the computer and the program"
+          },
+          {
+           "const": "yes",
+           "description": "over the limit even with cheap prices on a fast computer"
+          }
+         ]
+        },
+        "columns": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/id"
+         },
+         "description": "exactly the columns that the word in \"code\" means, the dearest first: \"one_column\" has one, \"columns_together\" one block or several, \"one_of_these\" and \"spread\" the candidates, \"not_known\" the columns whose time nobody knows, all others none"
+        },
+        "but": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "columns_with_unknown_time",
+           "circles_with_rounds",
+           "colour_rules"
+          ]
+         },
+         "description": "what stands beside the answer and could be as bad; a sentence that names a reason must say this too. With one entry the answer is at most \"fairly_sure\"."
+        },
+        "formulas": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "formulas_perhaps": {
+         "type": "integer",
+         "minimum": 0,
+         "description": "for these it is only possible: a function that is always calculated only in some versions or with some arguments, an own function, or INDEX out of a list that holds such a cell"
+        },
+        "seconds": {
+         "$ref": "#/$defs/time"
+        },
+        "starts": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "column",
+           "formulas",
+           "seconds"
+          ],
+          "properties": {
+           "column": {
+            "$ref": "#/$defs/id"
+           },
+           "formulas": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "seconds": {
+            "$ref": "#/$defs/time"
+           }
+          }
+         },
+         "description": "columns with formulas that are always calculated, and everything that is calculated again because of each of them, the dearest first; at most eight, and with more than eight such columns the seven with the most of these formulas"
+        },
+        "counted": {
+         "enum": [
+          "cell_by_cell",
+          "column_by_column",
+          "the_setting_calculates_everything",
+          "the_setting_calculates_nothing"
+         ]
+        }
+       }
+      },
+      "when_it_opens": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "calculates",
+        "because"
+       ],
+       "properties": {
+        "calculates": {
+         "enum": [
+          "everything",
+          "depends",
+          "nothing"
+         ]
+        },
+        "because": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "the_file_asks_for_it",
+           "results_are_missing",
+           "saved_by_another_program",
+           "newer_versions_calculate_everything",
+           "some_formulas_always_calculate"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "sheet",
+       "column",
+       "to_column",
+       "first_row",
+       "last_row",
+       "formulas",
+       "different_formulas",
+       "cells_read",
+       "empty_cells_read",
+       "work_ns",
+       "seconds",
+       "useful_cores",
+       "verdict",
+       "sure",
+       "proof",
+       "share",
+       "why",
+       "patterns",
+       "functions",
+       "after_every_change",
+       "checks",
+       "in_circles",
+       "one_core",
+       "unknown_functions",
+       "formulas_not_understood",
+       "cells_known_only_when_calculating"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "sheet": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "column": {
+        "type": "string"
+       },
+       "to_column": {
+        "type": "string",
+        "description": "neighbours with the same formulas in the same rows are one entry"
+       },
+       "first_row": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last_row": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "formulas": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "different_formulas": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cells_read": {
+        "$ref": "#/$defs/between",
+        "description": "least: cells that hold something, and with an index only the keys; most: all cells inside the used range"
+       },
+       "empty_cells_read": {
+        "$ref": "#/$defs/between",
+        "description": "empty cells behind the used range that array formulas go through"
+       },
+       "work_ns": {
+        "$ref": "#/$defs/open",
+        "description": "nanoseconds on one core of the yardstick"
+       },
+       "seconds": {
+        "$ref": "#/$defs/time",
+        "description": "least: many cores, a fast computer, cheap prices; most: one core, a slow computer, dear prices"
+       },
+       "useful_cores": {
+        "$ref": "#/$defs/open",
+        "description": "so many cores this column can use at least and at most: 1 for a chain in which every cell waits for the one before, for INDIRECT and for names with a formula in them; most is null when any number helps"
+       },
+       "verdict": {
+        "$ref": "#/$defs/verdict"
+       },
+       "sure": {
+        "$ref": "#/$defs/sure"
+       },
+       "proof": {
+        "$ref": "#/$defs/proof"
+       },
+       "share": {
+        "$ref": "#/$defs/between",
+        "description": "part of all the work, for every mixture of prices"
+       },
+       "why": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "code",
+         "function",
+         "grows",
+         "grows_across",
+         "whole_columns"
+        ],
+        "properties": {
+         "code": {
+          "oneOf": [
+           {
+            "const": "small_steps",
+            "description": "many small steps"
+           },
+           {
+            "const": "reads_all",
+            "description": "reads all cells of an area"
+           },
+           {
+            "const": "compares_all",
+            "description": "compares all cells with a condition"
+           },
+           {
+            "const": "exact_search",
+            "description": "searches from the first cell on"
+           },
+           {
+            "const": "nearest_search",
+            "description": "halves a sorted list"
+           },
+           {
+            "const": "array",
+            "description": "calculates with whole lists"
+           },
+           {
+            "const": "sorts",
+            "description": "puts cells in order"
+           },
+           {
+            "const": "trial_and_error",
+            "description": "tries values"
+           },
+           {
+            "const": "place_unknown",
+            "description": "the area is only known when calculating"
+           },
+           {
+            "const": "other_workbook",
+            "description": "reads another workbook"
+           },
+           {
+            "const": "pivot_table",
+            "description": "asks a pivot table"
+           },
+           {
+            "const": "outside",
+            "description": "waits for another program or the internet"
+           },
+           {
+            "const": "unknown_function",
+            "description": "a function that is not in the list"
+           }
+          ]
+         },
+         "function": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "grows": {
+          "type": "boolean",
+          "description": "the area grows from row to row"
+         },
+         "grows_across": {
+          "type": "boolean",
+          "description": "the area grows from column to column"
+         },
+         "whole_columns": {
+          "type": "boolean"
+         }
+        }
+       },
+       "patterns": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id",
+          "share_cheap",
+          "share_dear"
+         ],
+         "properties": {
+          "id": {
+           "oneOf": [
+            {
+             "const": "growing_range"
+            },
+            {
+             "const": "growing_condition"
+            },
+            {
+             "const": "many_conditions"
+            },
+            {
+             "const": "exact_search"
+            },
+            {
+             "const": "whole_column_in_array"
+            },
+            {
+             "const": "array"
+            },
+            {
+             "const": "sorting"
+            },
+            {
+             "const": "place_unknown"
+            },
+            {
+             "const": "unknown_function"
+            },
+            {
+             "const": "outside"
+            },
+            {
+             "const": "other_workbook"
+            },
+            {
+             "const": "pivot_table"
+            },
+            {
+             "const": "trial_and_error"
+            },
+            {
+             "const": "same_in_every_row"
+            },
+            {
+             "const": "same_work_twice"
+            },
+            {
+             "const": "same_search_in_columns"
+            },
+            {
+             "const": "circle_with_rounds",
+             "description": "the formulas wait for themselves, and the workbook allows it: up to so many rounds as the setting says; how many are needed stands in no file"
+            }
+           ]
+          },
+          "share_cheap": {
+           "type": "number"
+          },
+          "share_dear": {
+           "type": "number"
+          },
+          "function": {
+           "type": "string"
+          }
+         }
+        },
+        "description": "the illnesses, each with its part of the work of this column"
+       },
+       "functions": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "known functions only"
+       },
+       "after_every_change": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "formulas",
+         "formulas_perhaps",
+         "starts_it",
+         "hangs_on",
+         "seconds",
+         "verdict",
+         "sure",
+         "proof",
+         "share"
+        ],
+        "properties": {
+         "formulas": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "formulas_perhaps": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "starts_it": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "formulas with a volatile function of their own"
+         },
+         "hangs_on": {
+          "type": "array",
+          "items": {
+           "$ref": "#/$defs/id"
+          },
+          "description": "the columns that start it, see \"starts\""
+         },
+         "seconds": {
+          "$ref": "#/$defs/time"
+         },
+         "verdict": {
+          "$ref": "#/$defs/verdict"
+         },
+         "sure": {
+          "$ref": "#/$defs/sure"
+         },
+         "proof": {
+          "$ref": "#/$defs/proof"
+         },
+         "share": {
+          "$ref": "#/$defs/between",
+          "description": "part of all the work, for every mixture of prices"
+         }
+        }
+       },
+       "checks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id",
+          "holds"
+         ],
+         "properties": {
+          "id": {
+           "enum": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6",
+            "K7",
+            "K8",
+            "K9",
+            "K10",
+            "K11",
+            "K12",
+            "K13",
+            "K14",
+            "K15",
+            "K16",
+            "K17",
+            "K18",
+            "K19",
+            "K20",
+            "K21"
+           ]
+          },
+          "holds": {
+           "type": [
+            "boolean",
+            "null"
+           ],
+           "description": "null: could not be looked up"
+          },
+          "looked_at": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/id"
+           },
+           "description": "the columns whose values were looked at"
+          },
+          "first": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "sheet",
+            "cell"
+           ],
+           "properties": {
+            "sheet": {
+             "type": "integer",
+             "minimum": 0
+            },
+            "cell": {
+             "type": "string"
+            }
+           },
+           "description": "the first cell that breaks it"
+          }
+         }
+        },
+        "description": "conditions of a better formula, looked up in the values"
+       },
+       "better": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "kind",
+         "needs",
+         "same_result",
+         "proven"
+        ],
+        "properties": {
+         "kind": {
+          "oneOf": [
+           {
+            "const": "running_total",
+            "description": "the total of the cell above and one number more"
+           },
+           {
+            "const": "conditional_sum",
+            "description": "SUMIFS in place of SUMPRODUCT"
+           },
+           {
+            "const": "conditional_count",
+            "description": "COUNTIFS in place of SUMPRODUCT"
+           },
+           {
+            "const": "running_total_simple",
+            "description": "the same without OFFSET: right only as long as no row is inserted in the middle. The page must say so"
+           },
+           {
+            "const": "asked_twice_na",
+            "description": "IFNA in place of IF(ISNA(x),y,x)"
+           },
+           {
+            "const": "asked_twice_error",
+            "description": "IFERROR in place of IF(ISERROR(x),y,x)"
+           }
+          ]
+         },
+         "needs": {
+          "type": "array",
+          "items": {
+           "enum": [
+            "K1",
+            "K2",
+            "K3",
+            "K4",
+            "K5",
+            "K6",
+            "K7",
+            "K8",
+            "K9",
+            "K10",
+            "K11",
+            "K12",
+            "K13",
+            "K14",
+            "K15",
+            "K16",
+            "K17",
+            "K18",
+            "K19",
+            "K20",
+            "K21"
+           ]
+          },
+          "description": "the conditions on which the same result rests"
+         },
+         "same_result": {
+          "type": "boolean",
+          "description": "true only when every one of these conditions holds in this file"
+         },
+         "write": {
+          "type": "string",
+          "description": "only with \"shows\": \"formulas\" and only when same_result is true: the new formula for the first cell"
+         },
+         "cell": {
+          "type": "string"
+         },
+         "fill_to": {
+          "type": "string",
+          "description": "fill it down, and to the right, to this cell"
+         },
+         "proven": {
+          "type": "boolean",
+          "description": "the proof workbooks agreed in the real program. Without it \"write\" is missing"
+         }
+        },
+        "description": "what to write instead. Missing: the engine knows no form for this formula of which it can say when the result is the same."
+       },
+       "in_circles": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "formulas in circles or behind them, when the workbook allows circles; the upper borders hold all allowed rounds"
+       },
+       "one_core": {
+        "type": "boolean",
+        "description": "something in this column is calculated on the main thread only"
+       },
+       "unknown_functions": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "formulas_not_understood": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cells_known_only_when_calculating": {
+        "type": "boolean"
+       },
+       "cells_until_found": {
+        "$ref": "#/$defs/between",
+        "description": "exact searches: cells until the key is found"
+       },
+       "together_with": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/id"
+        },
+        "description": "other columns that make the same search"
+       },
+       "share_together": {
+        "$ref": "#/$defs/between"
+       },
+       "heading": {
+        "type": "string"
+       },
+       "last_heading": {
+        "type": "string"
+       },
+       "unknown_function_names": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "formula": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "cell",
+         "text"
+        ],
+        "properties": {
+         "cell": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "below": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "only when the whole column holds the same formula: how it reads in the next two rows"
+         }
+        }
+       }
+      }
+     },
+     "description": "the dearest first"
+    },
+    "typing_calculates": {
+     "enum": [
+      "at_once",
+      "when_asked"
+     ],
+     "description": "\"when_asked\": the workbook is set to \"by hand\", so the numbers in \"typing\" wait for F9"
+    },
+    "typing": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "into",
+       "dearest",
+       "places"
+      ],
+      "properties": {
+       "into": {
+        "$ref": "#/$defs/id"
+       },
+       "dearest": {
+        "type": "string"
+       },
+       "places": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "row",
+          "formulas",
+          "seconds"
+         ],
+         "properties": {
+          "row": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "formulas": {
+           "type": "integer",
+           "minimum": 0,
+           "description": "everything that is calculated after typing here, also what is always calculated"
+          },
+          "seconds": {
+           "$ref": "#/$defs/time"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "beside": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "sheet",
+       "count",
+       "cells",
+       "seconds",
+       "verdict",
+       "sure",
+       "proof",
+       "share"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "what_if_table",
+         "colour_rules"
+        ]
+       },
+       "sheet": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "place": {
+        "type": "string",
+        "description": "the cells of a what-if table"
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cells": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "seconds": {
+        "$ref": "#/$defs/time"
+       },
+       "verdict": {
+        "$ref": "#/$defs/verdict"
+       },
+       "sure": {
+        "$ref": "#/$defs/sure"
+       },
+       "proof": {
+        "$ref": "#/$defs/proof"
+       },
+       "share": {
+        "$ref": "#/$defs/between",
+        "description": "part of all the work, for every mixture of prices"
+       },
+       "formulas_each_time": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "order_of_calculation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "longest_chain": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "circles": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "formulas at which a circle closes"
+      },
+      "share_of_work_in_one_chain": {
+       "type": "number"
+      },
+      "share_of_work_on_one_core": {
+       "type": "number"
+      }
+     }
+    },
+    "sheets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "sheet",
+       "hidden",
+       "very_hidden",
+       "right_to_left",
+       "cells",
+       "formulas",
+       "filled_to",
+       "used_to",
+       "empty_cells_with_format",
+       "colour_rules",
+       "what_if_tables",
+       "read_by"
+      ],
+      "properties": {
+       "sheet": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "hidden": {
+        "type": "boolean"
+       },
+       "very_hidden": {
+        "type": "boolean",
+        "description": "the menu \"Unhide\" does not show it"
+       },
+       "right_to_left": {
+        "type": "boolean"
+       },
+       "cells": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "formulas": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "filled_to": {
+        "type": "string"
+       },
+       "used_to": {
+        "type": "string"
+       },
+       "empty_cells_with_format": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "colour_rules": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "what_if_tables": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "read_by": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "sheet",
+          "formulas"
+         ],
+         "properties": {
+          "sheet": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "formulas": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "description": "the sheets with formulas that read this one"
+       },
+       "headings": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "column",
+          "heading"
+         ],
+         "properties": {
+          "column": {
+           "type": "string"
+          },
+          "heading": {
+           "type": "string"
+          }
+         }
+        },
+        "description": "only with \"names\": the headings of columns without formulas"
+       },
+       "name": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "size": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "parts"
+     ],
+     "properties": {
+      "parts": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "kind",
+         "parts",
+         "bytes",
+         "unpacked"
+        ],
+        "properties": {
+         "kind": {
+          "enum": [
+           "cells",
+           "pictures",
+           "pivot_data",
+           "texts",
+           "formats",
+           "names_and_settings",
+           "drawings",
+           "charts",
+           "comments",
+           "links",
+           "macros",
+           "queries",
+           "data_model",
+           "embedded_files",
+           "printer_settings",
+           "shared_history",
+           "calculation_order",
+           "controls",
+           "rest"
+          ]
+         },
+         "parts": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "bytes": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "unpacked": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "sheet": {
+          "type": "integer",
+          "minimum": 0
+         }
+        }
+       }
+      }
+     },
+     "description": "what makes the file big, packed bytes, the largest first"
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "count"
+      ],
+      "properties": {
+       "id": {
+        "oneOf": [
+         {
+          "const": "empty_cells_at_the_end",
+          "description": "empty cells with a format below the last row with content"
+         },
+         {
+          "const": "used_range_too_large",
+          "description": "rows that the program treats as used"
+         },
+         {
+          "const": "copied_colour_rules"
+         },
+         {
+          "const": "page_view"
+         },
+         {
+          "const": "many_hyperlinks"
+         },
+         {
+          "const": "many_lists"
+         },
+         {
+          "const": "same_picture_twice"
+         },
+         {
+          "const": "same_pivot_data_twice"
+         },
+         {
+          "const": "same_file_twice"
+         },
+         {
+          "const": "dead_names",
+          "description": "names that point to nothing"
+         },
+         {
+          "const": "many_styles"
+         },
+         {
+          "const": "many_drawings"
+         },
+         {
+          "const": "many_comments"
+         },
+         {
+          "const": "shared_workbook"
+         },
+         {
+          "const": "calculation_is_manual"
+         },
+         {
+          "const": "calculates_everything_at_every_change"
+         },
+         {
+          "const": "one_core_only"
+         },
+         {
+          "const": "rounds_like_displayed"
+         },
+         {
+          "const": "circles_are_allowed"
+         },
+         {
+          "const": "circles"
+         },
+         {
+          "const": "long_chain"
+         },
+         {
+          "const": "work_for_one_core"
+         },
+         {
+          "const": "other_workbooks"
+         },
+         {
+          "const": "other_workbooks_far_away"
+         },
+         {
+          "const": "asks_for_new_data_when_it_opens"
+         },
+         {
+          "const": "protected_structure",
+          "description": "the list of sheets is protected with a password"
+         }
+        ]
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "sheet": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "bytes": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "unpacked": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "all_empty_cells": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last_real_row": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last_used_row": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "different": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "hidden": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "all_names": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "named": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "cell_formats": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    },
+    "settings": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "calculation",
+      "engine",
+      "everything_when_it_opens",
+      "everything_at_every_change",
+      "circles_allowed",
+      "one_core_only",
+      "rounds_like_displayed"
+     ],
+     "properties": {
+      "calculation": {
+       "enum": [
+        "automatic",
+        "automatic_except_what_if_tables",
+        "manual"
+       ]
+      },
+      "engine": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "everything_when_it_opens": {
+       "type": "boolean"
+      },
+      "everything_at_every_change": {
+       "type": "boolean"
+      },
+      "circles_allowed": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "one_core_only": {
+       "type": "boolean"
+      },
+      "rounds_like_displayed": {
+       "type": "boolean"
+      }
+     }
+    },
+    "outside": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "links_web",
+      "links_network",
+      "links_disk",
+      "links_same_folder",
+      "links_program",
+      "links_unknown",
+      "connections",
+      "refresh_when_it_opens",
+      "power_query"
+     ],
+     "properties": {
+      "links_web": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links_network": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links_disk": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links_same_folder": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links_program": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "links_unknown": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "connections": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "refresh_when_it_opens": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "power_query": {
+       "type": "boolean"
+      }
+     }
+    },
+    "prices": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "for",
+      "yardstick",
+      "this_computer",
+      "cores",
+      "people_notice_ms",
+      "people_wait_ms",
+      "table",
+      "cores_used",
+      "state",
+      "measured_share",
+      "cores_at_least",
+      "list"
+     ],
+     "properties": {
+      "for": {
+       "type": "string"
+      },
+      "yardstick": {
+       "type": "string",
+       "description": "the computer on which the prices were taken"
+      },
+      "this_computer": {
+       "$ref": "#/$defs/between"
+      },
+      "cores": {
+       "type": "number",
+       "description": "cores that can help on this computer"
+      },
+      "people_notice_ms": {
+       "type": "number"
+      },
+      "people_wait_ms": {
+       "type": "number"
+      },
+      "table": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "key",
+         "call_ns",
+         "cell_ns",
+         "blank_ns",
+         "index_row_ns",
+         "basis",
+         "program",
+         "day"
+        ],
+        "properties": {
+         "key": {
+          "type": "string"
+         },
+         "call_ns": {
+          "$ref": "#/$defs/open"
+         },
+         "cell_ns": {
+          "$ref": "#/$defs/open"
+         },
+         "blank_ns": {
+          "$ref": "#/$defs/open"
+         },
+         "index_row_ns": {
+          "$ref": "#/$defs/open"
+         },
+         "basis": {
+          "enum": [
+           "measured",
+           "read",
+           "own"
+          ]
+         },
+         "program": {
+          "type": "string"
+         },
+         "day": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "cores_used": {
+       "type": "number"
+      },
+      "state": {
+       "enum": [
+        "measured",
+        "partly",
+        "estimate",
+        "none"
+       ],
+       "description": "measured: at least 95 percent of the work rests on measured prices; partly: at least half; none: nothing is calculated, so no price was used and the page shows no sentence about times"
+      },
+      "measured_share": {
+       "type": "number"
+      },
+      "cores_at_least": {
+       "type": "number",
+       "description": "cores that every computer has: two, or one when the file allows only one"
+      },
+      "list": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "state",
+        "not_measured"
+       ],
+       "properties": {
+        "state": {
+         "enum": [
+          "measured",
+          "estimate"
+         ]
+        },
+        "not_measured": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       },
+       "description": "about the whole table of prices, not about this file: measured when every line that no public version may do without was taken in the real program"
+      }
+     },
+     "description": "only the lines on which this answer rests"
+    },
+    "not_known": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "prices_are_not_measured",
+       "some_prices_are_not_measured",
+       "unknown_functions",
+       "functions_that_ask_outside",
+       "formulas_not_understood",
+       "cells_known_only_when_calculating",
+       "other_workbooks",
+       "too_many_formulas_for_cell_by_cell",
+       "circles",
+       "macros_are_not_read",
+       "what_if_tables",
+       "time_of_colour_rules",
+       "computer_and_program",
+       "functions_that_are_sometimes_always_calculated",
+       "rounds_of_circles"
+      ]
+     }
+    },
+    "say": {
+     "$ref": "#/$defs/say"
+    }
+   }
+  },
+  "problem": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "format",
+    "problem"
+   ],
+   "properties": {
+    "format": {
+     "const": "sheet-cost-report/1"
+    },
+    "problem": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "code",
+      "place"
+     ],
+     "properties": {
+      "code": {
+       "enum": [
+        "not_a_workbook",
+        "password",
+        "old_xls",
+        "other_document",
+        "binary_workbook",
+        "cut_off",
+        "damaged",
+        "too_big",
+        "stopped",
+        "read_failed"
+       ]
+      },
+      "place": {
+       "type": "string",
+       "description": "a fixed word, never text out of the file"
+      }
+     }
+    }
+   }
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[0-9]+![A-Z]{1,3}$",
+   "description": "number of the sheet, counted from the left with hidden ones, and the column"
+  },
+  "between": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "least",
+    "most"
+   ],
+   "properties": {
+    "least": {
+     "type": "number"
+    },
+    "most": {
+     "type": "number"
+    }
+   }
+  },
+  "open": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "least",
+    "most"
+   ],
+   "properties": {
+    "least": {
+     "type": "number"
+    },
+    "most": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "null: no upper border, nobody can know it from the file"
+    }
+   }
+  },
+  "sure": {
+   "oneOf": [
+    {
+     "const": "sure",
+     "description": "holds with every price between the borders"
+    },
+    {
+     "const": "fairly_sure",
+     "description": "holds with the cheap and with the dear prices"
+    },
+    {
+     "const": "not_sure",
+     "description": "can be so, can be different"
+    }
+   ]
+  },
+  "verdict": {
+   "oneOf": [
+    {
+     "const": "main",
+     "description": "this column is the reason, if the workbook feels slow"
+    },
+    {
+     "const": "candidate",
+     "description": "it can be the reason, and so can others"
+    },
+    {
+     "const": "fine",
+     "description": "it cannot be the reason"
+    },
+    {
+     "const": "unknown",
+     "description": "its time cannot be known from the file"
+    }
+   ]
+  },
+  "proof": {
+   "oneOf": [
+    {
+     "const": "above_all_others_for_every_mixture_of_prices"
+    },
+    {
+     "const": "above_all_others_that_are_known"
+    },
+    {
+     "const": "worst_with_cheap_and_with_dear_prices"
+    },
+    {
+     "const": "worst_of_those_that_are_known"
+    },
+    {
+     "const": "noticeable_even_in_the_cheap_case"
+    },
+    {
+     "const": "noticeable_only_in_the_dear_case"
+    },
+    {
+     "const": "small_share_for_every_mixture_of_prices"
+    },
+    {
+     "const": "small_share_with_cheap_and_with_dear_prices"
+    },
+    {
+     "const": "too_small_even_in_the_dear_case"
+    },
+    {
+     "const": "time_not_in_the_file"
+    },
+    {
+     "const": "formulas_not_understood"
+    },
+    {
+     "const": "nothing_to_calculate"
+    },
+    {
+     "const": "only_while_the_sheet_is_visible",
+     "description": "colour rules cost time only while their cells are on the screen"
+    },
+    {
+     "const": "it_depends_on_the_number_of_cores",
+     "description": "with two cores another verdict than with many"
+    }
+   ]
+  },
+  "code": {
+   "oneOf": [
+    {
+     "const": "one_column",
+     "description": "exactly one column does most of the work"
+    },
+    {
+     "const": "one_of_these",
+     "description": "the reason is among the columns in the list"
+    },
+    {
+     "const": "spread",
+     "description": "the work is spread over many columns"
+    },
+    {
+     "const": "not_the_formulas",
+     "description": "calculating is quick even in the dear case on the slowest computer: the reason is somewhere else. With felt = hardly: most probably"
+    },
+    {
+     "const": "not_known",
+     "description": "there are columns whose time cannot be known, and no other column surely makes people wait"
+    },
+    {
+     "const": "no_formulas",
+     "description": "nothing to calculate"
+    },
+    {
+     "const": "what_if_table",
+     "description": "a what-if table does most of the work"
+    },
+    {
+     "const": "perhaps_the_colour_rules",
+     "description": "the formulas are quick, but there are so many colour rules that they can be felt"
+    },
+    {
+     "const": "columns_together",
+     "description": "several columns that are one thing do most of the work: neighbours with the same formula, or columns that make the same search"
+    },
+    {
+     "const": "nothing",
+     "description": "after a change: no formula hangs on something that is always calculated"
+    },
+    {
+     "const": "only_when_asked",
+     "description": "after a change: the workbook is set to \"by hand\", so nothing is calculated"
+    }
+   ]
+  },
+  "time": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "least",
+    "about",
+    "most"
+   ],
+   "description": "seconds. least and most: for all computers that people may have. about: on the computer of the measurement, only for showing and drawing",
+   "properties": {
+    "least": {
+     "type": "number"
+    },
+    "about": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "null: no upper border. For everything together: the sum of the columns that are known"
+    },
+    "most": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "null: no upper border, nobody can know it from the file"
+    }
+   }
+  },
+  "value": {
+   "description": "What goes into a hole of a text. Exactly one of these forms. Nothing here is a word out of the file: places are pointers, texts are keys of texts.csv.",
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sheet"
+     ],
+     "properties": {
+      "sheet": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "columns"
+     ],
+     "properties": {
+      "columns": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^\\d+![A-Z]{1,3}(:[A-Z]{1,3})?$"
+       }
+      }
+     },
+     "description": "columns 1!C, or neighbours that are joined: 1!C:G"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "cell",
+      "sheet"
+     ],
+     "properties": {
+      "cell": {
+       "type": "string",
+       "pattern": "^[A-Z]{1,3}\\d+$"
+      },
+      "sheet": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "least",
+      "about",
+      "most"
+     ],
+     "properties": {
+      "least": {
+       "type": "number",
+       "minimum": 0
+      },
+      "about": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "most": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      }
+     },
+     "description": "seconds"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "percent",
+      "sure"
+     ],
+     "properties": {
+      "percent": {
+       "type": "number",
+       "minimum": 0
+      },
+      "sure": {
+       "$ref": "#/$defs/sure"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count",
+      "n"
+     ],
+     "properties": {
+      "count": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(\\.[A-Za-z0-9]+)*$"
+      },
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "description": "a text with the forms .one .two .few .many .other"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "n"
+     ],
+     "properties": {
+      "n": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "bytes"
+     ],
+     "properties": {
+      "bytes": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "text"
+     ],
+     "properties": {
+      "text": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(\\.[A-Za-z0-9]+)*$"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "texts"
+     ],
+     "properties": {
+      "texts": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(\\.[A-Za-z0-9]+)*$"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "fixed"
+     ],
+     "properties": {
+      "fixed": {
+       "type": "string"
+      }
+     },
+     "description": "signs and names of built-in functions"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "formula"
+     ],
+     "properties": {
+      "formula": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "description": "the formula of this column, from columns[]"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "wait"
+     ],
+     "properties": {
+      "wait": {
+       "const": true
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "each"
+     ],
+     "properties": {
+      "each": {
+       "const": true
+      }
+     }
+    }
+   ]
+  },
+  "line": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "key",
+    "with"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(\\.[A-Za-z0-9]+)*$"
+    },
+    "with": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/value"
+     }
+    }
+   },
+   "description": "One sentence: a key of texts.csv, and a value for each hole in it"
+  },
+  "advice": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "column",
+    "kind",
+    "title",
+    "why",
+    "offer",
+    "how",
+    "checked",
+    "broken",
+    "later",
+    "sure"
+   ],
+   "properties": {
+    "column": {
+     "$ref": "#/$defs/id"
+    },
+    "kind": {
+     "type": "string"
+    },
+    "title": {
+     "$ref": "#/$defs/line"
+    },
+    "why": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "warn": {
+     "$ref": "#/$defs/line"
+    },
+    "offer": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "is"
+     ],
+     "properties": {
+      "is": {
+       "enum": [
+        "formula",
+        "unproven",
+        "broken",
+        "help",
+        "none"
+       ]
+      },
+      "line": {
+       "$ref": "#/$defs/line"
+      }
+     },
+     "description": "formula: it stands in better.write of the column. help, none: line says it"
+    },
+    "how": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "checked": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "broken": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "later": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "sure": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    }
+   }
+  },
+  "say": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "view",
+    "not_the_reason",
+    "notes",
+    "first",
+    "then",
+    "card",
+    "ask",
+    "own",
+    "marks",
+    "times",
+    "advice",
+    "big",
+    "also",
+    "sheets"
+   ],
+   "properties": {
+    "view": {
+     "enum": [
+      "everything",
+      "after_each_change"
+     ]
+    },
+    "not_the_reason": {
+     "type": "boolean"
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "first": {
+     "$ref": "#/$defs/line"
+    },
+    "then": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "card": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    },
+    "ask": {
+     "$ref": "#/$defs/line"
+    },
+    "own": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "about",
+      "most"
+     ],
+     "properties": {
+      "about": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "most": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      }
+     }
+    },
+    "marks": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "column",
+       "everything",
+       "after_each_change"
+      ],
+      "properties": {
+       "column": {
+        "$ref": "#/$defs/id"
+       },
+       "everything": {
+        "enum": [
+         "none",
+         "worst",
+         "slow",
+         "unknown"
+        ]
+       },
+       "after_each_change": {
+        "enum": [
+         "none",
+         "worst",
+         "slow",
+         "unknown"
+        ]
+       }
+      }
+     },
+     "description": "only the columns that stand out in one of the two views"
+    },
+    "times": {
+     "$ref": "#/$defs/line"
+    },
+    "advice": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/advice"
+     }
+    },
+    "big": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "bytes",
+       "unpacked"
+      ],
+      "properties": {
+       "name": {
+        "$ref": "#/$defs/line"
+       },
+       "bytes": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "unpacked": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "todo": {
+        "$ref": "#/$defs/line"
+       }
+      }
+     }
+    },
+    "also": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "title",
+       "text"
+      ],
+      "properties": {
+       "title": {
+        "$ref": "#/$defs/line"
+       },
+       "text": {
+        "$ref": "#/$defs/line"
+       }
+      }
+     }
+    },
+    "sheets": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line"
+     }
+    }
+   },
+   "description": "Which sentences are true. The page and the command line show exactly these and decide nothing"
+  }
+ }
+}

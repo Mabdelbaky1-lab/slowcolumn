@@ -1,0 +1,568 @@
+{
+ "format": "sheet-cost-report/1",
+ "engine": "1.0.0",
+ "shows": "formulas",
+ "file": {
+  "bytes": 410489,
+  "unpacked": 3664018,
+  "written_by": "excel_windows",
+  "strict": false,
+  "macros": false,
+  "formulas": 39000
+ },
+ "program": {
+  "chosen_by": "file",
+  "build": 19029,
+  "index_for_searches": true,
+  "index_for_conditions": true
+ },
+ "answer": {
+  "calculate_everything": {
+   "code": "not_the_formulas",
+   "sure": "fairly_sure",
+   "felt": "hardly",
+   "columns": [],
+   "but": [],
+   "seconds": {
+    "least": 0.06114,
+    "about": 0.1442,
+    "most": 2.42
+   }
+  },
+  "after_every_change": {
+   "code": "one_column",
+   "sure": "fairly_sure",
+   "felt": "perhaps",
+   "columns": [
+    "1!D"
+   ],
+   "but": [],
+   "formulas": 9000,
+   "formulas_perhaps": 0,
+   "seconds": {
+    "least": 0.06114,
+    "about": 0.09559,
+    "most": 0.9565
+   },
+   "starts": [
+    {
+     "column": "1!D",
+     "formulas": 9000,
+     "seconds": {
+      "least": 0.007839,
+      "about": 0.03903,
+      "most": 0.9565
+     }
+    }
+   ],
+   "counted": "cell_by_cell"
+  },
+  "when_it_opens": {
+   "calculates": "depends",
+   "because": [
+    "newer_versions_calculate_everything",
+    "some_formulas_always_calculate"
+   ]
+  }
+ },
+ "columns": [
+  {
+   "id": "1!F",
+   "sheet": 1,
+   "column": "F",
+   "to_column": "F",
+   "first_row": 2,
+   "last_row": 30001,
+   "formulas": 30000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 240008000,
+    "most": 240030000
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "work_ns": {
+    "least": 233160000,
+    "most": 364798986
+   },
+   "seconds": {
+    "least": 0.02391,
+    "about": 0.04861,
+    "most": 1.46
+   },
+   "useful_cores": {
+    "least": 30000,
+    "most": 30000
+   },
+   "verdict": "candidate",
+   "sure": "not_sure",
+   "proof": "it_depends_on_the_number_of_cores",
+   "share": {
+    "least": 0.2,
+    "most": 0.7047
+   },
+   "why": {
+    "code": "reads_all",
+    "function": "SUM",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [
+    {
+     "id": "same_in_every_row",
+     "function": "SUM",
+     "share_cheap": 0.9922,
+     "share_dear": 0.9909
+    }
+   ],
+   "functions": [
+    "SUM"
+   ],
+   "after_every_change": {
+    "formulas": 0,
+    "formulas_perhaps": 0,
+    "starts_it": 0,
+    "hangs_on": [],
+    "seconds": {
+     "least": 0,
+     "about": 0,
+     "most": 0
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "nothing_to_calculate",
+    "share": {
+     "least": 0,
+     "most": 0
+    }
+   },
+   "checks": [],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "formula": {
+    "cell": "F2",
+    "text": "=SUM($B$2:$B$8001)+A2",
+    "below": [
+     "=SUM($B$2:$B$8001)+A3",
+     "=SUM($B$2:$B$8001)+A4"
+    ]
+   }
+  },
+  {
+   "id": "1!D",
+   "sheet": 1,
+   "column": "D",
+   "to_column": "D",
+   "first_row": 2,
+   "last_row": 9001,
+   "formulas": 9000,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 72008000,
+    "most": 72009000
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "work_ns": {
+    "least": 76428000,
+    "most": 119564696
+   },
+   "seconds": {
+    "least": 0.06114,
+    "about": 0.09559,
+    "most": 0.9565
+   },
+   "useful_cores": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "verdict": "candidate",
+   "sure": "not_sure",
+   "proof": "noticeable_only_in_the_dear_case",
+   "share": {
+    "least": 0.2953,
+    "most": 0.8
+   },
+   "why": {
+    "code": "reads_all",
+    "function": "SUM",
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [],
+   "functions": [
+    "SUM",
+    "INDIRECT"
+   ],
+   "after_every_change": {
+    "formulas": 9000,
+    "formulas_perhaps": 0,
+    "starts_it": 9000,
+    "hangs_on": [
+     "1!D"
+    ],
+    "seconds": {
+     "least": 0.06114,
+     "about": 0.09559,
+     "most": 0.9565
+    },
+    "verdict": "main",
+    "sure": "fairly_sure",
+    "proof": "worst_with_cheap_and_with_dear_prices",
+    "share": {
+     "least": 1.0,
+     "most": 1.0
+    }
+   },
+   "checks": [],
+   "in_circles": 0,
+   "one_core": true,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "formula": {
+    "cell": "D2",
+    "text": "=SUM(INDIRECT(\"B2:B8001\"))+B2",
+    "below": [
+     "=SUM(INDIRECT(\"B2:B8001\"))+B3",
+     "=SUM(INDIRECT(\"B2:B8001\"))+B4"
+    ]
+   }
+  }
+ ],
+ "typing_calculates": "at_once",
+ "typing": [
+  {
+   "into": "1!A",
+   "dearest": "1!D",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 9001,
+     "seconds": {
+      "least": 0.00784,
+      "about": 0.03903,
+      "most": 0.9566
+     }
+    },
+    {
+     "row": 4001,
+     "formulas": 9001,
+     "seconds": {
+      "least": 0.00784,
+      "about": 0.03903,
+      "most": 0.9566
+     }
+    },
+    {
+     "row": 8001,
+     "formulas": 9001,
+     "seconds": {
+      "least": 0.00784,
+      "about": 0.03903,
+      "most": 0.9566
+     }
+    }
+   ]
+  },
+  {
+   "into": "1!B",
+   "dearest": "1!F",
+   "places": [
+    {
+     "row": 2,
+     "formulas": 39000,
+     "seconds": {
+      "least": 0.03175,
+      "about": 0.1581,
+      "most": 3.87
+     }
+    },
+    {
+     "row": 4001,
+     "formulas": 39000,
+     "seconds": {
+      "least": 0.03175,
+      "about": 0.1581,
+      "most": 3.87
+     }
+    },
+    {
+     "row": 8001,
+     "formulas": 39000,
+     "seconds": {
+      "least": 0.03175,
+      "about": 0.1581,
+      "most": 3.87
+     }
+    }
+   ]
+  }
+ ],
+ "beside": [],
+ "order_of_calculation": {
+  "longest_chain": 1,
+  "circles": 0,
+  "share_of_work_in_one_chain": 2.743e-05,
+  "share_of_work_on_one_core": 0.2469
+ },
+ "sheets": [
+  {
+   "sheet": 1,
+   "name": "Data",
+   "hidden": false,
+   "very_hidden": false,
+   "right_to_left": false,
+   "cells": 55002,
+   "formulas": 39000,
+   "filled_to": "F30001",
+   "used_to": "F30001",
+   "empty_cells_with_format": 0,
+   "colour_rules": 0,
+   "what_if_tables": 0,
+   "read_by": [],
+   "headings": [
+    {
+     "column": "A",
+     "heading": "Shop"
+    },
+    {
+     "column": "B",
+     "heading": "Amount"
+    }
+   ]
+  }
+ ],
+ "size": {
+  "parts": [
+   {
+    "kind": "cells",
+    "sheet": 1,
+    "parts": 1,
+    "bytes": 386966,
+    "unpacked": 3445587
+   },
+   {
+    "kind": "texts",
+    "parts": 1,
+    "bytes": 21509,
+    "unpacked": 216151
+   },
+   {
+    "kind": "rest",
+    "parts": 4,
+    "bytes": 684,
+    "unpacked": 1596
+   },
+   {
+    "kind": "names_and_settings",
+    "parts": 1,
+    "bytes": 245,
+    "unpacked": 383
+   },
+   {
+    "kind": "formats",
+    "parts": 1,
+    "bytes": 167,
+    "unpacked": 301
+   }
+  ]
+ },
+ "findings": [],
+ "settings": {
+  "calculation": "automatic",
+  "engine": 191029,
+  "everything_when_it_opens": false,
+  "everything_at_every_change": false,
+  "circles_allowed": 0,
+  "one_core_only": false,
+  "rounds_like_displayed": false
+ },
+ "outside": {
+  "links_web": 0,
+  "links_network": 0,
+  "links_disk": 0,
+  "links_same_folder": 0,
+  "links_program": 0,
+  "links_unknown": 0,
+  "connections": 0,
+  "refresh_when_it_opens": 0,
+  "power_query": false
+ },
+ "prices": {
+  "for": "one core",
+  "yardstick": "the computer of the measurement",
+  "this_computer": {
+   "least": 0.8,
+   "most": 8.0
+  },
+  "cores": 7.8,
+  "cores_at_least": 2.0,
+  "people_notice_ms": 100.0,
+  "people_wait_ms": 1000,
+  "cores_used": 6.0,
+  "state": "measured",
+  "measured_share": 0.9987,
+  "list": {
+   "state": "measured",
+   "not_measured": []
+  },
+  "table": [
+   {
+    "key": "formula",
+    "call_ns": {
+     "least": 48.0,
+     "most": 75.0
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04865
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.x",
+    "day": "2026-12-27"
+   },
+   {
+    "key": "value",
+    "call_ns": {
+     "least": 0,
+     "most": 16.22
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "own",
+    "program": "-",
+    "day": "2026-12-25"
+   },
+   {
+    "key": "operator",
+    "call_ns": {
+     "least": 12.0,
+     "most": 18.75
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04865
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.x",
+    "day": "2026-12-27"
+   },
+   {
+    "key": "SUM",
+    "call_ns": {
+     "least": 32.0,
+     "most": 50.0
+    },
+    "cell_ns": {
+     "least": 0.96,
+     "most": 1.5
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04865
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.x",
+    "day": "2026-12-27"
+   },
+   {
+    "key": "INDIRECT",
+    "call_ns": {
+     "least": 720.0,
+     "most": 1125
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04865
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.x",
+    "day": "2026-12-27"
+   }
+  ]
+ },
+ "not_known": [
+  "computer_and_program"
+ ],
+ "say": {
+  "view": "everything",
+  "not_the_reason": false,
+  "notes": [],
+  "first": {
+   "key": "app.name",
+   "with": {}
+  },
+  "then": [],
+  "card": [
+   {
+    "key": "card.head.unknown",
+    "with": {}
+   }
+  ],
+  "ask": {
+   "key": "ask.start.unknown",
+   "with": {}
+  },
+  "own": {
+   "about": 0.1442,
+   "most": 2.42
+  },
+  "marks": [],
+  "times": {
+   "key": "ans.calculated.estimate",
+   "with": {}
+  },
+  "advice": [],
+  "big": [],
+  "also": [],
+  "sheets": []
+ }
+}

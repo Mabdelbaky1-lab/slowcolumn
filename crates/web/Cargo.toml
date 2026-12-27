@@ -1,0 +1,18 @@
+[package]
+name = "engine-web"
+description = "The engine for a browser worker: five exported functions, two imported ones."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+engine-core = { path = "../core" }
+engine-say = { path = "../say" }
+
+[features]
+# Only for the proofs: also gives formulas that the real program has not confirmed yet. The page is never built with it.
+proofs = []

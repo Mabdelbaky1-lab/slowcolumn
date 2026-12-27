@@ -1,0 +1,153 @@
+{
+ "running-total": {
+  "card": "A1",
+  "says": "column",
+  "cause": "growing range",
+  "column": "Orders!C",
+  "formulas": 60000,
+  "reads": 1800030000,
+  "better": "SUM(OFFSET(C2,-1,0),B2)",
+  "simpler": "SUM(C1,B2)",
+  "checks": [
+   "K10",
+   "K11",
+   "K12",
+   "K13"
+  ],
+  "reads_after": 120000
+ },
+ "five-lookups": {
+  "card": "A3",
+  "says": "columns, but only in an old program",
+  "cause": "same search for every column",
+  "column": "Orders!C:G",
+  "formulas": 25000,
+  "reads": 300000000,
+  "reads_until_found": 281341930,
+  "better": "H2: MATCH($A2,'Price list'!$A$2:$A$12001,0) and C2: INDEX('Price list'!B$2:B$12001,$H2)",
+  "checks": [
+   "K10",
+   "K13"
+  ],
+  "reads_after": 56318386
+ },
+ "whole-columns": {
+  "card": "A8",
+  "says": "columns",
+  "cause": "SUMPRODUCT over whole columns",
+  "column": "Report!B:M",
+  "formulas": 720,
+  "reads": 2264924160,
+  "better": "SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2,Orders!$B:$B,B$1)",
+  "checks": [
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K10",
+   "K14",
+   "K16"
+  ],
+  "reads_after": 6482160
+ },
+ "always-again": {
+  "card": "A9",
+  "says": "column, after every change",
+  "cause": "volatile function in heavy formulas",
+  "column": "Overdue!B",
+  "formulas": 200,
+  "after_every_change": 200,
+  "reads": 629145600,
+  "better": "SUMIFS(Invoices!$D:$D,Invoices!$C:$C,$A2,Invoices!$A:$A,\"<\"&TODAY()-30)",
+  "checks": [
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K10",
+   "K14",
+   "K16",
+   "K17"
+  ],
+  "reads_after": 1800600
+ },
+ "copied-rules": {
+  "card": "B1",
+  "says": "file",
+  "cause": "colour rules copied again and again",
+  "column": "Tasks!A:E",
+  "formulas": 0,
+  "rules": 6000,
+  "different_rules": 3
+ },
+ "empty-cells": {
+  "card": "C1",
+  "says": "file",
+  "cause": "used range far too large",
+  "column": "Stock!A:H",
+  "formulas": 400,
+  "empty_formatted": 238400,
+  "below_the_data": 236800,
+  "last_real_row": 401,
+  "last_used_row": 30001
+ },
+ "invisible-drawings": {
+  "card": "B3",
+  "says": "file",
+  "cause": "thousands of invisible drawings",
+  "column": "Household",
+  "formulas": 12,
+  "drawings": 8000,
+  "hidden": 8000
+ },
+ "dead-names": {
+  "card": "C3",
+  "says": "file",
+  "cause": "names that point nowhere",
+  "column": "workbook",
+  "formulas": 31,
+  "names": 5001,
+  "broken": 5000,
+  "hidden": 5000,
+  "used": 1
+ },
+ "stored-twice": {
+  "card": "C5",
+  "says": "file",
+  "cause": "pivot data stored twice",
+  "column": "Sales!A:E",
+  "formulas": 0,
+  "caches": 2,
+  "records": 8000,
+  "same_records": true
+ },
+ "other-files": {
+  "card": "A11",
+  "says": "links",
+  "cause": "links to other workbooks",
+  "column": "Price list!B:D",
+  "formulas": 1200,
+  "linked": 900,
+  "files": 3,
+  "on_network": 2
+ },
+ "what-if-table": {
+  "card": "A12",
+  "says": "column, after every change",
+  "cause": "data table calculates the whole model again",
+  "column": "Loan plan!G:AD",
+  "formulas": 722,
+  "cells": 720,
+  "formulas_each_time": 519120
+ },
+ "healthy": {
+  "card": "D",
+  "says": "not this file",
+  "cause": "nothing: it is not your file",
+  "column": "-",
+  "formulas": 3012,
+  "reads": 78012
+ }
+}
