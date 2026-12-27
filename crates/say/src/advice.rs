@@ -89,6 +89,19 @@ impl Read {
             matches!(&self.f.words[w as usize][..], b">" | b"<" | b">=" | b"<=") && key.shape == Shape::Cell && list.on == key.on && l.c0 == k.c0 && l.c1 == k.c0
         })
     }
+    /// `SUM(OFFSET(G2,-1,0),F2)` in G2: the quick running total, our own advice. INDEX in its place could read its own column in a circle.
+    fn takes_the_cell_above(&self) -> bool {
+        (0..self.f.nodes.len()).any(|n| {
+            let Some((name, args)) = self.call(n as N) else { return false };
+            let [from, rows, _] = args else { return false };
+            let one_up = matches!(self.f.nodes[*rows as usize], Node::One(b'-', x) if matches!(self.f.nodes[x as usize], Node::Num(1.0)));
+            let own = matches!(self.f.nodes[*from as usize], Node::Area(a) if a.on == Where::Here && a.shape == Shape::Cell && {
+                let b = block(&a, self.at.0, self.at.1);
+                (b.c0, b.r0) == self.at
+            });
+            name == "OFFSET" && one_up && own
+        })
+    }
     /// The work stands behind a name: the function that costs the time is not in the formula itself.
     fn hides(&self, function: &str) -> bool {
         !self.calls(function) && self.f.nodes.iter().any(|n| matches!(n, Node::Word(..)))
@@ -306,6 +319,7 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
         "filter" => (line("filter.title"), vec![line("growany.why").with("total", total())], Offer::Help(line("filter.helps.plain"))),
         "solve" => (line("solve.title"), vec![line("solve.why").with("name", name(&TRIES))], Offer::None(line("solve.none"))),
         "circle" => (line("circle.title"), vec![line("circle.why").with("n", Value::Number(a.book.calc.iterations.max(1) as u64))], Offer::Help(line("circle.helps"))),
+        "offset" if read(a, c).is_some_and(|r| r.takes_the_cell_above()) => (always_title(), vec![cannot_know("OFFSET")], Offer::None(line("offset.own"))),
         "offset" => (always_title(), vec![cannot_know("OFFSET")], Offer::Help(line("offset.helps"))),
         "indirect" => (always_title(), vec![cannot_know("INDIRECT")], Offer::Help(line("indirect.helps"))),
         "today" => (always_title(), vec![day()], Offer::Help(line("today.helps"))),

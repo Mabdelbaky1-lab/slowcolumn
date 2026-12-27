@@ -113,6 +113,13 @@ def number_above_the_total():
 
 
 @book()
+def our_own_quick_form_of_the_total():
+    """Nobody may be sent away from the formula that we have proposed"""
+    s = Sheet('Sales').put('B', 1, 'Total').fill('A', 2, 3000, lambda r: r)
+    return Book(s.fill('B', 2, 3000, lambda r: F('SUM(OFFSET(B%d,-1,0),A%d)' % (r, r), 1)))
+
+
+@book()
 def rounds_what_it_shows():
     return running(above='Total', calc='<calcPr calcId="191029" fullPrecision="0"/>')
 
