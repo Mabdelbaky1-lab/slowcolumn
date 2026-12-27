@@ -324,7 +324,10 @@ mod tests {
     use super::*;
     #[test]
     fn tables() {
-        let t = Tables::new(PRICES).unwrap();
+        // The list from before any measurement, so that this test stays the same when measured prices come in.
+        const OLD: &str = include_str!("../../../proof/estimated-prices.tsv");
+        assert!(Tables::new(PRICES).is_ok());
+        let t = Tables::new(OLD).unwrap();
         assert!(t.functions.len() > 500);
         assert_eq!(t.functions[t.function(b"_xlfn._xlws.FILTER").unwrap()].name, "FILTER");
         assert_eq!(t.functions[t.function(b"sum").unwrap()].roles, "(r)");
@@ -332,15 +335,15 @@ mod tests {
         assert_eq!([role("s(cv)", 0), role("s(cv)", 1), role("s(cv)", 2), role("s(cv)", 3), role("vv", 7)], *b"scvcv");
         assert!((root(2.0e18) - 1414213562.373095).abs() < 1.0 && root(0.0) == 0.0);
         assert_eq!([halvings(1.0), halvings(1024.0), halvings(1_000_000.0)], [1.0, 11.0, 20.0]);
-        let own = alloc::format!("{PRICES}MAX\t1\t1\t2\t2\t0\t0\t0\t0\tmeasured\tx\t2026-12-25\ty\nCOUNTIF =\t1\t1\t0\t0\t0\t0\t3\t3\tmeasured\tx\t2026-12-25\ty\n");
+        let own = alloc::format!("{OLD}MAX\t1\t1\t2\t2\t0\t0\t0\t0\tmeasured\tx\t2026-12-25\ty\nCOUNTIF =\t1\t1\t0\t0\t0\t0\t3\t3\tmeasured\tx\t2026-12-25\ty\n");
         let t = Tables::new(&own).unwrap();
         assert_eq!(t.prices[t.functions[t.function(b"MAX").unwrap()].price].cell.lo, 2.0);
         let c = t.function(b"COUNTIF").unwrap() as u32;
         assert_eq!(t.kind(c, Kind::Equal).map(|i| t.prices[i].row.lo), Some(3.0));
         assert!(t.kind(c, Kind::Greater).is_none() && t.extra(Extra::Math).is_none());
-        let count = PRICES.lines().count();
+        let count = OLD.lines().count();
         for wrong in ["SUM\t1\t1\t2\t2\t0\t0\t0\t0\n", "SUMM\t1\t1\t2\t2\t0\t0\t0\t0\n", "MAX\t1\t1\t2\t1\t0\t0\t0\t0\n", "MAX\t-\t-\t2\t2\t0\t0\t0\t0\n"] {
-            assert_eq!(Tables::new(&alloc::format!("{PRICES}{wrong}")).err(), Some(count + 1));
+            assert_eq!(Tables::new(&alloc::format!("{OLD}{wrong}")).err(), Some(count + 1));
         }
         assert_eq!(Tables::new("formula\t2\t1\t0\t0\t0\t0\n").err(), Some(1));
     }

@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 20000
  },
  "program": {
@@ -174,6 +175,7 @@
    "formula": {
     "cell": "D2",
     "text": "=VLOOKUP(TRIM(A2),List!$A$2:$B$8001,2,FALSE)",
+    "key": "068544fbe17e342b",
     "below": [
      "=VLOOKUP(TRIM(A3),List!$A$2:$B$8001,2,FALSE)",
      "=VLOOKUP(TRIM(A4),List!$A$2:$B$8001,2,FALSE)"
@@ -284,6 +286,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -545,32 +548,220 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.likely",
+   "with": {
+    "col": {
+     "columns": [
+      "1!D"
+     ]
+    },
+    "sheet": {
+     "sheet": 1
+    },
+    "wait": {
+     "wait": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.time.maybe",
+    "with": {
+     "time": {
+      "least": 0.0007943,
+      "about": 0.03596,
+      "most": 24.05
+     },
+     "most": {
+      "least": 0.0007943,
+      "about": 0.03596,
+      "most": 24.05
+     }
+    }
+   },
+   {
+    "key": "ans.change.most.sheet",
+    "with": {
+     "col": {
+      "columns": [
+       "2!B"
+      ]
+     },
+     "sheet": {
+      "sheet": 2
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
-    "with": {}
+    "key": "card.head.maybe",
+    "with": {
+     "time": {
+      "least": 0.0007943,
+      "about": 0.03596,
+      "most": 24.05
+     }
+    }
+   },
+   {
+    "key": "card.one",
+    "with": {
+     "share": {
+      "percent": 100.0,
+      "sure": "fairly_sure"
+     },
+     "kind": {
+      "text": "kind.lookup"
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.0007943,
+     "about": 0.03596,
+     "most": 24.05
+    }
+   }
   },
   "own": {
    "about": 0.03596,
    "most": 24.05
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!D",
+    "everything": "worst",
+    "after_each_change": "none"
+   }
+  ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "column": "1!D",
+    "kind": "lookup",
+    "title": {
+     "key": "lookup.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "lookup.why",
+      "with": {
+       "rows": {
+        "count": "count.rows",
+        "n": 20000
+       },
+       "n": {
+        "count": "say.cells",
+        "n": 8000
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "none",
+     "line": {
+      "key": "other.none",
+      "with": {}
+     }
+    },
+    "how": [],
+    "checked": [],
+    "broken": [],
+    "later": [],
+    "sure": [
+     {
+      "key": "sure.mid",
+      "with": {}
+     },
+     {
+      "key": "sure.mid.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 276254,
+    "unpacked": 2672599,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 108398,
+    "unpacked": 657909,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.texts",
+     "with": {}
+    },
+    "bytes": 42708,
+    "unpacked": 384172
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1125,
+    "unpacked": 2603
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 20000
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

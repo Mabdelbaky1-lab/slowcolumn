@@ -33,7 +33,8 @@ if (o.prices.length) {
   new Uint8Array(memory.buffer, to, o.prices.length).set(o.prices);
 }
 const t1 = performance.now();
-const code = e.ask(size, ['bare', 'names', 'formulas'].indexOf(o.show), o.cores, o.program);
+const show = ['bare', 'names', 'formulas'].indexOf(o.show); // or a number, for the proof that asks what must not be answered
+const code = e.ask(size, show < 0 ? Number(o.show) : show, o.cores, o.program);
 const t2 = performance.now();
 if (o.time) process.stderr.write(`${((t2 - t1) / 1000).toFixed(3)} s, start ${(t1 - t0).toFixed(0)} ms, memory ${(memory.buffer.byteLength / 1048576).toFixed(1)} MB\n`);
 if (code !== 2) {
@@ -42,4 +43,4 @@ if (code !== 2) {
   for (let n = 0; n < text.length;) { try { n += writeSync(1, text, n); } catch (x) { if (x.code !== 'EAGAIN') throw x; } }
   writeSync(1, '\n');
 }
-process.exitCode = code;
+process.exitCode = code ? 2 : 0; // as the command does: 0 read, 2 not read or a wrong table of prices

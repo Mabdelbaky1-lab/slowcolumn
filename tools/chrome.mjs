@@ -6,16 +6,20 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const WORK = join(dirname(fileURLToPath(import.meta.url)), '..', 'target', 'browsers')
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const PLACES = { darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', win32: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' }
+const CHROME = process.env.CHROME ?? PLACES[process.platform] ?? 'google-chrome'
 const QUIET = ['--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-sync', '--disable-background-networking', '--disable-component-update',
-  '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--hide-scrollbars', '--allow-file-access-from-files',
+  '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--hide-scrollbars',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] // only this computer exists, so no page can lean on another address. This computer has to exist: otherwise tests/no-request.mjs would prove nothing
+// A server with Linux has no mouse. Without one the page shows its words for fingers, and the tests look for the other ones
+const MOUSE = process.platform === 'linux' ? ['--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : []
 const KEYS = { Tab: 9, Enter: 13, Escape: 27, ' ': 32, End: 35, Home: 36, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 }
 const wait = ms => new Promise(done => setTimeout(done, ms))
 
 export async function chrome() {
   mkdirSync(WORK, { recursive: true }); const profile = mkdtempSync(join(WORK, 'chrome-'))
-  const child = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', `--user-data-dir=${profile}`, ...QUIET, 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] })
+  const child = spawn(CHROME, ['--headless=new', '--remote-debugging-pipe', `--user-data-dir=${profile}`, ...QUIET, ...MOUSE, 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] })
+  child.on('error', e => { console.error(`Chrome does not start (${CHROME}): ${e.message}. Another place: CHROME=…`); process.exit(1) })
   const kill = () => child.kill('SIGKILL')
   process.on('exit', kill)
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => process.exit(1))
@@ -76,6 +80,8 @@ export async function chrome() {
         async hover(find) { const { x, y } = await middle(find); await mouse('mouseMoved', x, y) },
         async key(key) { const one = { key, code: key === ' ' ? 'Space' : key, windowsVirtualKeyCode: KEYS[key] ?? key.toUpperCase().charCodeAt(0) }
           await tell('Input.dispatchKeyEvent', { type: 'keyDown', ...one, text: key === 'Enter' ? '\r' : [...key].length === 1 ? key : undefined }); await tell('Input.dispatchKeyEvent', { type: 'keyUp', ...one }) },
+        /** What a person does in the window for choosing files. */
+        async files(paths, field = `document.querySelector('#file')`) { const { result } = await tell('Runtime.evaluate', { expression: field }); await tell('DOM.setFileInputFiles', { objectId: result.objectId, files: [paths].flat() }) },
         tree: async () => (await tell('Accessibility.getFullAXTree')).nodes,
         close: () => send('Target.closeTarget', { targetId }),
       }

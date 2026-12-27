@@ -1,6 +1,6 @@
 //! The part "say" of the report. The form of every piece stands in report.schema.json: `say`, `line` and `value`.
 
-use crate::{Advice, Line, Mark, Offer, Talk, Value, View};
+use crate::{About, Advice, Line, Mark, Offer, Talk, Value, View};
 use alloc::{format, string::String};
 use engine_core::answer::Answer;
 use engine_core::formula::column_name;
@@ -55,6 +55,19 @@ fn value(v: &Value, a: &Answer, j: &mut Json) {
             j.close(']');
         }
         Value::Fixed(s) => j.key("fixed").text(s),
+        Value::Functions(all) => j.key("fixed").text(&all.join(", ")),
+        Value::Sheets(all) => {
+            j.key("sheets").open('[');
+            all.iter().for_each(|s| j.int(*s as u64 + 1));
+            j.close(']');
+        }
+        Value::Rows(s, from, to) => {
+            j.key("rows").open('[');
+            j.int(*from as u64);
+            j.int(*to as u64);
+            j.close(']');
+            j.key("sheet").int(*s as u64 + 1);
+        }
         Value::Formula(c) => j.key("formula").text(&id(a, *c as usize)),
         Value::Wait => j.key("wait").yes(true),
         Value::Each => j.key("each").yes(true),
@@ -104,7 +117,10 @@ impl View {
 
 fn advice(x: &Advice, a: &Answer, j: &mut Json) {
     j.open('{');
-    j.key("column").text(&id(a, x.column));
+    match x.about {
+        About::Column(c) => j.key("column").text(&id(a, c)),
+        About::Beside(b) => j.key("sheet").int(a.beside[b].sheet as u64 + 1),
+    }
     j.key("kind").text(x.kind);
     one("title", &x.title, a, j);
     lines("why", &x.why, a, j);
@@ -154,7 +170,9 @@ pub fn write(t: &Talk, a: &Answer, j: &mut Json) {
         j.close('}');
     }
     j.close(']');
-    one("times", &t.times, a, j);
+    if let Some(l) = &t.times {
+        one("times", l, a, j);
+    }
     j.key("advice").open('[');
     t.advice.iter().for_each(|x| advice(x, a, j));
     j.close(']');

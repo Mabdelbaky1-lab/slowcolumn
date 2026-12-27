@@ -1,0 +1,3 @@
+suppliers.xlsx was not read: This file has a password. Without the password
+nobody can look inside, and neither can we. Make a copy without a password,
+open the copy here, and delete it afterwards.

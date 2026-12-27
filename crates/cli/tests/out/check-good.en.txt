@@ -1,0 +1,2 @@
+12-healthy.en.xlsx is within the limits: its formulas read 78,012 cells, and
+it has 102 kB.

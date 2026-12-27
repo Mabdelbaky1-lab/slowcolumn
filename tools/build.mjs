@@ -16,9 +16,9 @@ import { texts } from './texts.mjs'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), SITE = join(ROOT, 'site'), SAMPLES = join(ROOT, 'samples', 'out')
 const LANGS = ['en', 'ar'], TWELVE = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))
 // What a page may weigh at most, as it is and packed with gzip
-const LIMITS = { tool: [2.4e6, 1.1e6], practice: [6.6e6, 3.6e6] }
+const LIMITS = { tool: [2.7e6, 1.15e6], practice: [6.9e6, 3.7e6] }
 // The scripts of the page, in the order in which they need each other
-const SCRIPTS = ['picture', 'adapter', 'say', 'main']
+const SCRIPTS = ['old', 'picture', 'words', 'adapter', 'card', 'compare', 'outside', 'answer', 'share', 'manager', 'main']
 
 const env = { ...process.env, PATH: process.env.PATH + delimiter + join(homedir(), '.cargo', 'bin') }
 const run = (program, args, more = {}) => execFileSync(program, args, { cwd: ROOT, env, stdio: ['ignore', 'inherit', 'inherit'], ...more })
@@ -86,7 +86,7 @@ for (const kind of ['tool', 'practice']) for (const home of LANGS) {
   const files = kind === 'tool' ? LANGS.map(l => ['sample-' + l, join('example', `example.${l}.xlsx`)]) : TWELVE.map(nr => ['practice-' + nr, sample(nr, home)])
   const page = fill(read('web/page.html'), home, {
     lang: home, dir: home === 'ar' ? 'rtl' : 'ltr', policy, title: esc(`${T[home]['app.name']}: ${T[home][kind === 'tool' ? 'start.head' : 'practice.head']}`), kind, fixed: folder && home, css,
-    here: esc(project.address + folder), 'here.en': esc(project.address + place(kind, 'en')), 'here.ar': esc(project.address + place(kind, 'ar')), icon: 'data:image/svg+xml;base64,' + b64(read('web/sign.svg')),
+    here: esc(project.address + folder), 'here.en': esc(project.address + place(kind, 'en')), 'here.ar': esc(project.address + place(kind, 'ar')), 'here.picture': esc(`${project.address}link-${home}.png`), icon: 'data:image/svg+xml;base64,' + b64(read('web/sign.svg')),
     body: pages[home], texts: json(T), pages: json(pages), files: files.map(([id, f]) => `<script type="text/plain" id="${id}">${b64(readFileSync(join(SAMPLES, f)))}</script>`).join('\n'), scripts: code.map(c => `<script>${c}</script>`).join('\n'),
   })
   const bytes = Buffer.from(page), packed = gzipSync(bytes, { level: 9 }).length, [most, mostPacked] = LIMITS[kind]
@@ -94,6 +94,8 @@ for (const kind of ['tool', 'practice']) for (const home of LANGS) {
   if (bytes.length > most || packed > mostPacked) throw new Error(`larger than allowed: ${most / 1e6} MB, packed ${mostPacked / 1e6} MB`)
   put(`${folder}index.html`, bytes)
 }
+
+for (const lang of LANGS) put(`link-${lang}.png`, readFileSync(join(ROOT, 'docs', 'pictures', `link-${lang}.png`))) // shown by chat programs beside a link to the page (tools/pictures.mjs). The page itself never loads it
 
 /* ---- From which source, and the checksums ---- */
 put('commit.txt', (commit || 'unknown') + '\n')

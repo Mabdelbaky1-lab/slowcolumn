@@ -44,13 +44,13 @@ pub struct Groups {
 
 fn hash(d: &[u8], mut h: u64) -> u64 {
     const K: u64 = 0x9E37_79B9_7F4A_7C15;
-    let mut p = d.chunks_exact(8);
-    for w in &mut p {
-        h = (h.rotate_left(5) ^ u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]])).wrapping_mul(K);
+    let (words, rest) = d.as_chunks::<8>();
+    for w in words {
+        h = (h.rotate_left(5) ^ u64::from_le_bytes(*w)).wrapping_mul(K);
         h ^= h >> 32;
     }
     let mut last = [0u8; 8];
-    last[..p.remainder().len()].copy_from_slice(p.remainder());
+    last[..rest.len()].copy_from_slice(rest);
     h = (h.rotate_left(5) ^ u64::from_le_bytes(last) ^ (d.len() as u64) << 56).wrapping_mul(K);
     h ^ h >> 29
 }
@@ -72,6 +72,14 @@ impl Groups {
     pub fn text(&self, g: u32) -> &[u8] {
         let t = self.all[g as usize].text;
         &self.texts[t.0 as usize..(t.0 + t.1) as usize]
+    }
+    /// A number that is the same for every copy of a formula, on every sheet and in every file. Another number means another formula, so two versions of a
+    /// workbook can be compared.
+    pub fn fingerprint(&self, g: u32) -> u64 {
+        let x = &self.all[g as usize];
+        let mut k = Vec::new();
+        key(self.text(g), x.col as i32, x.row as i32, &mut k);
+        hash(&k, x.how as u64)
     }
     /// The number of this formula. `near` is a guess, for example the formula in the row above: nearly always right, and then nothing has to be searched.
     pub fn number(&mut self, text: &[u8], sheet: u16, col: u32, row: u32, how: How, near: Option<u32>) -> Result<u32, Problem> {

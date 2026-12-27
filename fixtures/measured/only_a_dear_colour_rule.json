@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 0
  },
  "program": {
@@ -71,6 +72,21 @@
     "least": 0,
     "most": 0
    }
+  }
+ ],
+ "colour_rules": [
+  {
+   "sheet": 1,
+   "count": 1,
+   "different_rules": 1,
+   "different": [
+    {
+     "kind": "expression",
+     "count": 1,
+     "formula": "=COUNTIF($A$2:$A$60001,$A2)>1",
+     "area": "A2:B60001"
+    }
+   ]
   }
  ],
  "order_of_calculation": {
@@ -187,18 +203,31 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.rules",
+   "with": {
+    "sheet": {
+     "sheet": 1
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.rules.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fast",
+    "with": {}
+   },
+   {
+    "key": "card.rules",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.heavy",
    "with": {}
   },
   "own": {
@@ -206,13 +235,51 @@
    "most": 0
   },
   "marks": [],
-  "times": {
-   "key": "ans.calculated.estimate",
-   "with": {}
-  },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 445668,
+    "unpacked": 3329404,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.texts",
+     "with": {}
+    },
+    "bytes": 21501,
+    "unpacked": 216130
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1096,
+    "unpacked": 2280
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

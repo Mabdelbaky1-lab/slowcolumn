@@ -8,6 +8,7 @@ use crate::inflate::Meter;
 use crate::look::{self, Wishes};
 use crate::plan::{Asked, At, Maker, Plan, Why, NONE, NUMBER, TAGGED_WORD, WORD};
 use crate::recalc::{play, Flow, Played, Sample, Stretch, Sum, MOST_FORMULAS, ROOTS, SAMPLES};
+use crate::rules;
 use crate::sheet::{self, Cells, Head};
 use crate::source::{Problem, Source};
 use crate::table::{root, Cost, Tables, P};
@@ -66,6 +67,11 @@ impl Machine {
         Cost { lo: c.lo / self.cores.hi.min(par.1), hi: c.hi / self.cores.lo.min(par.0) }
     }
 }
+
+/// A part of a column: sheet, column, first and last row.
+type Piece = (u16, u32, u32, u32);
+/// An area on a sheet.
+type Place = (u16, Block);
 
 /// The rule for blaming. "Sure" always means: true for every mixture of prices inside the borders, and with few cores as well as with many.
 /// "Fairly sure": true when all prices are cheap and also when all are dear.
@@ -518,12 +524,13 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
         noticed: tables.price(p).call.lo * 1e6,
         waiting: tables.price(p).call.hi * 1e6,
     };
-    let cores = match &book.calc {
-        c if c.one_thread => 1,
-        c => c.threads.filter(|n| *n > 0).map_or(options.cores, |n| n.min(options.cores)),
-    };
     // More cores than have ever helped do not help: a chain of steps, the memory and the program itself hold them back.
     let used = tables.price(P::CoresUsed).call;
+    let cores = match &book.calc {
+        c if c.one_thread => 1,
+        // On a small computer the computer of the measurement still counts as one that people may have. Without it "at least" would be more than "about".
+        c => c.threads.filter(|n| *n > 0).unwrap_or(u32::MAX).min(options.cores.max(used.middle() as u32)),
+    };
     // And hardly any computer on which this program runs has less than two.
     let limits = |p: P| Machine { cores: Cost { lo: (cores.max(1) as f64).min(2.0), hi: (cores.max(1) as f64).min(used.hi).max((cores.max(1) as f64).min(2.0)) }, ..limits(p) };
     let (machine, each_time) = (limits(P::Noticed), limits(P::NoticedTyping));
@@ -539,7 +546,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     meter = Meter::stage(0.65, 0.75, cells.iter().map(|c| c.formulas).sum());
     let mut asked_for: Vec<(u16, Block, u64, u32)> = Vec::new();
     let mut tidy = 0;
-    let mut indexes: Vec<((Why, (u16, Block)), u32, f64)> = Vec::new();
+    let mut indexes: Vec<((Why, Place), u32, f64)> = Vec::new();
     let mut used_prices: Vec<bool> = vec![false; tables.prices.len()];
     let (mut all_work, mut measured_work) = (Cost::default(), Cost::default());
     let mut pool: BTreeMap<u64, Vec<u32>> = BTreeMap::new();
@@ -595,7 +602,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
                 e.1 = e.1.max(r.b);
             }
             c.different = mine.len() as u32;
-            let mut made: BTreeSet<(Why, usize, bool, bool, (u16, Block))> = BTreeSet::new();
+            let mut made: BTreeSet<(Why, usize, bool, bool, Place)> = BTreeSet::new();
             let mut reasons: BTreeMap<(Why, u32, bool, bool, bool), Cost> = BTreeMap::new();
             let mut dear = -1.0;
             let mut patterns: BTreeMap<(&'static str, u32), Cost> = BTreeMap::new();
@@ -837,8 +844,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
         }
         let rounds = if book.calc.iterate { book.calc.iterations.max(1) as f64 } else { 1.0 };
         let p =
-            play(&grid, &plans, &stretches, &fills, &samples, inputs.len(), &roots.iter().map(|i| (columns[*i].sheet, columns[*i].col)).collect::<Vec<_>>(), rounds, tables, &mut || src.go_on(0.75))
-                .map_err(|_| Problem::Stopped)?;
+            play(&grid, &plans, &stretches, &fills, &samples, inputs.len(), &roots.iter().map(|i| (columns[*i].sheet, columns[*i].col)).collect::<Vec<_>>(), rounds, tables, &mut || src.go_on(0.75))?;
         for (c, (_, _, s)) in columns.iter_mut().zip(&p.again) {
             c.again = *s;
         }
@@ -1366,7 +1372,7 @@ fn second_look(
         _ => None,
     };
     // The part of an area that all rows of a stretch see together, cut at the end of the used range.
-    let span = |p: &Plan, a: u32, at: At| -> Option<(u16, u32, u32, u32)> {
+    let span = |p: &Plan, a: u32, at: At| -> Option<Piece> {
         let s = on(p, a, at)?;
         let (x, y) = (block(&p.areas[a as usize], at.col, at.a), block(&p.areas[a as usize], at.col, at.b));
         let last = grid.used.get(s as usize)?.1;
@@ -1409,7 +1415,7 @@ fn second_look(
         return Ok(());
     }
     let values = look::read(src, zip, book, &wishes, meter)?;
-    let mut lists: BTreeMap<(u16, u32, u32, u32), Vec<(u64, u32)>> = BTreeMap::new();
+    let mut lists: BTreeMap<Piece, Vec<(u64, u32)>> = BTreeMap::new();
     let mut kept = 0;
     // A workbook can have a million formulas with a million different lists. Then not every list is sorted: the borders stay as wide as they were.
     let mut effort = MOST_EFFORT;
@@ -1419,15 +1425,15 @@ fn second_look(
         let mut until: Option<Cost> = None;
         // What has to be looked up, each area once for all rows of the column together.
         let mut about: BTreeMap<(About, Target), (u32, u32)> = BTreeMap::new();
-        let mut keys: BTreeSet<(u16, u32, u32, u32)> = BTreeSet::new();
+        let mut keys: BTreeSet<Piece> = BTreeSet::new();
         let mut enough = true;
         // Which list is compared with which key, and a text of the formula that has more than one spelling.
-        type Piece = (u16, u32, u32, u32);
-        let mut pairs: BTreeMap<((u16, u32), Target, (u64, u64)), (Piece, Option<Piece>, bool)> = BTreeMap::new();
+        type Pair = ((u16, u32), Target, (u64, u64));
+        let mut pairs: BTreeMap<Pair, (Piece, Option<Piece>, bool)> = BTreeMap::new();
         let mut lost_pair = false;
         for s in stretches_of(c) {
             let p = &plans[s.plan as usize];
-            let mut ask = |what: About, x: Option<(u16, u32, u32, u32)>, number: bool| {
+            let mut ask = |what: About, x: Option<Piece>, number: bool| {
                 let target = if number { Target::Number } else { x.map_or(Target::Unknown, |x| Target::Area(x.0, x.1)) };
                 let e = about.entry((what, target)).or_insert((u32::MAX, 0));
                 if let Some(x) = x {
@@ -1556,7 +1562,7 @@ fn second_look(
                         &mut checks,
                         "K11",
                         above.filter(|k| *k != look::UNSEEN).map(|k| matches!(k, look::EMPTY | look::TEXT | look::VOID)),
-                        Some((c.sheet, c.col, c.first.max(2) - 1)).filter(|_| !matches!(above, Some(look::EMPTY | look::TEXT | look::VOID | look::UNSEEN))),
+                        (!matches!(above, Some(look::EMPTY | look::TEXT | look::VOID | look::UNSEEN))).then_some((c.sheet, c.col, c.first.max(2) - 1)),
                     );
                 }
                 About::List(_) | About::Key(_) => {
@@ -1818,7 +1824,7 @@ fn sizes(zip: &Zip, book: &Book, cells: &[Cells]) -> (Vec<SizePart>, Vec<Finding
         }
     }
     let mut size: Vec<SizePart> = by.into_iter().map(|((kind, sheet), (parts, packed, unpacked))| SizePart { kind, sheet, parts, packed, unpacked }).collect();
-    size.sort_by(|a, b| b.packed.cmp(&a.packed));
+    size.sort_by_key(|a| core::cmp::Reverse(a.packed));
     let mut f: Vec<Finding> = Vec::new();
     let mut add = |id, sheet, count, packed, unpacked, more: &[(&'static str, u64)]| f.push(Finding { id, sheet, count, packed, unpacked, more: more.to_vec() });
     for (i, c) in cells.iter().enumerate() {
@@ -1832,13 +1838,9 @@ fn sizes(zip: &Zip, book: &Book, cells: &[Cells]) -> (Vec<SizePart>, Vec<Finding
         if (ur > lr + 1000 || uc > lc + 100) && c.cells > 0 {
             add("used_range_too_large", i, ur as u64 - lr as u64, 0, 0, &[]);
         }
-        // Rules that say the same with other cells are copies.
-        let mut kinds: BTreeMap<(&str, &[u32], u64), u64> = BTreeMap::new();
-        for (n, r) in c.rules.iter().enumerate() {
-            *kinds.entry((r.kind, &r.formulas, if r.formulas.is_empty() { n as u64 } else { r.look })).or_default() += 1;
-        }
-        if c.rules.len() > 100 && kinds.len() * 4 < c.rules.len() {
-            add("copied_colour_rules", i, c.rules.len() as u64, 0, 0, &[("different", kinds.len() as u64)]);
+        let kinds = if c.rules.len() > 100 { rules::different(&c.rules).len() } else { 0 };
+        if c.rules.len() > 100 && kinds * 4 < c.rules.len() {
+            add("copied_colour_rules", i, c.rules.len() as u64, 0, 0, &[("different", kinds as u64)]);
         }
         if c.page_view {
             add("page_view", i, 1, 0, 0, &[]);
@@ -1984,6 +1986,10 @@ impl Answer {
     }
     /// Do the times rest on measured prices? Asked is how much of the work, not how many lines of the table: in nearly every workbook some small step
     /// was not measured, and it does not matter there.
+    /// When the file was saved last, for example `2026-12-27T10:00:00Z`. Only in this form: other texts at that place are not handed on.
+    pub fn saved(&self) -> Option<&str> {
+        Some(self.book.saved.as_str()).filter(|s| !s.is_empty())
+    }
     pub fn basis(&self) -> Basis {
         match self.measured_share {
             _ if self.total.hi == 0.0 => Basis::Nothing,

@@ -17,6 +17,7 @@ pub mod plan;
 pub mod recalc;
 pub mod report;
 pub mod rows;
+pub mod rules;
 pub mod sheet;
 pub mod source;
 pub mod table;

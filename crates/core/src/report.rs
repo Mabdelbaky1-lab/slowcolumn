@@ -3,8 +3,10 @@
 
 use crate::answer::{Answer, Code, ColumnAnswer, Part, Said, Sure, Verdict};
 use crate::book::{LinkKind, Mode, Version};
-use crate::formula::{column_name, copied};
+use crate::formula::{column_name, copied, moves};
 use crate::plan::{index_known, NONE};
+use crate::rules::{different, together};
+use crate::sheet::Rect;
 use crate::source::Problem;
 use crate::table::{Cost, Tables, P};
 use alloc::{format, string::String, vec::Vec};
@@ -101,6 +103,12 @@ impl Json {
     pub fn yes(&mut self, v: bool) {
         self.raw(if v { "true" } else { "false" });
     }
+    fn maybe(&mut self, v: Option<String>) {
+        match v {
+            Some(v) => self.text(&v),
+            None => self.raw("null"),
+        }
+    }
     /// `null`: nobody can know it from the file.
     pub fn num(&mut self, v: f64) {
         let s = if !v.is_finite() {
@@ -181,6 +189,19 @@ pub fn problem(p: Problem) -> String {
     j.close('}');
     j.close('}');
     j.out
+}
+
+/// So many different colour rules of a sheet are listed, and so many areas of one rule. More is not a list that a person can work with.
+const MOST_RULES: usize = 20;
+const MOST_AREAS: usize = 20;
+
+fn place(r: &Rect) -> String {
+    let one = |c, r| format!("{}{}", column_name(c), r);
+    if (r.c0, r.r0) == (r.c1, r.r1) {
+        one(r.c0, r.r0)
+    } else {
+        format!("{}:{}", one(r.c0, r.r0), one(r.c1, r.r1))
+    }
 }
 
 /// The number of a sheet for people: its place in the row of tabs, hidden ones counted.
@@ -332,6 +353,7 @@ impl Json {
             self.key("formula").open('{');
             self.key("cell").text(&format!("{}{}", column_name(at.0), at.1));
             self.key("text").text(&format!("={}", String::from_utf8_lossy(&now)));
+            self.key("key").text(&format!("{:016x}", a.groups.fingerprint(c.group)));
             if all {
                 self.key("below").open('[');
                 for t in (at.1 + 1..=c.last.min(at.1 + 2)).filter_map(|r| copied(text, from, (at.0, r))) {
@@ -342,6 +364,45 @@ impl Json {
             self.close('}');
         }
         self.close('}');
+    }
+    fn colour_rules(&mut self, a: &Answer) {
+        self.key("colour_rules").open('[');
+        for (i, c) in a.cells.iter().enumerate().filter(|(_, c)| !c.rules.is_empty()) {
+            let kinds = different(&c.rules);
+            self.open('{');
+            self.key("sheet").int(i as u64 + 1);
+            self.key("count").int(c.rules.len() as u64);
+            self.key("different_rules").int(kinds.len() as u64);
+            self.key("different").open('[');
+            for k in kinds.iter().take(MOST_RULES) {
+                let r = &c.rules[k[0]];
+                let areas = together(k.iter().flat_map(|n| c.rules[*n].areas.iter().copied()).collect());
+                // The formula as it has to be written for the first cell of the area. When that cell is not the corner of everything, nobody can know it.
+                let corner = areas.first().map(|x| (x.c0, x.r0)).filter(|x| areas.iter().all(|y| y.c0 >= x.0));
+                let formula = |n: usize| -> Option<String> {
+                    let (g, i) = (*r.formulas.get(n)?, *r.formulas.get(n)? as usize);
+                    let (from, text) = ((a.groups.all[i].col as u32, a.groups.all[i].row), a.groups.text(g));
+                    let now = if moves(text) { copied(text, from, corner.filter(|_| !r.adrift)?)? } else { text.to_vec() };
+                    Some(format!("={}", String::from_utf8_lossy(&now)))
+                };
+                self.open('{');
+                self.key("kind").text(r.kind);
+                if r.kind == "cellIs" && !r.operator.is_empty() {
+                    self.key("operator").text(r.operator);
+                }
+                self.key("count").int(k.len() as u64);
+                self.key("formula").maybe(formula(0).filter(|_| !matches!(r.kind, "colorScale" | "dataBar" | "iconSet")));
+                if let Some(f) = formula(1).filter(|_| r.kind == "cellIs") {
+                    self.key("formula_to").text(&f);
+                }
+                let places = areas.iter().map(place).collect::<Vec<_>>().join(" ");
+                self.key("area").maybe((1..=MOST_AREAS).contains(&areas.len()).then_some(places));
+                self.close('}');
+            }
+            self.close(']');
+            self.close('}');
+        }
+        self.close(']');
     }
     fn verdict(&mut self, k: &str, c: Said, a: &Answer, again: bool) {
         self.key(k).open('{');
@@ -377,6 +438,7 @@ pub fn json(a: &Answer, t: &Tables, show: Show, say: &dyn Fn(&mut Json)) -> Stri
     j.key("written_by").text(b.writer.word());
     j.key("strict").yes(b.strict);
     j.key("macros").yes(b.macros);
+    j.key("saved").maybe(a.saved().map(String::from));
     j.key("formulas").int(a.columns.iter().map(|c| c.formulas).sum());
     j.close('}');
 
@@ -492,7 +554,7 @@ pub fn json(a: &Answer, t: &Tables, show: Show, say: &dyn Fn(&mut Json)) -> Stri
         j.key("kind").text(b.kind);
         j.key("sheet").int(b.sheet as u64 + 1);
         if let Some(r) = b.area {
-            j.key("place").text(&format!("{}{}:{}{}", column_name(r.c0), r.r0, column_name(r.c1), r.r1));
+            j.key("place").text(&place(&r));
         }
         j.key("count").int(b.count);
         j.key("cells").int(b.cells);
@@ -504,6 +566,10 @@ pub fn json(a: &Answer, t: &Tables, show: Show, say: &dyn Fn(&mut Json)) -> Stri
         j.close('}');
     }
     j.close(']');
+
+    if show >= Show::Formulas {
+        j.colour_rules(a);
+    }
 
     j.key("order_of_calculation").open('{');
     if let Some(p) = &a.played {

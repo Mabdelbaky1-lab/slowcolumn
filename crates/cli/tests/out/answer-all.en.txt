@@ -1,0 +1,27 @@
+This file is not the reason. All its formulas together need less than 1
+second.
+If you wait longer than that, the reason is most probably outside this file.
+Three short tests help you to find it.
+
+Even on a very old computer these formulas need 1 second at most. The rest of
+your 40 seconds comes from somewhere else: another open workbook, or something
+outside this file.
+
+https://ADDRESS
+
+  Orders!F         ███████████████▏            58%  less than 1 second
+  Report!B         ██████████▉                 42%  less than 1 second
+
+What makes the file big
+   Your data on “Orders”: 97 kB (When Excel reads it: 713 kB)
+   Everything else: 4 kB (When Excel reads it: 23 kB)
+
+Who needs which sheet?
+   Report: No formula of this file reads it
+   Orders: 12 formulas on “Report”
+   Charts, pivot tables, lists and other files may read it too. We do not look
+   there.
+
+These times are for the computer on which we measured. A part of the work
+rests on an estimate, because we have not measured every function yet. Trust
+the shares more than the seconds.

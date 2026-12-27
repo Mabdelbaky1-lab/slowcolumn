@@ -1,0 +1,6 @@
+example.en.xlsx is over the limit: its formulas read 10 million cells.
+Allowed: 1 million cells.
+example.en.xlsx is over the limit: calculating it takes 2.46 seconds. Allowed:
+2 seconds.
+example.en.xlsx is over the limit: it has 111 kB. Allowed: 20 kB.
+Your formulas make you wait. The slowest is column B on the sheet “Report”.

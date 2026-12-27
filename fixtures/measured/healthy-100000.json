@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 3174248,
-  "unpacked": 24647928,
+  "bytes": 3174650,
+  "unpacked": 24648669,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 100012
  },
  "program": {
@@ -127,6 +128,7 @@
    "formula": {
     "cell": "F2",
     "text": "=D2*E2",
+    "key": "93c01002ec9f554d",
     "below": [
      "=D3*E3",
      "=D4*E4"
@@ -216,6 +218,7 @@
    "formula": {
     "cell": "B2",
     "text": "=SUMIFS(Orders!$F$2:$F$100001,Orders!$B$2:$B$100001,$A2)",
+    "key": "a1c2e9d2f052d2b4",
     "below": [
      "=SUMIFS(Orders!$F$2:$F$100001,Orders!$B$2:$B$100001,$A3)",
      "=SUMIFS(Orders!$F$2:$F$100001,Orders!$B$2:$B$100001,$A4)"
@@ -359,6 +362,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 2,
   "circles": 0,
@@ -440,16 +444,16 @@
     "unpacked": 24625909
    },
    {
+    "kind": "rest",
+    "parts": 5,
+    "bytes": 1215,
+    "unpacked": 3202
+   },
+   {
     "kind": "texts",
     "parts": 1,
     "bytes": 1094,
     "unpacked": 14729
-   },
-   {
-    "kind": "rest",
-    "parts": 4,
-    "bytes": 923,
-    "unpacked": 2461
    },
    {
     "kind": "cells",
@@ -608,21 +612,30 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": false,
+  "not_the_reason": true,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.fine",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.fine.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fine",
+    "with": {}
+   },
+   {
+    "key": "card.fine",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start",
    "with": {}
   },
   "own": {
@@ -631,12 +644,60 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated.partly",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 3169639,
+    "unpacked": 24625909,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 3859,
+    "unpacked": 22760
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 12
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

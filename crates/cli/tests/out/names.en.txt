@@ -1,0 +1,16 @@
+No formula is slow here. But the file carries names that point nowhere, 5,000
+of them.
+We counted them. How long Excel needs for them is not known, so we show no
+time.
+
+What to change
+   The Name Manager does not show hidden names. Make a copy of the file. In
+   the copy press Alt+F11, then Ctrl+G, paste this line and press Enter: For
+   Each n In ActiveWorkbook.Names: n.Visible = True: Next. Then choose
+   Formulas > Name Manager > Filter > Names with Errors, select them all and
+   delete them. Each of them gives an error wherever a formula uses it. So
+   nothing that works today needs them.
+
+These times are for the computer on which we measured. A part of the work
+rests on an estimate, because we have not measured every function yet. Trust
+the shares more than the seconds.

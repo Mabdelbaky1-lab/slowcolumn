@@ -9,7 +9,7 @@ function engineWith(moduleBytes, workerText) {
   const module = WebAssembly.compile(moduleBytes);
   // A worker from a blob address is bound by the rules (Content-Security-Policy) of this page: it cannot send anything either.
   const address = URL.createObjectURL(new Blob([workerText], { type: 'text/javascript' }));
-  return (file, { show = 'names', cores = navigator.hardwareConcurrency || 1, program = 'file', prices = '' } = {}, tell = () => {}) => {
+  const ask = (file, { show = 'names', cores = navigator.hardwareConcurrency || 1, program = 'file', prices = '' } = {}, tell = () => {}) => {
     const worker = new Worker(address);
     let end;
     const answer = new Promise((ok) => {
@@ -25,4 +25,6 @@ function engineWith(moduleBytes, workerText) {
     });
     return { answer, stop: () => end({ report: null }) };
   };
+  ask.ready = module; // the page says "still loading" until then
+  return ask;
 }

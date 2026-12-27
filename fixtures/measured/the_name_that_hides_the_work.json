@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 600
  },
  "program": {
@@ -254,6 +255,7 @@
    "formula": {
     "cell": "B2",
     "text": "=Open",
+    "key": "2740f1a3e289f76d",
     "below": [
      "=Open",
      "=Open"
@@ -340,6 +342,7 @@
    "formula": {
     "cell": "C2",
     "text": "=IF(LEN(A2)>3,UPPER(LEFT(A2,3))&\"-\"&TEXT(ROW(),\"000\"),\"none\")",
+    "key": "ef88098120ac95d8",
     "below": [
      "=IF(LEN(A3)>3,UPPER(LEFT(A3,3))&\"-\"&TEXT(ROW(),\"000\"),\"none\")",
      "=IF(LEN(A4)>3,UPPER(LEFT(A4,3))&\"-\"&TEXT(ROW(),\"000\"),\"none\")"
@@ -483,6 +486,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -948,21 +952,30 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": false,
+  "not_the_reason": true,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.fine",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.fine.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fine",
+    "with": {}
+   },
+   {
+    "key": "card.fine",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start",
    "with": {}
   },
   "own": {
@@ -971,12 +984,76 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 45205,
+    "unpacked": 316026,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 5761,
+    "unpacked": 68250,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1450,
+    "unpacked": 4128
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 300
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

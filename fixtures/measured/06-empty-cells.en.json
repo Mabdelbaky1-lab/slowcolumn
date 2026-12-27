@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 509893,
-  "unpacked": 5624980,
+  "bytes": 510295,
+  "unpacked": 5625721,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 400
  },
  "program": {
@@ -129,6 +130,7 @@
    "formula": {
     "cell": "D2",
     "text": "=MAX(0,C2-B2)",
+    "key": "33aad3db3235de7c",
     "below": [
      "=MAX(0,C3-B3)",
      "=MAX(0,C4-B4)"
@@ -206,6 +208,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -260,9 +263,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -433,18 +436,41 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.empty",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.empty.text",
+    "with": {
+     "open": {
+      "bytes": 5625721
+     },
+     "part": {
+      "bytes": 5502636
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fast",
     "with": {}
+   },
+   {
+    "key": "card.empty",
+    "with": {
+     "open": {
+      "bytes": 5625721
+     },
+     "part": {
+      "bytes": 5502636
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.heavy",
    "with": {}
   },
   "own": {
@@ -453,12 +479,73 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated.partly",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.empty",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 461483,
+    "unpacked": 5502636,
+    "todo": {
+     "key": "size.empty.do.all",
+     "with": {
+      "rows": {
+       "rows": [
+        402,
+        30001
+       ],
+       "sheet": 1
+      },
+      "error": {
+       "fixed": "#REF!"
+      }
+     }
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 44555,
+    "unpacked": 99178,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 3229,
+    "unpacked": 23907
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

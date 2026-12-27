@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 600
  },
  "program": {
@@ -134,6 +135,7 @@
    "formula": {
     "cell": "C1",
     "text": "=B1*2",
+    "key": "e2d3ce4f8cface51",
     "below": [
      "=B2*2",
      "=B3*2"
@@ -222,6 +224,7 @@
    "formula": {
     "cell": "B1",
     "text": "=MYPRICE(A1)",
+    "key": "370f34e40f5754af",
     "below": [
      "=MYPRICE(A2)",
      "=MYPRICE(A3)"
@@ -266,6 +269,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 2,
   "circles": 0,
@@ -473,8 +477,13 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.unknown",
+   "with": {
+    "n": {
+     "count": "count.columns",
+     "n": 1
+    }
+   }
   },
   "then": [],
   "card": [
@@ -491,14 +500,70 @@
    "about": 7.843e-05,
    "most": null
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!B",
+    "everything": "unknown",
+    "after_each_change": "unknown"
+   }
+  ],
   "times": {
    "key": "ans.calculated.estimate",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 5787,
+    "unpacked": 37290,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.names",
+     "with": {}
+    },
+    "bytes": 244,
+    "unpacked": 383
+   },
+   {
+    "name": {
+     "key": "size.formats",
+     "with": {}
+    },
+    "bytes": 167,
+    "unpacked": 301
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 668,
+    "unpacked": 1455
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

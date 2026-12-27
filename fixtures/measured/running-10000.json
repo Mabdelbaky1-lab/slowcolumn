@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 201145,
-  "unpacked": 1467982,
+  "bytes": 201547,
+  "unpacked": 1468723,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 10000
  },
  "program": {
@@ -179,6 +180,7 @@
    "formula": {
     "cell": "C2",
     "text": "=SUM($B$2:B2)",
+    "key": "413d7fb8a4e22e9d",
     "below": [
      "=SUM($B$2:B3)",
      "=SUM($B$2:B4)"
@@ -223,6 +225,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -267,9 +270,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -382,21 +385,30 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": false,
+  "not_the_reason": true,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.fine",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.fine.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fine",
+    "with": {}
+   },
+   {
+    "key": "card.fine",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start",
    "with": {}
   },
   "own": {
@@ -405,12 +417,46 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 198339,
+    "unpacked": 1463263,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2180,
+    "unpacked": 5460
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

@@ -8,7 +8,7 @@ const [page, samples, out] = [...process.argv.slice(2), 'target/pictures'].slice
 const c = await chrome(); let good = 0, bad = 0; const must = (ok, what, more = '') => { ok ? good++ : bad++; if (!ok) console.log('BAD', what, more) }
 const TITLES = ['en', 'ar'].map(l => texts()[l]).map(t => `${t['app.name']}: ${t['start.head']}`)
 // Sentence, colours and columns that each sample must give, whatever the prices are
-const WANT = { '01': ['C', 1], '02': ['C–G', 5], '03': ['B–M', 1], '04': ['B', 1], '05': ['', 0], '06': ['', 0], '07': ['', 0], '08': ['', 0], '09': ['', 0], '10': ['', 0], '11': ['', 0], '12': ['', 0] }
+const WANT = { '01': ['C', 1], '02': ['C–G', 5], '03': ['B–M', 1], '04': ['B', 1], '05': ['', 0], '06': ['', 0], '07': ['', 0], '08': ['', 0], '09': ['', 0], '10': ['', 0], '11': ['', 1], '12': ['', 0] }
 try {
   const p = await c.page('about:blank', { w: 1440, h: 900 }), count = () => p.run('window.seen ?? 0')
   const choose = async files => { const n = await count(); const { root } = await p.tell('DOM.getDocument', {}), { nodeId } = await p.tell('DOM.querySelector', { nodeId: root.nodeId, selector: '#file' }); await p.tell('DOM.setFileInputFiles', { nodeId, files }); for (let i = 0; i < 600 && await count() === n; i++) await p.wait(20); await p.wait(60) }

@@ -1,0 +1,7 @@
+# The same bytes on every system, because the page is compared byte by byte
+* text=auto eol=lf
+*.xlsx binary
+*.xlsm binary
+*.woff2 binary
+*.png binary
+fixtures/** linguist-generated

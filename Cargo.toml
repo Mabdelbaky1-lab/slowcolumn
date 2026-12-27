@@ -17,6 +17,9 @@ codegen-units = 1
 panic = "abort"
 debug = false
 overflow-checks = true
+# It chooses sentences once for each file, so small is worth more than quick here: 0.2 MB of the page. No empty line above: tools/stopgap copies up to the next one.
+[profile.release.package.engine-say]
+opt-level = "z"
 
 [profile.test]
 opt-level = 2

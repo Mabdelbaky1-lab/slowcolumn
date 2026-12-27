@@ -1,0 +1,102 @@
+# A tag like v1.0.0 builds the command and prepares a draft of the release. A person looks at it and publishes it.
+# It stops as long as the prices are not measured in the real Excel, like the page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  may-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)"
+      - run: python3 -I proof/may_publish.py crates/core/prices.tsv crates/core/offers.tsv
+
+  build:
+    needs: may-publish
+    strategy:
+      matrix:
+        include:
+          - { machine: ubuntu-latest, target: x86_64-unknown-linux-musl }
+          - { machine: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+          - { machine: macos-latest, target: aarch64-apple-darwin }
+          - { machine: macos-latest, target: x86_64-apple-darwin }
+          - { machine: windows-latest, target: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install && rustup target add "$TARGET"
+      - run: cargo test --locked
+      - run: cargo build --release --locked --target "$TARGET"
+      - name: It reads a workbook
+        if: matrix.target != 'x86_64-apple-darwin' # that one is built on a Mac with another processor
+        run: |
+          "target/$TARGET/release/slowcolumn" proof-workbooks/same-result.xlsx --json > answer.json
+          grep -q '"format":"sheet-cost-report/1"' answer.json
+      - name: Pack it
+        run: |
+          name="slowcolumn-$GITHUB_REF_NAME-$TARGET"
+          mkdir -p "out/$name"
+          cp README.md README.ar.md LICENSE THIRD-PARTY.md "out/$name/"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp "target/$TARGET/release/slowcolumn.exe" "out/$name/"
+            (cd out && 7z a "../$name.zip" "$name")
+          else
+            cp "target/$TARGET/release/slowcolumn" "out/$name/"
+            tar -czf "$name.tar.gz" -C out "$name"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            *.tar.gz
+            *.zip
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: out
+          merge-multiple: true
+      - run: cd out && test "$(ls | wc -l)" = 5 && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS . && cat SHA256SUMS
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            out/*.tar.gz
+            out/*.zip
+            out/SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v version="$version" '$1 == "##" { on = ($2 == version); next } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "SlowColumn $version" --notes-file notes.md out/*

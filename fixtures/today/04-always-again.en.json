@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 78262,
-  "unpacked": 496045,
+  "bytes": 78664,
+  "unpacked": 496786,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 200
  },
  "program": {
@@ -271,6 +272,7 @@
    "formula": {
     "cell": "B2",
     "text": "=SUMPRODUCT((Invoices!$C:$C=$A2)*(Invoices!$A:$A<TODAY()-30),Invoices!$D:$D)",
+    "key": "6b7e2f7210573e9f",
     "below": [
      "=SUMPRODUCT((Invoices!$C:$C=$A3)*(Invoices!$A:$A<TODAY()-30),Invoices!$D:$D)",
      "=SUMPRODUCT((Invoices!$C:$C=$A4)*(Invoices!$A:$A<TODAY()-30),Invoices!$D:$D)"
@@ -414,6 +416,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -499,9 +502,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 923,
-    "unpacked": 2461
+    "parts": 5,
+    "bytes": 1215,
+    "unpacked": 3202
    },
    {
     "kind": "texts",
@@ -693,36 +696,194 @@
   "computer_and_program"
  ],
  "say": {
-  "view": "everything",
+  "view": "after_each_change",
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.again",
+   "with": {
+    "col": {
+     "columns": [
+      "1!B"
+     ]
+    },
+    "sheet": {
+     "sheet": 1
+    },
+    "each": {
+     "each": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.again.time",
+    "with": {
+     "time": {
+      "least": 0.004258,
+      "about": 0.7486,
+      "most": 63.19
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
-    "with": {}
+    "key": "card.head.each.maybe",
+    "with": {
+     "time": {
+      "least": 0.004258,
+      "about": 0.7486,
+      "most": 63.19
+     }
+    }
+   },
+   {
+    "key": "card.one",
+    "with": {
+     "share": {
+      "percent": 100.0,
+      "sure": "fairly_sure"
+     },
+     "kind": {
+      "text": "kind.product"
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.004258,
+     "about": 0.7486,
+     "most": 63.19
+    }
+   }
   },
   "own": {
    "about": 0.7486,
    "most": 63.19
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!B",
+    "everything": "worst",
+    "after_each_change": "worst"
+   }
+  ],
   "times": {
    "key": "ans.calculated.estimate",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "column": "1!B",
+    "kind": "product",
+    "title": {
+     "key": "product.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "product.why",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 200
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 3145729
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "unproven"
+    },
+    "how": [],
+    "checked": [],
+    "broken": [],
+    "later": [],
+    "sure": [
+     {
+      "key": "sure.mid",
+      "with": {}
+     },
+     {
+      "key": "sure.mid.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 70370,
+    "unpacked": 446479,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 4404,
+    "unpacked": 34680,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2738,
+    "unpacked": 15627
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 200
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

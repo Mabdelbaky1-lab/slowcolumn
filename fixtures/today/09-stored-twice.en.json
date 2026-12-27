@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 171807,
-  "unpacked": 1384525,
+  "bytes": 172209,
+  "unpacked": 1385266,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 0
  },
  "program": {
@@ -54,6 +55,7 @@
  "typing_calculates": "at_once",
  "typing": [],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 0,
   "circles": 0,
@@ -166,9 +168,9 @@
    },
    {
     "kind": "rest",
-    "parts": 6,
-    "bytes": 1394,
-    "unpacked": 4608
+    "parts": 7,
+    "bytes": 1686,
+    "unpacked": 5349
    },
    {
     "kind": "cells",
@@ -270,21 +272,30 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": false,
+  "not_the_reason": true,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.none",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.none.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fine",
+    "with": {}
+   },
+   {
+    "key": "card.none",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.none",
    "with": {}
   },
   "own": {
@@ -292,13 +303,63 @@
    "most": 0
   },
   "marks": [],
-  "times": {
-   "key": "ans.calculated.estimate",
-   "with": {}
-  },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 94704,
+    "unpacked": 728511,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.pivot",
+     "with": {}
+    },
+    "bytes": 69782,
+    "unpacked": 640200,
+    "todo": {
+     "key": "size.pivot.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 4611,
+    "unpacked": 16555
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

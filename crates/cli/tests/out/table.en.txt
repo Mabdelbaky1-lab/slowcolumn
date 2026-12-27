@@ -1,0 +1,17 @@
+On a slow computer, every change may make you wait. Excel calculates the data
+table on the sheet “Loan plan” again each time.
+With every change, Excel calculates everything behind this table 720 times.
+That takes less than 1 second.
+
+1. The whole calculation runs once for each cell here
+   Loan plan
+   This is a data table (What-If Analysis) with 720 cells. For each cell Excel
+   calculates everything behind it again (722 formulas), one after the other.
+   That makes 519,840 calculations each time.
+   What helps: Choose Formulas > Calculation Options > Automatic Except for
+   Data Tables (newer versions call it “Partial”). The table then waits until
+   you press F9, and shows its old numbers until then.
+
+These times are for the computer on which we measured. A part of the work
+rests on an estimate, because we have not measured every function yet. Trust
+the shares more than the seconds.

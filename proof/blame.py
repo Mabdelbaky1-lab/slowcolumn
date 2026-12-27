@@ -538,13 +538,15 @@ class Answers(dict):
     more = {}
 
 
-def narrowed(low, high, source, to):
+def narrowed(low, high, source, to, many=False):
     out = []
     for line in open(source, encoding='utf-8'):
         if line.startswith('machine\t'):
             c = line.split('\t')
             c[1], c[2] = str(low), str(high)
             line = '\t'.join(c)
+        elif line.startswith('cores_used\t') and not many:
+            line = 'cores_used\t1\t1\t' + line.split('\t', 3)[3]    # the computer of the measurement counts too, so it gets one core as well
         out.append(line)
     open(to, 'w', encoding='utf-8').write(''.join(out))
     return to
@@ -554,7 +556,8 @@ def main():
     engine, folder, only = sys.argv[1], sys.argv[2], sys.argv[3:]
     os.makedirs(folder, exist_ok=True)
     narrow = narrowed(1000, 1500, os.path.join(HERE, 'narrow-prices.tsv'), os.path.join(folder, 'narrow.tsv'))
-    wide = narrowed(50, 3000, os.path.join(HERE, '..', 'crates', 'core', 'prices.tsv'), os.path.join(folder, 'wide.tsv'))
+    more_cores = narrowed(1000, 1500, os.path.join(HERE, 'narrow-prices.tsv'), os.path.join(folder, 'many.tsv'), many=True)
+    wide = narrowed(50, 3000, os.path.join(HERE, 'estimated-prices.tsv'), os.path.join(folder, 'wide.tsv'))
     bad = 0
     for title, make in ALL.items():
         if only and title not in only:
@@ -564,8 +567,8 @@ def main():
         book.save(path)
         answers, wrong = Answers(), []
         answers.more = {}
-        for k, more in (('now', []), ('narrow', ['--prices', narrow]), ('wide', ['--prices', wide]), ('old', ['--prices', narrow, '--program', '2016']),
-                        ('many', ['--prices', narrow, '--cores', '10']), ('like', ['--prices', os.path.join(HERE, 'like-measured.tsv'), '--cores', '10', '--program', '365'])):
+        for k, more in (('now', ['--prices', os.path.join(HERE, 'estimated-prices.tsv')]), ('narrow', ['--prices', narrow]), ('wide', ['--prices', wide]), ('old', ['--prices', narrow, '--program', '2016']),
+                        ('many', ['--prices', more_cores, '--cores', '10']), ('like', ['--prices', os.path.join(HERE, 'like-measured.tsv'), '--cores', '10', '--program', '365'])):
             p = subprocess.run([engine, path, '--json', '--show', 'formulas', *(more if '--cores' in more else ['--cores', '1', *more])], capture_output=True, timeout=40)
             r = json.loads(p.stdout)
             (answers.more if k in ('many', 'like') else answers)[k] = r

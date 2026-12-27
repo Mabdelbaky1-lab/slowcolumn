@@ -1,0 +1,14 @@
+The formulas are fast. But this file reads from 3 other files, and we cannot
+see how long that takes.
+Open the file and choose “Don’t Update” when Excel asks. Fast now? Then it is
+the links.
+
+What to change
+   Quick help: open the other files first, then this one. Excel asks for them
+   when it opens this file. You find them under Data > Workbook Links.
+   Careful: “Break Links” turns the formulas into fixed numbers, and that
+   cannot be undone.
+
+These times are an estimate. They come from measurements that others have
+published, and yours may be very different. The order of the columns is more
+certain than the seconds.

@@ -367,6 +367,7 @@ impl<'a> Maker<'a> {
 
     // ---- writing down work
 
+    #[allow(clippy::too_many_arguments)]
     fn work(&mut self, price: usize, part: Part, lo: Size, hi: Size, ctx: &Ctx, why: Why, func: u32) {
         let grow = [lo, hi].iter().any(|s| s.area != NONE && grows(&self.plan.areas[s.area as usize]));
         let across = [lo, hi].iter().any(|s| s.area != NONE && grows_across(&self.plan.areas[s.area as usize]));
@@ -944,7 +945,7 @@ impl<'a> Maker<'a> {
         self.placed(Area { on, a, b, shape })
     }
 
-    fn args<'f>(f: &'f Formula, first: u32, count: u32) -> &'f [N] {
+    fn args(f: &Formula, first: u32, count: u32) -> &[N] {
         &f.list[first as usize..(first + count) as usize]
     }
     /// A number that stands in the formula itself.
@@ -1487,6 +1488,8 @@ impl<'a> Maker<'a> {
         Val::Area(self.area(x, true))
     }
 
+    // The loops go over the places of the arguments: `arg!`, `lit` and `has` all take the place.
+    #[allow(clippy::too_many_arguments, clippy::needless_range_loop)]
     fn special(&mut self, f: &Rc<Formula>, func: u32, name: &'static str, first: u32, count: u32, ctx: &Ctx, list: &mut (u32, u64)) -> Result<Got, ()> {
         let args = Self::args(f, first, count);
         let lit = |i: usize| Self::literal(f, args, i);

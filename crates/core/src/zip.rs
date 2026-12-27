@@ -184,9 +184,9 @@ fn old_container(src: &mut dyn Source) -> Result<Problem, Problem> {
         // Some writers leave the last sector shorter.
         buf.fill(0);
         src.read_at(from, &mut buf[..sector.min(size - from) as usize])?;
-        for e in buf.chunks_exact(128) {
+        for e in buf.as_chunks::<128>().0 {
             let n = (n16(e, 64) as usize).min(64);
-            let name: Vec<u8> = e[..n].chunks_exact(2).map(|c| if c[1] == 0 { c[0] } else { b'?' }).take_while(|&c| c != 0).collect();
+            let name: Vec<u8> = e[..n].as_chunks::<2>().0.iter().map(|c| if c[1] == 0 { c[0] } else { b'?' }).take_while(|&c| c != 0).collect();
             match name.as_slice() {
                 b"EncryptedPackage" | b"EncryptionInfo" | b"\x06DataSpaces" => return Ok(Problem::Password),
                 b"Workbook" | b"Book" => found = Problem::OldXls,

@@ -1,0 +1,11 @@
+No formula is slow here. But the sheet “Tasks” carries 6,000 colour rules.
+We counted them. How long Excel needs for them is not known, so we show no
+time.
+
+What to change
+   Each time rows are copied, Excel copies their colour rules (conditional
+   formatting) too. It goes through all of them when it draws the sheet. Write
+   down the colours of the rules first (Home > Conditional Formatting > Manage
+   Rules). Then choose Home > Conditional Formatting > Clear Rules > Clear
+   Rules from Entire Sheet. Then make each different rule once, for the cells
+   that it belongs to.

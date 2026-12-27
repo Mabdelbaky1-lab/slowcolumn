@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 40194,
-  "unpacked": 332117,
+  "bytes": 40596,
+  "unpacked": 332858,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 31
  },
  "program": {
@@ -127,6 +128,7 @@
    "formula": {
     "cell": "D2",
     "text": "=B2-C2",
+    "key": "c6c8c21e7971d59b",
     "below": [
      "=B3-C3",
      "=B4-C4"
@@ -209,6 +211,7 @@
    "formula": {
     "cell": "B32",
     "text": "=SUM(Planned)",
+    "key": "7e529edb29307c8d",
     "below": []
    }
   }
@@ -283,6 +286,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -333,9 +337,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -497,18 +501,35 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.names",
+   "with": {
+    "n": {
+     "n": 5000
+    }
+   }
   },
-  "then": [],
-  "card": [
+  "then": [
    {
-    "key": "card.head.unknown",
+    "key": "ans.heavy.text",
     "with": {}
    }
   ],
+  "card": [
+   {
+    "key": "card.head.fast",
+    "with": {}
+   },
+   {
+    "key": "card.names",
+    "with": {
+     "n": {
+      "n": 5000
+     }
+    }
+   }
+  ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.heavy",
    "with": {}
   },
   "own": {
@@ -517,12 +538,54 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated.partly",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.names",
+     "with": {}
+    },
+    "bytes": 36082,
+    "unpacked": 320589
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 1500,
+    "unpacked": 5760,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1986,
+    "unpacked": 6509
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

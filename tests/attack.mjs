@@ -1,0 +1,40 @@
+// Attacks every promise about privacy with nasty content:  node tests/attack.mjs site
+// All names, headings, formulas and texts in the stored answers become strings that carry the mark LEAK and try to break out of the page. Then everything that can leave the page is searched for the mark:
+// title, address, stores, card, copied text, question, page for the manager without names. The same search is made with the names switched on: there the mark MUST be found, otherwise the search is broken.
+import { chrome } from '../tools/chrome.mjs'
+import { report, visit } from './visit.mjs'
+const site = process.argv[2] ?? 'site', c = await chrome(), wrong = [], fine = []; const must = (ok, what) => (ok ? fine : wrong).push(what)
+const nasty = ['LEAK<script>window.hit=1</script>', 'LEAK"><img src=x onerror="window.hit=1">', '\u202ELEAK gnp.exe', 'LEAK </script><script>window.hit=1</script>', "LEAK'; window.hit=1; //", 'LEAK\u001B[31m\nsecond line', 'LEAK {time} {wait} $& $1', 'رواتب LEAK \u2066سري', 'LEAK ' + 'W'.repeat(240), '__proto__LEAK', 'constructor LEAK', '&lt;LEAK&gt;', 'https://leak.example/LEAK?x=1']
+let k = 0; const bad = () => nasty[k++ % nasty.length], WORDS = ['name', 'heading', 'last_heading', 'text', 'write', 'formula_to']
+const turn = (v, key) => Array.isArray(v) ? v.map(x => typeof x === 'string' && ['below', 'unknown_function_names'].includes(key) ? bad() : turn(x, key)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([a, b]) => [a, a === 'say' ? b : turn(b, a)])) : typeof v === 'string' && (WORDS.includes(key) || key === 'formula') ? bad() : v
+const has = s => /LEAK/i.test(s), NAMES = ['01-running-total', '02-five-lookups', '03-whole-columns', '04-always-again', '05-copied-rules', '06-empty-cells', '07-invisible-drawings', '08-dead-names', '09-stored-twice', '10-other-files', '11-what-if-table', '12-healthy', 'example']
+const MORE = ['macros', 'only_a_dear_colour_rule', 'running-20000', 'stars_in_the_cells_of_a_search', 'the_macro_that_may_always_run', 'a_formula_that_nobody_can_read', 'work_for_the_main_thread', 'whole-150']
+try { for (const lang of ['en', 'ar']) for (const look of [{ w: 1440, h: 900 }, { w: 820, h: 1100 }, { w: 320, h: 640, mobile: true }]) {
+  const v = await visit(c, site, lang, look), { p, run, click } = v, home = await run('location.href'), titles = await run('document.title')
+  const outside = async at => {
+    const r = await run(`({ title: document.title, address: location.href, hit: window.hit, script: document.querySelectorAll('main img, main script, main [onerror], .a4 img, .a4 script').length, links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).join(' '), store: localStorage.length + sessionStorage.length + document.cookie.length,
+      wide: document.documentElement.scrollWidth - ${look.w}, who: [...document.querySelectorAll('main *, body > *')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > ${look.w} + 1 || b.left < -1) && !e.closest('.scroll, .blank') }).slice(-2).map(e => e.tagName + '.' + e.className + ' in ' + e.parentNode.className).join(' ; ') })`)
+    must(r.title === titles && r.address.split('?')[0] === home.split('?')[0] && !has(r.address), at + 'title and address hold only our words'); must(!r.hit && !r.script, at + 'no code out of the file runs'); must(!has(r.links), at + 'no link holds a word of the file: ' + r.links.slice(0, 200)); must(!r.store, at + 'nothing is stored'); must(r.wide <= 0, `${at}nothing is wider than the page: ${r.wide} ${r.who}`)
+    must(!/undefined|\[object|\{\w+\}/.test((await run(`document.body.innerText`)).replace(/LEAK \{time\} \{wait\}/g, '')), at + 'no empty place in a sentence'); must(!p.log.length, at + 'no error on the page ' + p.log.join(' | ').slice(0, 300)); p.log.length = 0
+  }
+  const card = async (at, names) => {
+    await run('drawn.length = 0; copied.length = 0; 1'); await click('[data-share]'); await p.wait(130); await click('dialog .text'); const s = await run(`({ drawn: drawn.join('\\n'), copied: copied.join('\\n'), label: document.querySelector('dialog canvas').getAttribute('aria-label'), head: document.querySelector('#share-head').textContent })`)
+    must(s.drawn.length > 40 && !has(s.drawn), at + 'the card holds no name'); must(s.copied.length > 20 && !has(s.copied), at + 'the copied text holds no name'); must(!has(s.label) && !/undefined|\{\w+\}/.test(s.drawn + s.copied + s.label), at + 'the description holds no name and no empty place')
+    if (names && await run(`!!document.querySelector('dialog .names')`)) {
+      await run('drawn.length = 0; 1'); await click('dialog .names'); await p.wait(130); const on = await run(`({ drawn: drawn.join('\\n'), head: document.querySelector('#share-head').textContent })`); must(has(on.drawn), at + 'CONTROL: with names the mark is found on the card'); must(on.head !== s.head, at + 'the headline changes when names are shown'); must(!/[\u0000-\u0009\u000B-\u001F\u202A-\u202E\u2066-\u2069]/.test(on.drawn), at + 'no sign that turns the direction stands on the card')
+      await run('drawn.length = 0; 1'); await click('dialog .names'); await p.wait(130); must(!has(await run(`drawn.join('\\n')`)) && await run(`document.querySelector('#share-head').textContent`) === s.head, at + 'taken back: no name on the card any more') }
+    await outside(at + 'window: '); await click('dialog .close')
+  }
+  const question = async at => { await run('copied.length = 0; 1'); await click('#ask'); const s = await run(`copied.join('')`); must(s.length > 60 && !has(s) && !/undefined|\{\w+\}/.test(s), at + 'the question for the IT team holds no name: ' + s.slice(0, 200)) }
+  await outside(`${lang} ${look.w} start: `)
+  for (const name of [...NAMES.map(n => `${n}.${lang}`), ...MORE]) { const at = `${lang} ${look.w} ${name}: `, r = turn(report(name))
+    await run(`document.querySelector('.name').click()`); await v.show([r], [bad() + '.xlsx']); must(has(await run('document.body.innerText')), at + 'CONTROL: the mark stands on the page'); await run(`for (const d of document.querySelectorAll('details')) d.open = true; 1`); await outside(at); await card(at, true)
+    if (await run(`!!document.querySelector('.as-table')`)) { await click('.as-table'); await outside(at + 'table: '); await click('.as-table') }
+    if (await run(`!!document.querySelector('#ask')`)) await question(at); else { await click('[data-steps]'); await outside(at + 'steps: '); await question(at + 'steps: '); await click('#back') }
+    await v.show([{ format: 'sheet-cost-report/1', problem: { code: 'not_a_workbook', place: '' } }], [bad()]); await outside(at + 'mistake: '); await click('#back')
+    // the same file again, faster: the comparison and the page for the manager
+    const now = structuredClone(r); for (const x of now.columns) { if (x.formula) { x.formula.text = bad(); x.formula.key = 'x' } for (const s of [x.seconds, x.after_every_change.seconds]) for (const i in s) if (s[i]) s[i] *= .4 } for (const a of ['calculate_everything', 'after_every_change']) for (const i in now.answer[a].seconds) if (now.answer[a].seconds[i]) now.answer[a].seconds[i] *= .4
+    await v.show([now], [bad() + '.xlsx']); await outside(at + 'two versions: '); await card(at + 'two versions: ', false)
+    if (await run(`!!document.querySelector('[data-boss]')`)) { await click('[data-boss]'); must(has(await run(`document.querySelector('.a4').innerText`)), at + 'CONTROL: with names the mark is found on the page for the manager'); await outside(at + 'manager: '); await click('#boss-names'); must(!has(await run(`document.querySelector('.a4').outerHTML`)), at + 'without names the page for the manager holds none'); await click('#boss-names'); await click('#back') } }
+  must(p.asked.every(u => /^(file|data|blob):/.test(u)), `${lang} ${look.w}: nothing is asked for`); await p.close() } } finally { await c.close() }
+console.log(fine.length, 'right,', wrong.length, 'wrong'); console.log(wrong.slice(0, 40).join('\n')); process.exit(wrong.length ? 1 : 0)

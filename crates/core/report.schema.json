@@ -67,7 +67,8 @@
       "written_by",
       "strict",
       "macros",
-      "formulas"
+      "formulas",
+      "saved"
      ],
      "properties": {
       "bytes": {
@@ -100,6 +101,14 @@
       "formulas": {
        "type": "integer",
        "minimum": 0
+      },
+      "saved": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$",
+       "description": "when it was saved last; null when the file does not say it in this form"
       }
      }
     },
@@ -930,7 +939,8 @@
         "additionalProperties": false,
         "required": [
          "cell",
-         "text"
+         "text",
+         "key"
         ],
         "properties": {
          "cell": {
@@ -945,6 +955,11 @@
            "type": "string"
           },
           "description": "only when the whole column holds the same formula: how it reads in the next two rows"
+         },
+         "key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$",
+          "description": "the same for every copy of this formula, also on another sheet and in another file"
          }
         }
        }
@@ -1063,6 +1078,92 @@
        "formulas_each_time": {
         "type": "integer",
         "minimum": 0
+       }
+      }
+     }
+    },
+    "colour_rules": {
+     "type": "array",
+     "description": "only with formulas: every sheet that has colour rules (conditional formatting)",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "sheet",
+       "count",
+       "different_rules",
+       "different"
+      ],
+      "properties": {
+       "sheet": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "count": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "all rules, copies counted"
+       },
+       "different_rules": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "how many are left when copies count once"
+       },
+       "different": {
+        "type": "array",
+        "description": "at most 20, in the order in which they work",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind",
+          "count",
+          "formula",
+          "area"
+         ],
+         "properties": {
+          "kind": {
+           "type": "string",
+           "description": "the word of the file format; only with expression, containsText and their family the formula alone says when the colour appears"
+          },
+          "operator": {
+           "enum": [
+            "lessThan",
+            "lessThanOrEqual",
+            "equal",
+            "notEqual",
+            "greaterThanOrEqual",
+            "greaterThan",
+            "between",
+            "notBetween"
+           ],
+           "description": "only with cellIs"
+          },
+          "count": {
+           "type": "integer",
+           "minimum": 1,
+           "description": "so many copies"
+          },
+          "formula": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "as it has to be written for the first cell of the area; null: it has none, or nobody can know from which cell it counts"
+          },
+          "formula_to": {
+           "type": "string",
+           "description": "the second border, only with cellIs"
+          },
+          "area": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "all cells of all copies, areas with a space between them; null: more than 20 areas"
+          }
+         }
+        }
        }
       }
      }
@@ -1532,7 +1633,7 @@
       },
       "cores": {
        "type": "number",
-       "description": "cores that can help on this computer"
+       "description": "cores that can help on this computer or on the one of the measurement, whichever has more"
       },
       "people_notice_ms": {
        "type": "number"
@@ -2123,6 +2224,45 @@
        "const": true
       }
      }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sheets"
+     ],
+     "properties": {
+      "sheets": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     },
+     "description": "a list of sheets"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "rows",
+      "sheet"
+     ],
+     "properties": {
+      "rows": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "sheet": {
+       "type": "integer",
+       "minimum": 1
+      }
+     },
+     "description": "whole rows, from and to"
     }
    ]
   },
@@ -2151,7 +2291,6 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "column",
     "kind",
     "title",
     "why",
@@ -2165,6 +2304,11 @@
    "properties": {
     "column": {
      "$ref": "#/$defs/id"
+    },
+    "sheet": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "instead of column: a what-if table on this sheet, see beside"
     },
     "kind": {
      "type": "string"
@@ -2248,7 +2392,6 @@
     "ask",
     "own",
     "marks",
-    "times",
     "advice",
     "big",
     "also",
@@ -2347,7 +2490,8 @@
      "description": "only the columns that stand out in one of the two views"
     },
     "times": {
-     "$ref": "#/$defs/line"
+     "$ref": "#/$defs/line",
+     "description": "where the times come from. Missing: nothing is calculated, so there are no times"
     },
     "advice": {
      "type": "array",

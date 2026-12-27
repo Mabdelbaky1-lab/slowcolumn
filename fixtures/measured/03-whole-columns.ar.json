@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 70175,
-  "unpacked": 537638,
+  "bytes": 70577,
+  "unpacked": 538379,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 720
  },
  "program": {
@@ -357,6 +358,7 @@
    "formula": {
     "cell": "B2",
     "text": "=SUMPRODUCT(('الطلبات'!$C:$C=$A2)*('الطلبات'!$B:$B=B$1),'الطلبات'!$D:$D)",
+    "key": "d373c039b65e2cd1",
     "below": [
      "=SUMPRODUCT(('الطلبات'!$C:$C=$A3)*('الطلبات'!$B:$B=B$1),'الطلبات'!$D:$D)",
      "=SUMPRODUCT(('الطلبات'!$C:$C=$A4)*('الطلبات'!$B:$B=B$1),'الطلبات'!$D:$D)"
@@ -680,6 +682,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -765,9 +768,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 923,
-    "unpacked": 2461
+    "parts": 5,
+    "bytes": 1215,
+    "unpacked": 3202
    },
    {
     "kind": "formats",
@@ -993,32 +996,259 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.block",
+   "with": {
+    "col": {
+     "columns": [
+      "1!B:M"
+     ]
+    },
+    "sheet": {
+     "sheet": 1
+    },
+    "wait": {
+     "wait": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.time.maybe",
+    "with": {
+     "time": {
+      "least": 0.4975,
+      "about": 1.13,
+      "most": 37.85
+     },
+     "most": {
+      "least": 0.4975,
+      "about": 1.13,
+      "most": 37.85
+     }
+    }
+   },
+   {
+    "key": "ans.change.most.sheet",
+    "with": {
+     "col": {
+      "columns": [
+       "2!D"
+      ]
+     },
+     "sheet": {
+      "sheet": 2
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
-    "with": {}
+    "key": "card.head.maybe",
+    "with": {
+     "time": {
+      "least": 0.4975,
+      "about": 1.13,
+      "most": 37.85
+     }
+    }
+   },
+   {
+    "key": "card.one.block",
+    "with": {
+     "share": {
+      "percent": 100.0,
+      "sure": "sure"
+     },
+     "kind": {
+      "text": "kind.product"
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.4975,
+     "about": 1.13,
+     "most": 37.85
+    }
+   }
   },
   "own": {
    "about": 1.13,
    "most": 37.85
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!B",
+    "everything": "worst",
+    "after_each_change": "none"
+   }
+  ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "column": "1!B",
+    "kind": "product",
+    "title": {
+     "key": "product.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "product.why",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 720
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 3145730
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "formula"
+    },
+    "how": [
+     {
+      "key": "product.how",
+      "with": {}
+     },
+     {
+      "key": "product.whole",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 9005
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 3145730
+       }
+      }
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     }
+    ],
+    "broken": [],
+    "later": [
+     {
+      "key": "product.later.error",
+      "with": {}
+     }
+    ],
+    "sure": [
+     {
+      "key": "sure.high",
+      "with": {}
+     },
+     {
+      "key": "sure.high.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 59600,
+    "unpacked": 430452,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 7396,
+    "unpacked": 99185,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2429,
+    "unpacked": 8742
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 720
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

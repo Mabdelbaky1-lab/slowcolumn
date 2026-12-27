@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 28358,
-  "unpacked": 102851,
+  "bytes": 28760,
+  "unpacked": 103592,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 722
  },
  "program": {
@@ -128,7 +129,8 @@
    "heading": "المتبقي",
    "formula": {
     "cell": "C7",
-    "text": "=MAX(0,C6+B7-$B$3)"
+    "text": "=MAX(0,C6+B7-$B$3)",
+    "key": "557cbefe4002eb39"
    }
   },
   {
@@ -204,7 +206,8 @@
    "heading": "الفائدة",
    "formula": {
     "cell": "B7",
-    "text": "=C6*$B$2/12"
+    "text": "=C6*$B$2/12",
+    "key": "f4a76a70fe3892fa"
    }
   },
   {
@@ -282,6 +285,7 @@
    "formula": {
     "cell": "D1",
     "text": "=SUM(B6:B365)",
+    "key": "0519516a54a3a8cf",
     "below": []
    }
   },
@@ -358,6 +362,7 @@
    "formula": {
     "cell": "F5",
     "text": "=D1",
+    "key": "504d60d2a7e5ba94",
     "below": []
    }
   }
@@ -411,6 +416,7 @@
    }
   }
  ],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 721,
   "circles": 0,
@@ -451,9 +457,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -633,23 +639,61 @@
   "computer_and_program"
  ],
  "say": {
-  "view": "everything",
+  "view": "after_each_change",
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.again.table",
+   "with": {
+    "sheet": {
+     "sheet": 1
+    },
+    "each": {
+     "each": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.volatile.time.table",
+    "with": {
+     "n": {
+      "count": "count.times",
+      "n": 720
+     },
+     "time": {
+      "least": 0.03677,
+      "about": 0.09238,
+      "most": 1.49
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.each.maybe",
+    "with": {
+     "time": {
+      "least": 0.03677,
+      "about": 0.09238,
+      "most": 1.49
+     }
+    }
+   },
+   {
+    "key": "card.table",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.03677,
+     "about": 0.09245,
+     "most": 1.49
+    }
+   }
   },
   "own": {
    "about": 0.09245,
@@ -657,12 +701,99 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated.partly",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "sheet": 1,
+    "kind": "datatable",
+    "title": {
+     "key": "datatable.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "datatable.why",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 720
+       },
+       "m": {
+        "count": "say.formulas",
+        "n": 722
+       }
+      }
+     },
+     {
+      "key": "datatable.work",
+      "with": {
+       "n": {
+        "n": 519840
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "help",
+     "line": {
+      "key": "datatable.helps",
+      "with": {}
+     }
+    },
+    "how": [],
+    "checked": [],
+    "broken": [],
+    "later": [],
+    "sure": [
+     {
+      "key": "sure.mid",
+      "with": {}
+     },
+     {
+      "key": "sure.mid.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 25454,
+    "unpacked": 97885,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2278,
+    "unpacked": 5707
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

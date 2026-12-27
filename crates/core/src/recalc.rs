@@ -3,6 +3,7 @@
 use crate::count::{block, Block, Grid};
 use crate::formula::Where;
 use crate::plan::{At, Plan};
+use crate::source::Problem;
 use crate::table::{Cost, Tables};
 use alloc::{collections::BTreeSet, vec, vec::Vec};
 
@@ -54,7 +55,7 @@ impl State {
         self.mask |= o.mask;
     }
     /// Seen from another column: only what is waited for there counts.
-    fn from_elsewhere(self) -> State {
+    fn seen_from_elsewhere(self) -> State {
         State { own: 0.0, ..self }
     }
 }
@@ -97,11 +98,11 @@ impl Tree {
         let mut s = State::default();
         let mut l = 0;
         while a < b {
-            while a < b && a % WIDE != 0 {
+            while a < b && !a.is_multiple_of(WIDE) {
                 s.join(self.get(l, a));
                 a += 1;
             }
-            while a < b && b % WIDE != 0 {
+            while a < b && !b.is_multiple_of(WIDE) {
                 b -= 1;
                 s.join(self.get(l, b));
             }
@@ -253,7 +254,7 @@ pub fn play(
     rounds: f64,
     tables: &Tables,
     go_on: &mut dyn FnMut() -> bool,
-) -> Result<Played, ()> {
+) -> Result<Played, Problem> {
     let total = stretches.last().map_or(0, |s| (s.first + (s.at.b - s.at.a + 1)) as usize);
     let mut out = Played { typing: samples.iter().map(|s| (*s, Sum::default(), (0, 0))).collect(), ..Default::default() };
     if total == 0 {
@@ -393,7 +394,7 @@ pub fn play(
             'one: while let Some(f) = stack.last() {
                 steps += 1;
                 if steps & 0xFFFF == 0 && !go_on() {
-                    return Err(());
+                    return Err(Problem::Stopped);
                 }
                 let (id, k, mut round) = (f.id, f.stretch as usize, f.round);
                 let s = &stretches[k];
@@ -505,12 +506,12 @@ pub fn play(
                             if t.count > 0 {
                                 let (lo, hi) = (rank(t, b.r0), rank(t, b.r1 + 1));
                                 let y = if hi == lo + 1 { tree.get(0, lo as usize) } else { tree.span(lo as usize, hi as usize) };
-                                x.join(if sheet == s.at.sheet as usize && c == s.at.col { y } else { y.from_elsewhere() });
+                                x.join(if sheet == s.at.sheet as usize && c == s.at.col { y } else { y.seen_from_elsewhere() });
                             }
                             if !t.filled.is_empty() {
                                 let from = t.filled.partition_point(|f| f.1 < b.r0);
                                 for (_, _, g) in t.filled[from..].iter().take_while(|f| f.0 <= b.r1) {
-                                    x.join(tree.get(0, *g as usize).from_elsewhere());
+                                    x.join(tree.get(0, *g as usize).seen_from_elsewhere());
                                 }
                             }
                         }

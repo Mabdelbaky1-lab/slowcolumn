@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 1159784,
-  "unpacked": 9052733,
+  "bytes": 1160186,
+  "unpacked": 9053474,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 60000
  },
  "program": {
@@ -181,6 +182,7 @@
    "formula": {
     "cell": "C2",
     "text": "=SUM($B$2:B2)",
+    "key": "413d7fb8a4e22e9d",
     "below": [
      "=SUM($B$2:B3)",
      "=SUM($B$2:B4)"
@@ -225,6 +227,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -269,9 +272,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -387,32 +390,224 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.one",
+   "with": {
+    "col": {
+     "columns": [
+      "1!C"
+     ]
+    },
+    "sheet": {
+     "sheet": 1
+    },
+    "wait": {
+     "wait": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.time.maybe",
+    "with": {
+     "time": {
+      "least": 0.1777,
+      "about": 0.361,
+      "most": 10.83
+     },
+     "most": {
+      "least": 0.1777,
+      "about": 0.361,
+      "most": 10.83
+     }
+    }
+   },
+   {
+    "key": "ans.change.most",
+    "with": {
+     "col": {
+      "columns": [
+       "1!B"
+      ]
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
-    "with": {}
+    "key": "card.head.maybe",
+    "with": {
+     "time": {
+      "least": 0.1777,
+      "about": 0.361,
+      "most": 10.83
+     }
+    }
+   },
+   {
+    "key": "card.one",
+    "with": {
+     "share": {
+      "percent": 100.0,
+      "sure": "sure"
+     },
+     "kind": {
+      "text": "kind.grow"
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.1777,
+     "about": 0.361,
+     "most": 10.83
+    }
+   }
   },
   "own": {
    "about": 0.361,
    "most": 10.83
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!C",
+    "everything": "worst",
+    "after_each_change": "none"
+   }
+  ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "column": "1!C",
+    "kind": "grow",
+    "title": {
+     "key": "grow.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "grow.why",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 60000
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 1800030000
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "formula"
+    },
+    "how": [
+     {
+      "key": "grow.how",
+      "with": {
+       "total": {
+        "count": "say.cells",
+        "n": 120000
+       }
+      }
+     },
+     {
+      "key": "grow.offset",
+      "with": {
+       "part": {
+        "fixed": "OFFSET(…,-1,0)"
+       }
+      }
+     },
+     {
+      "key": "grow.rounding",
+      "with": {}
+     }
+    ],
+    "checked": [
+     {
+      "key": "grow.check.rows",
+      "with": {
+       "n": {
+        "n": 60000
+       }
+      }
+     },
+     {
+      "key": "grow.check.start",
+      "with": {
+       "cell": {
+        "cell": "C1",
+        "sheet": 1
+       }
+      }
+     },
+     {
+      "key": "grow.check.table",
+      "with": {}
+     }
+    ],
+    "broken": [],
+    "later": [
+     {
+      "key": "grow.later",
+      "with": {}
+     }
+    ],
+    "sure": [
+     {
+      "key": "sure.high",
+      "with": {}
+     },
+     {
+      "key": "sure.high.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 1156978,
+    "unpacked": 9048014,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2180,
+    "unpacked": 5460
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

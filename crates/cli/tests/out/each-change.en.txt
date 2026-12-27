@@ -1,0 +1,28 @@
+On a slow computer, every change may make you wait. The reason is column B on
+the sheet “Overdue”.
+Excel calculates this column again each time you type. That takes less than 1
+second.
+
+  Overdue!B        ██████████████████████████ 100%  less than 1 second
+
+1. Every cell goes through the whole list
+   Overdue!B2:B201, Amount, about 100%, less than 1 second
+   200 cells hold this formula, and each reads 3 million cells.
+   Now
+     =SUMPRODUCT((Invoices!$C:$C=$A2)*(Invoices!$A:$A<TODAY()-30),Invoices!$D:$D)
+   Write instead
+     =SUMIFS(Invoices!$D:$D,Invoices!$C:$C,$A2,Invoices!$A:$A,"<"&TODAY()-30)
+   Same result in this file. We looked: no search value holds * ? ~ or begins
+   with < > =; no search value is empty, and no number or date is stored as
+   text; no search value is 0, TRUE or FALSE, and no search number has a
+   fraction or more than 15 digits; no key and no amount is an error; no
+   search value holds invisible characters or is longer than 255 characters;
+   column A on the sheet “Invoices” has no cell that only one of the two
+   formulas would count. Excel still repeats it after every change, but you
+   will hardly notice it.
+   Later: If an error gets into the amounts later, SUMPRODUCT shows it. SUMIFS
+   leaves it out without a word. A row without a date or number counts in the
+   old formula, and not at all in the new one.
+
+These times are for the computer on which we measured. A slower computer needs
+longer, often several times as long. Trust the shares more than the seconds.

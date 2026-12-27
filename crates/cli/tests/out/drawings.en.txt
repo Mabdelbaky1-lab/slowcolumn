@@ -1,0 +1,11 @@
+No formula is slow here. But the file carries 8,000 drawings, 8,000 of them
+invisible.
+We counted them. How long Excel needs for them is not known, so we show no
+time.
+
+What to change
+   Home > Find & Select > Selection Pane shows them all. Look first: charts
+   and buttons are in the same list. Then delete the invisible ones.
+
+These times are for the computer on which we measured. A slower computer needs
+longer, often several times as long. Trust the shares more than the seconds.

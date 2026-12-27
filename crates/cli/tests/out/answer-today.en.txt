@@ -1,0 +1,34 @@
+On a slow computer, the formulas may make you wait. The slowest is most likely
+column B on the sheet “Report”.
+Calculating the whole file takes up to 8 minutes.
+
+  Report!B         ███████████████▍            59%  up to 5 minutes
+  Report!C         ███████▏                    27%  up to 2 minutes
+  Items!B          ███▌                        13%  up to 1 minute
+  the rest         ▎                            1%
+
+1. Every cell goes through the whole list
+   Report!B2:B641, Paid this quarter, about 59%, up to 5 minutes
+   640 cells hold this formula, and each reads 4 million cells.
+   Now
+     =SUMPRODUCT((Orders!$B:$B=$A2)*(Orders!$F:$F=$H$1)*(Orders!$G:$G=$H$2),Orders!$E:$E)
+   We know a faster formula for this. It has not passed our test in the real
+   Excel yet, so we do not show it.
+
+2. Every cell goes through the whole list
+   Report!C2:C641, Orders, about 27% or more, up to 2 minutes
+   640 cells hold this formula, and each reads 1 million cells.
+   Now            =SUMPRODUCT((Orders!$B:$B=$A2)*1)
+   We know a faster formula for this. It has not passed our test in the real
+   Excel yet, so we do not show it.
+
+3. Every cell goes through the whole list
+   Items!B2:B211, Pieces, about 13% or more, up to 1 minute
+   210 cells hold this formula, and each reads 2 million cells.
+   Now            =SUMPRODUCT(--(Orders!$C:$C=$A2),Orders!$D:$D)
+   We know a faster formula for this. It has not passed our test in the real
+   Excel yet, so we do not show it.
+
+These times are an estimate. They come from measurements that others have
+published, and yours may be very different. The order of the columns is more
+certain than the seconds.

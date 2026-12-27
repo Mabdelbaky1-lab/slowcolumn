@@ -154,8 +154,9 @@ impl<'a> Lexer<'a> {
         None
     }
 
+    /// The next word.
     #[inline]
-    pub fn next(&mut self) -> Tok<'a> {
+    pub fn token(&mut self) -> Tok<'a> {
         let s = self.i;
         let Some(&c) = self.d.get(s) else { return Tok::Stop };
         let touching = self.after_value;
@@ -360,7 +361,7 @@ pub fn key(text: &[u8], col: i32, row: i32, out: &mut Vec<u8>) -> bool {
     let mut l = Lexer::new(text, col, row);
     loop {
         let from = l.i;
-        let (mark, a, b) = match l.next() {
+        let (mark, a, b) = match l.token() {
             Tok::Stop => return true,
             Tok::Bad => {
                 out.extend_from_slice(&text[from..]);
@@ -386,13 +387,28 @@ pub fn key(text: &[u8], col: i32, row: i32, out: &mut Vec<u8>) -> bool {
     }
 }
 
+/// Does it look at another cell when it is copied? `true` also for a formula that nobody can read.
+pub fn moves(text: &[u8]) -> bool {
+    let mut l = Lexer::new(text, 1, 1);
+    loop {
+        match l.token() {
+            Tok::Stop => return false,
+            Tok::Bad => return true,
+            Tok::Cell(a) if !(a.c_fix && a.r_fix) => return true,
+            Tok::Cols(a, b) if !(a.c_fix && b.c_fix) => return true,
+            Tok::Rows(a, b) if !(a.r_fix && b.r_fix) => return true,
+            _ => {}
+        }
+    }
+}
+
 /// The same formula, copied from one cell to another one. `None`: a reference would leave the sheet.
 pub fn copied(text: &[u8], from: (u32, u32), to: (u32, u32)) -> Option<Vec<u8>> {
     let mut l = Lexer::new(text, from.0 as i32, from.1 as i32);
     let mut out = Vec::with_capacity(text.len() + 8);
     loop {
         let at = l.i;
-        let t = l.next();
+        let t = l.token();
         let mut end = |e: End, col: bool, row: bool| -> Option<()> {
             let (c, r) = (if e.c_fix { e.c } else { e.c + to.0 as i32 }, if e.r_fix { e.r } else { e.r + to.1 as i32 });
             if !(1..=LAST_COL).contains(&c) || !(1..=LAST_ROW).contains(&r) {
@@ -584,11 +600,11 @@ impl<'a> Parser<'a, '_> {
     fn step(&mut self) {
         self.spaced = false;
         (self.end, self.from) = (self.l.i, self.l.i);
-        self.t = self.l.next();
+        self.t = self.l.token();
         if self.t == Tok::Space {
             self.spaced = true;
             self.from = self.l.i;
-            self.t = self.l.next();
+            self.t = self.l.token();
         }
     }
     fn add(&mut self, n: Node) -> N {

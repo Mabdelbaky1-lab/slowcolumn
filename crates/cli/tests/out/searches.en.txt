@@ -1,0 +1,22 @@
+This file was saved with an old Excel, and there columns C–G on the sheet
+“Orders” may make you wait. A new Excel needs almost no time for them.
+Old Excel (2016, probably also 2019): up to 10 seconds. Excel 2021, Excel 2024
+and Microsoft 365: less than 1 second.
+
+  Orders!C         █████▎                      20%  up to 2 seconds
+  Orders!D         █████▎                      20%  up to 2 seconds
+  Orders!E         █████▎                      20%  up to 2 seconds
+  Orders!F         █████▎                      20%  up to 2 seconds
+  Orders!G         █████▎                      20%  up to 2 seconds
+
+1. The same search again in every column
+   Orders!C2:C5001, Orders!D2:D5001, Orders!E2:E5001, Orders!F2:F5001,
+   Orders!G2:G5001
+   Excel looks for the same value in the same list in 5 columns.
+   Now            =VLOOKUP($A2,'Price list'!$A$2:$F$12001,2,FALSE)
+   What helps: One helper column searches once. The other columns only fetch
+   the value from the row that it found.
+
+These times are an estimate. They come from measurements that others have
+published, and yours may be very different. The order of the columns is more
+certain than the seconds.

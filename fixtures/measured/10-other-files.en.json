@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 26739,
-  "unpacked": 145997,
+  "bytes": 27141,
+  "unpacked": 146738,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 1200
  },
  "program": {
@@ -132,7 +133,8 @@
    "heading": "2024",
    "formula": {
     "cell": "B2",
-    "text": "=[1]Prices!$B$2"
+    "text": "=[1]Prices!$B$2",
+    "key": "f5fc80754be0795d"
    }
   },
   {
@@ -214,7 +216,8 @@
    "heading": "2025",
    "formula": {
     "cell": "C2",
-    "text": "=[2]Prices!$B$2"
+    "text": "=[2]Prices!$B$2",
+    "key": "862cf4d9735cc20d"
    }
   },
   {
@@ -296,7 +299,8 @@
    "heading": "2026",
    "formula": {
     "cell": "D2",
-    "text": "=[3]Prices!$B$2"
+    "text": "=[3]Prices!$B$2",
+    "key": "6f653983f49a0f58"
    }
   },
   {
@@ -373,6 +377,7 @@
    "formula": {
     "cell": "E2",
     "text": "=D2-C2",
+    "key": "b142ac655aa5d28a",
     "below": [
      "=D3-C3",
      "=D4-C4"
@@ -383,6 +388,7 @@
  "typing_calculates": "at_once",
  "typing": [],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 2,
   "circles": 0,
@@ -428,16 +434,16 @@
     "unpacked": 47369
    },
    {
+    "kind": "rest",
+    "parts": 5,
+    "bytes": 1267,
+    "unpacked": 3834
+   },
+   {
     "kind": "texts",
     "parts": 1,
     "bytes": 980,
     "unpacked": 14162
-   },
-   {
-    "kind": "rest",
-    "parts": 4,
-    "bytes": 975,
-    "unpacked": 3093
    },
    {
     "kind": "formats",
@@ -602,18 +608,31 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.links",
+   "with": {
+    "n": {
+     "n": 3
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "also.links.test",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fast",
+    "with": {}
+   },
+   {
+    "key": "card.links",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.heavy",
    "with": {}
   },
   "own": {
@@ -626,8 +645,58 @@
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 13632,
+    "unpacked": 78980,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.links",
+     "with": {}
+    },
+    "bytes": 8473,
+    "unpacked": 47369
+   },
+   {
+    "name": {
+     "key": "size.texts",
+     "with": {}
+    },
+    "bytes": 980,
+    "unpacked": 14162
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2098,
+    "unpacked": 6227
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

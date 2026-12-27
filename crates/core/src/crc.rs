@@ -29,8 +29,8 @@ static T: [[u32; 256]; 16] = tables();
 /// Goes on with the checksum `c` (start with 0) over `d`.
 pub fn crc32(c: u32, d: &[u8]) -> u32 {
     let mut c = !c;
-    let mut pieces = d.chunks_exact(16);
-    for p in &mut pieces {
+    let (pieces, rest) = d.as_chunks::<16>();
+    for p in pieces {
         let a = u64::from_le_bytes([p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]]) ^ c as u64;
         let b = u64::from_le_bytes([p[8], p[9], p[10], p[11], p[12], p[13], p[14], p[15]]);
         c = 0;
@@ -40,7 +40,7 @@ pub fn crc32(c: u32, d: &[u8]) -> u32 {
             k += 1;
         }
     }
-    for &x in pieces.remainder() {
+    for &x in rest {
         c = T[0][((c ^ x as u32) & 255) as usize] ^ (c >> 8);
     }
     !c

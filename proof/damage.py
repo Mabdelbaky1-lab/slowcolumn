@@ -29,7 +29,7 @@ def ask(data, title, want=None, limit=5.0):
     results[word] = results.get(word, 0) + 1
     if used > worst[0]:
         worst[0], worst[2] = used, title
-    ok = code in (0, 1) and word != 'nothing' and (want is None or word == want)
+    ok = code in (0, 2) and word != 'nothing' and (want is None or word == want)
     if not ok:
         keep = os.path.join(folder, 'bad-%s.xlsx' % ''.join(c if c.isalnum() else '-' for c in title)[:60])
         os.replace(path, keep)

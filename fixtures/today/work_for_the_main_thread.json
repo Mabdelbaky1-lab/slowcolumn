@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 39000
  },
  "program": {
@@ -151,6 +152,7 @@
    "formula": {
     "cell": "F2",
     "text": "=SUM($B$2:$B$8001)+A2",
+    "key": "ffec5d1940b14627",
     "below": [
      "=SUM($B$2:$B$8001)+A3",
      "=SUM($B$2:$B$8001)+A4"
@@ -235,6 +237,7 @@
    "formula": {
     "cell": "D2",
     "text": "=SUM(INDIRECT(\"B2:B8001\"))+B2",
+    "key": "b7d5a340018980ae",
     "below": [
      "=SUM(INDIRECT(\"B2:B8001\"))+B3",
      "=SUM(INDIRECT(\"B2:B8001\"))+B4"
@@ -312,6 +315,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -550,36 +554,219 @@
   "computer_and_program"
  ],
  "say": {
-  "view": "everything",
+  "view": "after_each_change",
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.again",
+   "with": {
+    "col": {
+     "columns": [
+      "1!D"
+     ]
+    },
+    "sheet": {
+     "sheet": 1
+    },
+    "each": {
+     "each": true
+    }
+   }
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.again.time",
+    "with": {
+     "time": {
+      "least": 0.05334,
+      "about": 1.1,
+      "most": 3.38
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
-    "with": {}
+    "key": "card.head.each.maybe",
+    "with": {
+     "time": {
+      "least": 0.05334,
+      "about": 1.1,
+      "most": 3.38
+     }
+    }
+   },
+   {
+    "key": "card.one",
+    "with": {
+     "share": {
+      "percent": 100.0,
+      "sure": "fairly_sure"
+     },
+     "kind": {
+      "text": "kind.indirect"
+     }
+    }
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
-   "with": {}
+   "key": "ask.start.slow",
+   "with": {
+    "time": {
+     "least": 0.05334,
+     "about": 1.55,
+     "most": 8.83
+    }
+   }
   },
   "own": {
    "about": 1.55,
    "most": 8.83
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!D",
+    "everything": "worst",
+    "after_each_change": "worst"
+   },
+   {
+    "column": "1!F",
+    "everything": "worst",
+    "after_each_change": "none"
+   }
+  ],
   "times": {
    "key": "ans.calculated.estimate",
    "with": {}
   },
-  "advice": [],
-  "big": [],
+  "advice": [
+   {
+    "column": "1!D",
+    "kind": "indirect",
+    "title": {
+     "key": "offset.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "offset.why",
+      "with": {
+       "name": {
+        "fixed": "INDIRECT"
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "help",
+     "line": {
+      "key": "indirect.helps",
+      "with": {}
+     }
+    },
+    "how": [],
+    "checked": [],
+    "broken": [],
+    "later": [],
+    "sure": [
+     {
+      "key": "sure.mid",
+      "with": {}
+     },
+     {
+      "key": "sure.mid.text",
+      "with": {}
+     }
+    ]
+   },
+   {
+    "column": "1!F",
+    "kind": "once",
+    "title": {
+     "key": "once.title",
+     "with": {}
+    },
+    "why": [
+     {
+      "key": "once.why.name",
+      "with": {
+       "name": {
+        "fixed": "SUM"
+       },
+       "n": {
+        "count": "count.times",
+        "n": 30000
+       }
+      }
+     }
+    ],
+    "offer": {
+     "is": "help",
+     "line": {
+      "key": "once.how",
+      "with": {}
+     }
+    },
+    "how": [],
+    "checked": [],
+    "broken": [],
+    "later": [],
+    "sure": [
+     {
+      "key": "sure.low",
+      "with": {}
+     },
+     {
+      "key": "sure.low.text",
+      "with": {}
+     }
+    ]
+   }
+  ],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 386966,
+    "unpacked": 3445587,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.texts",
+     "with": {}
+    },
+    "bytes": 21509,
+    "unpacked": 216151
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1096,
+    "unpacked": 2280
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

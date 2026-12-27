@@ -6,16 +6,10 @@
   const FULL = 96 // a group that is this wide (px) takes no more neighbours, so that a group can be opened step by step
   const size = small => small ? { gap: 4, strip: 36, tab: 26, low: 9, pad: 6, row: 26 } : { gap: 6, strip: 26, tab: 34, low: 10, pad: 9, row: 28 }
 
-  /* What is marked. In the tool the engine has decided it: `said` stands at each column. The rule below that is only for the design pages, whose data are invented. */
+  /* What is marked. The engine has decided it: `said` stands at each column. Gives back the time of all columns together. */
   function marks(result, view) {
-    const all = result.sheets.flatMap(s => s.columns), time = c => c[view] || 0
-    const total = all.reduce((a, c) => a + time(c), 0), most = Math.max(...all.map(time))
-    if (all.some(c => c.said)) { for (const c of all) c.mark = c.said?.[view] ?? ''; return total }
-    for (const c of all) c.mark = c.unknown ? 'unknown' : ''
-    if (view === 'edit') { for (const c of all) c.mark = c.starts ? 'worst' : c.repeated && time(c) >= total * .05 ? 'slow' : c.mark; return total }
-    if (total < 1 || most < total * .1) return total
-    for (const c of all) if (!c.unknown && time(c) >= .3) c.mark = time(c) >= most * .8 ? 'worst' : time(c) >= total * .05 ? 'slow' : ''
-    return total
+    const all = result.sheets.flatMap(s => s.columns); for (const c of all) c.mark = c.said?.[view] ?? ''
+    return all.reduce((a, c) => a + (c[view] || 0), 0)
   }
 
   const number = l => [...l].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0)
@@ -25,7 +19,7 @@
   /* Pure arithmetic, no page needed: which boxes, in which order, how wide. The widths always add up to `width`.
      only: a Set of columns when just a part is shown. even: all columns equally wide. */
   function layout(result, width, { view = 'full', only = null, small = false, even = false } = {}) {
-    const S = size(small), time = c => (even ? wide(c) : c[view] || 0)
+    const flat = !even && !result.sheets.some(s => s.columns.some(c => (!only || only.has(c)) && c[view] > 0)), S = size(small), time = c => (even || flat ? wide(c) : c[view] || 0) // flat: no time at all in this view, so nothing can be wider than the rest
     const sheets = result.sheets.map((s, i) => ({ sheet: s, i, items: s.columns.filter(c => !only || only.has(c)).map(c => ({ columns: [c], time: time(c), count: wide(c), mark: c.mark, unknown: !!c.unknown && !even })) })).filter(s => s.items.length)
     const total = sheets.reduce((a, s) => a + s.items.reduce((b, x) => b + x.time, 0), 0) || 1
     const join = (a, b) => ({ columns: a.columns.concat(b.columns), time: a.time + b.time, count: a.count + b.count, mark: '', unknown: false, group: true })
@@ -60,9 +54,9 @@
     }
     for (const x of boxes) x.w = x.held ? x.least : x.time / (free || 1) * (space - fixed)
     // 4. Whole pixels that add up exactly, and whole percents
-    whole(boxes, 'w', 'px', Math.round(space)); if (!even) percents(boxes, total)
-    for (const p of parts) p.percent = even ? 0 : p.tiny ? p.items[0].percent : Math.round(p.items.reduce((a, x) => a + x.time, 0) / total * 100) // the same number at every width
-    return { parts, gap: S.gap, total: even ? 0 : total }
+    whole(boxes, 'w', 'px', Math.round(space)); if (flat) for (const x of boxes) { x.time = 0; x.part = x.percent = 0 } else if (!even) percents(boxes, total)
+    for (const p of parts) p.percent = even || flat ? 0 : p.tiny ? p.items[0].percent : Math.round(p.items.reduce((a, x) => a + x.time, 0) / total * 100) // the same number at every width
+    return { parts, gap: S.gap, total: even || flat ? 0 : total }
   }
   function whole(list, from, to, sum) {
     let left = sum
@@ -87,9 +81,10 @@
   function outside(result, t, { names = 'none' } = {}) {
     const n = x => typeof x === 'number' && Number.isFinite(x) ? x : 0, letter = x => /^[A-Z]{1,3}$/.test(x) ? x : 'A', one = (x, list) => list.includes(x) ? x : list[0], own = names === 'names'
     const calm = s => String(s ?? '').replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g, ' ').trim().slice(0, 80) // no sign that turns or breaks a line
-    const column = c => ({ from: letter(c.from), to: letter(c.to), formulas: n(c.formulas), full: n(c.full), edit: n(c.edit), starts: !!c.starts, repeated: !!c.repeated, unknown: !!c.unknown, sure: one(c.sure, ['low', 'mid', 'high']), kind: Object.hasOwn(t, 'kind.' + c.kind) ? String(c.kind) : '', heading: own ? calm(c.heading) : '', ...(c.said ? { said: { full: one(c.said.full, ['', 'worst', 'slow', 'unknown']), edit: one(c.said.edit, ['', 'worst', 'slow', 'unknown']) } } : {}) })
-    return { own, felt: one(result.felt, ['', 'perhaps']), prices: one(result.prices, ['', 'estimate']), spread: Array.isArray(result.spread) ? result.spread.map(n) : null, formulas: n(result.formulas), open: n(result.open), more: !!result.more, partly: n(result.partly), file: { bytes: n(result.file.bytes) },
-      rules: result.rules ? { n: n(result.rules.n) } : null, empty: result.empty ? { open: n((result.big || []).find(b => b.kind === 'empty')?.open) } : null,
+    const two = e => [n(e?.[0]), e?.[1] == null ? null : n(e[1])]
+    const column = c => ({ from: letter(c.from), to: letter(c.to), formulas: n(c.formulas), full: n(c.full), edit: n(c.edit), starts: !!c.starts, repeated: !!c.repeated, unknown: !!c.unknown, ends: { full: two(c.ends?.full), edit: two(c.ends?.edit) }, sure: one(c.sure, ['low', 'mid', 'high']), kind: Object.hasOwn(t, 'kind.' + c.kind) ? String(c.kind) : '', heading: own ? calm(c.heading) : '', ...(c.said ? { said: { full: one(c.said.full, ['', 'worst', 'slow', 'unknown']), edit: one(c.said.edit, ['', 'worst', 'slow', 'unknown']) } } : {}) })
+    const both = x => ({ full: one(x?.full, ['', 'yes', 'perhaps']), edit: one(x?.edit, ['', 'yes', 'perhaps']) })
+    return { felt: both(result.felt), calm: { full: !!result.calm?.full, edit: !!result.calm?.edit }, own: { about: n(result.own?.about), most: result.own?.most == null ? null : n(result.own.most) }, spread: Array.isArray(result.spread) ? result.spread.map(n) : null, formulas: n(result.formulas), file: { bytes: n(result.file.bytes) },
       sheets: result.sheets.map((s, i) => ({ name: own ? calm(s.name) : t['card.sheet'].replace('{i}', i + 1), rtl: !!s.rtl, columns: s.columns.map(column) })) }
   }
 
@@ -101,16 +96,20 @@
     const known = s => { const r = round(s); return r === 0 ? t['time.under'] : r > 600 ? t['time.over'] : r < 60 ? plural('time.s', r) : plural('time.m', r / 60) }
     const bare = s => known(s).replace(/^(about|نحو) /, '') // "10 seconds", in Arabic in the form that stands after "from" and "to"
     // Six is half as long to three times as long: up to there one number with "about" is honest. Wider than that both ends are shown.
-    const span = (least, most) => { const a = round(least), b = round(most); return a === b || most <= least * 6 ? known(Math.sqrt(least * most)) : !a ? fill('time.upto', { b: bare(most) }) : fill('time.range', { a: a < 60 && b < 60 ? group(a) : bare(least), b: bare(most) }) }
+    const span = (least, most) => { const a = round(least), b = round(most); return a === b || most <= least * 6 ? known(Math.sqrt(least * most)) : !a ? fill('time.upto', { b: upper(most) }) : fill('time.range', { a: a < 60 && b < 60 ? group(a) : bare(least), b: upper(most) }) }
+    const upper = s => round(s) > 600 ? plain(s) : bare(s) // "up to more than 10 minutes" would say nothing
     const time = s => me.spread && round(s * me.spread[1]) > 0 ? span(s * me.spread[0], s * me.spread[1]) : known(s)
-    const plain = s => { const r = Math.min(600, Math.max(1, round(s) || 1)); return r < 60 ? plural('plain.s', r) : plural('plain.m', r / 60) } // without "about"
+    const long = (minutes, whole) => minutes < 120 ? plural('plain.m', minutes) : plural('plain.h', whole(minutes / 60)) // whole minutes, from two hours on whole hours
+    const lower = s => round(s) > 600 ? long(Math.floor(s / 60), Math.floor) : plain(s) // a lower end is rounded down
+    const plain = s => { const r = round(s); return r > 600 ? long(Math.ceil(s / 60), Math.ceil) : r < 60 ? plural('plain.s', Math.max(1, r)) : plural('plain.m', r / 60) } // an upper end, without "about". Over ten minutes in whole minutes, rounded up
     const range = (a, b) => a === b ? a : a + '\u2060–\u2060' + b // no line break inside B–M
     const where = (sheet, a, b) => fill(a === b ? 'say.column' : wide({ from: a, to: b }) === 2 ? 'say.columns.pair' : 'say.columns', { sheet, col: range(a, b) })
     const mark = s => lang === 'ar' ? s.replace(/\d+%/g, '\u200E$&\u200E') : s // 62% keeps its order inside an Arabic sentence
     const share = (n, sure) => mark(sure === 'low' && n < 90 ? (n < 1 ? t['share.more.little'] : fill('share.more', { share: fill('share.about', { n }) })) : n < 1 ? t['share.under'] : fill('share.about', { n }))
-    const when = (s, sure) => sure !== 'low' || me.spread ? time(s) : round(s) < 1 ? t['time.more.little'] : fill('time.more', { time: time(s) }) // a column that we are not sure about: never less than this
+    // ends: [least, most] of one column. As long as prices are estimates each column has its own
+    const when = (s, sure, ends) => me.spread && ends ? ends[1] == null ? round(s) < 1 ? t['time.more.little'] : fill('time.least', { time: lower(s) }) : round(ends[1]) > 0 ? span(...ends) : known(s) : sure !== 'low' || me.spread ? time(s) : round(s) < 1 ? t['time.more.little'] : fill('time.more', { time: time(s) }) // a column that we are not sure about: never less than this
     const mega = b => b >= 1e6 ? fill('size.mb', { n: (b / 1e6).toFixed(b < 1e8 ? 1 : 0).replace(/\.0$/, '') }) : fill('size.kb', { n: Math.max(1, Math.round(b / 1e3)) })
-    const me = { spread, t, lang, group, plural, fill, time, span, when, plain, range, where, share, mega }
+    const me = { spread, t, lang, group, plural, fill, time, span, when, plain, lower, range, where, share, mega }
     return me
   }
 
@@ -142,7 +141,7 @@
 
   function draw(host, result, texts, o = {}) {
     const say = speak(texts, o.scale ? null : result.spread), { t } = say, pen = document.createElement('canvas').getContext('2d')
-    let small, now, buttons = []; const steps = [] // steps: the parts that were opened, the last one is shown
+    let small, now, buttons = []; const steps = o.steps ?? [] // the parts that were opened, the last one is shown. The page keeps the list, so a change of the language does not lose it
     const line = o.line, family = getComputedStyle(host).fontFamily
     const long = (text, font) => { pen.font = `${font} ${family}`; return pen.measureText(text).width }
 
@@ -161,15 +160,15 @@
       }
       if (!x.unknown && !o.quiet) {
         const big = small ? '600 24px' : '600 32px', p = x.percent + '%', foot = element('span', 'percent')
-        if (x.percent > 0 && long(p, big) <= room) { foot.append(element('b', '', p)); const s = say.when((o.scale || 1) * x.time, c.sure); if (!small && x.mark && long(p, big) + 12 + long(s, '14px') <= room) foot.append(element('span', 'seconds', s)) }
+        if (x.percent > 0 && long(p, big) <= room) { foot.append(element('b', '', p)); const s = say.when((o.scale || 1) * x.time, c.sure, c.ends?.[o.view || 'full']); if (!small && x.mark && long(p, big) + 12 + long(s, '14px') <= room) foot.append(element('span', 'seconds', s)) }
         else if (x.percent > 0 && long(p, '600 14px') + 4 <= x.px) foot.append(element('b', 'low', p))
         b.append(foot)
       }
-      const seconds = say.when((o.scale || 1) * x.time, x.group ? '' : c.sure), share = say.share(x.percent, x.group ? '' : c.sure), formulas = x.columns.reduce((a, k) => a + k.formulas, 0)
-      const name = part.tiny ? say.plural('count.sheets', part.sheets.length) : say.where(sheet.name, c.from, end.to)
-      const words = [name, !x.group && c.heading, x.unknown ? t['pic.unknown'] : o.quiet ? '' : say.fill('say.share', { share }), !x.unknown && x.time > 0 && !o.quiet ? seconds : '', formulas ? say.plural('say.formulas', formulas) : t['say.formulas.none'], x.mark === 'worst' ? t[o.view === 'edit' ? 'pic.starts' : 'pic.worst'] : ''].filter(Boolean)
+      const ends = x.group ? null : c.ends?.[o.view || 'full'], seconds = say.when((o.scale || 1) * x.time, x.group ? '' : c.sure, ends), share = say.share(x.percent, x.group ? '' : c.sure), formulas = x.columns.reduce((a, k) => a + k.formulas, 0)
+      const call = s => part.tiny ? s.plural('count.sheets', part.sheets.length) : s.where(sheet.name, c.from, end.to), name = call(say)
+      const words = [name, !x.group && c.heading, x.unknown ? t['pic.unknown'] : o.quiet ? '' : say.fill('say.share', { share }), !x.unknown && x.time > 0 && !o.quiet ? seconds : '', formulas ? say.plural('say.formulas', formulas) : t['say.formulas.none'], x.mark === 'worst' ? t[o.view === 'edit' && c.starts ? 'pic.starts' : 'pic.worst'] : ''].filter(Boolean)
       b.setAttribute('aria-label', words.join(', ').replace(/, /g, say.lang === 'ar' ? '، ' : ', '))
-      b.data = { x, part, name, words, advice: !x.group && c.kind ? part.sheets[0].i + '-' + c.from : '' }
+      b.data = { x, part, call, words, advice: !x.group && c.kind ? part.sheets[0].i + '-' + c.from : '' }
       return b
     }
 
@@ -184,11 +183,11 @@
         const s = element('div', 'sheet'), cols = element('div', 'cols'); s.style.width = part.items.reduce((a, x) => a + x.px, 0) + 'px'
         const rtl = part.sheets[0].sheet.rtl; cols.dir = rtl ? 'rtl' : 'ltr'
         for (const x of part.items) { const b = box(x, part, S, named); cols.append(b); buttons.push(b) }
-        const wide = s.style.width.slice(0, -2) - 2 * S.pad, label = part.tiny ? (part.sheets.length > 1 ? say.plural('count.sheets', part.sheets.length) : part.sheets[0].sheet.name) : part.sheets[0].sheet.name
+        const wide = s.style.width.slice(0, -2) - 2 * S.pad, call = s => part.sheets.length > 1 ? s.plural('count.sheets', part.sheets.length) : part.sheets[0].sheet.name, label = call(say)
         const tab = element('button', 'tab'); tab.type = 'button'; tab.append(element('span', 'name', long(label, '600 14px') <= wide || (!part.tiny && wide >= 40) ? label : ''))
         if (!o.quiet && part.percent > 0 && long(label, '600 14px') + 10 + long(part.percent + '%', '14px') <= wide) tab.append(element('span', '', part.percent + '%'))
         tab.setAttribute('aria-label', label + (o.quiet ? '' : (say.lang === 'ar' ? '، ' : ', ') + say.share(part.percent)))
-        tab.data = { part, name: label, words: [label, ...(o.quiet ? [] : [say.fill('say.share', { share: say.share(part.percent) }), say.time((o.scale || 1) * part.items.reduce((a, x) => a + x.time, 0))])], tab: true }
+        tab.data = { part, call, words: [label, ...(o.quiet ? [] : [say.fill('say.share', { share: say.share(part.percent) }), say.time((o.scale || 1) * part.items.reduce((a, x) => a + x.time, 0))])], tab: true }
         s.append(cols, tab); host.append(s); buttons.push(tab)
       }
       const start = buttons.find(b => b.data.x && b.data.x.mark === 'worst') || buttons[0]
@@ -213,16 +212,22 @@
       const head = element('b'); head.append(element('bdi', '', d.words[0])); line.append(head)
       for (const w of d.words.slice(1)) line.append(element('bdi', '', w))
       if (c && c.unknown) line.append(element('bdi', '', say.fill('unknown.' + c.unknown, { name: c.name })))
-      if (d.advice && document.getElementById('todo-' + d.advice)) { const a = element('a', '', t['pic.goto']); a.href = '#todo-' + d.advice; line.append(a) }
+      if (d.advice && document.querySelector(`[data-todo~="${d.advice}"]`)) { const a = element('a', '', t['pic.goto']); a.href = '#'; a.addEventListener('click', e => { e.preventDefault(); advice(d.advice) }); line.append(a) }
       for (const x of host.querySelectorAll('.here')) x.classList.remove('here'); b.classList.add('here')
+    }
+    /* The address does not change: it would stand in the history of the browser */
+    function advice(id) {
+      const a = document.querySelector(`[data-todo~="${id}"]`); if (!a) return
+      a.open = true; a.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); a.querySelector('summary')?.focus({ preventScroll: true })
     }
     function act(b) {
       tell(b)
-      const d = b.data, columns = d.tab || d.part.tiny ? d.part.items.flatMap(x => x.columns) : d.x.group ? d.x.columns : null
-      if (columns && columns.length > 1 && now.parts.flatMap(p => p.items).length > d.part.items.length * (d.tab ? 1 : 0) + (d.tab ? 0 : 1) && columns.some(c => c[o.view || 'full'] > 0)) { steps.push({ columns: new Set(columns), name: d.name }); zoomed() }
-      else if (d.advice && !matchMedia('(pointer: coarse)').matches) { const a = document.getElementById('todo-' + d.advice); if (a) { a.open = true; a.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) } }
+      const d = b.data, columns = o.fixed ? null : d.tab || d.part.tiny ? d.part.items.flatMap(x => x.columns) : d.x.group ? d.x.columns : null
+      if (columns && columns.length > 1 && now.parts.flatMap(p => p.items).length > d.part.items.length * (d.tab ? 1 : 0) + (d.tab ? 0 : 1) && columns.some(c => c[o.view || 'full'] > 0)) { steps.push({ columns: new Set(columns), call: d.call }); zoomed() }
+      else if (d.advice && !matchMedia('(pointer: coarse)').matches) advice(d.advice)
     }
-    function zoomed() { show(); if (o.zoomed) o.zoomed(steps.map(s => s.name)); (buttons.find(b => b.tabIndex === 0) || buttons[0]).focus({ preventScroll: true }) }
+    const parts = () => { if (o.zoomed) o.zoomed(steps.map(s => s.call(say))) }
+    function zoomed() { show(); parts(); (buttons.find(b => b.tabIndex === 0) || buttons[0]).focus({ preventScroll: true }) }
     function back(all) { if (all) steps.length = 0; else steps.pop(); zoomed() }
 
     host.addEventListener('keydown', e => {
@@ -240,7 +245,7 @@
     result.total = marks(result, o.view || 'full'); if (o.quiet) for (const s of result.sheets) for (const c of s.columns) c.mark = '' // nothing is blamed before the answer is there
     const n = result.sheets.reduce((a, s) => a + s.columns.reduce((b, c) => b + wide(c), 0), 0)
     host.setAttribute('aria-label', say.fill('pic.name', { columns: say.plural('count.columns', n), sheets: say.plural('in.sheets', result.sheets.length) }))
-    show(true)
+    show(o.still !== true); parts()
     let width = host.clientWidth
     new ResizeObserver(() => { if (host.clientWidth !== width) { width = host.clientWidth; show() } }).observe(host)
     return { back, show, setScale(s, own) { o.scale = s; say.spread = own ? null : result.spread || null; show() } }
@@ -256,8 +261,8 @@
     const thead = element('thead'); thead.append(head)
     for (const [s, c] of rows.slice(0, o.most || 50)) {
       const tr = element('tr', c.mark), share = (c[view] || 0) / total * 100
-      const cells = [s.name, say.range(c.from, c.to), c.heading, say.group(c.formulas), c.unknown ? '?' : say.share(Math.round(share), c.sure), c.unknown ? '?' : say.when((o.scale || 1) * (c[view] || 0), c.sure), t['sure.' + c.sure]]
-      cells.forEach((x, i) => { const td = element(i === 1 ? 'th' : 'td', i === 3 ? 'n' : ''); if (i === 1) td.scope = 'row'; td.append(element('bdi', '', x)); tr.append(td) })
+      const cells = [s.name, say.range(c.from, c.to), c.heading, say.group(c.formulas), c.unknown ? '?' : say.share(Math.round(share), c.sure), c.unknown ? '?' : say.when((o.scale || 1) * (c[view] || 0), c.sure, c.ends?.[view]), t['sure.' + c.sure]]
+      cells.forEach((x, i) => { const td = element(i === 1 ? 'th' : 'td', i === 3 ? 'n' : ''); if (i === 1) td.scope = 'row'; td.append(element('bdi', '', x)); if (i === 3) td.dataset.name = t['th.formulas']; tr.append(td) })
       body.append(tr)
     }
     e.append(thead, body); const all = element('div'); all.append(e)

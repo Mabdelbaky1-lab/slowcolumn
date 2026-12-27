@@ -24,13 +24,15 @@ def machine(source, low, high, to):
             c = line.split('\t')
             c[1], c[2] = str(low), str(high)
             line = '\t'.join(c)
+        elif line.startswith('cores_used\t'):
+            line = 'cores_used\t1\t1\t' + line.split('\t', 3)[3]    # the computer of the measurement counts too, so it gets one core as well
         out.append(line)
     open(to, 'w', encoding='utf-8').write(''.join(out))
     return to
 
 
 narrow = machine(os.path.join(HERE, 'narrow-prices.tsv'), 1000, 1500, os.path.join(folder, 'narrow.tsv'))
-wide = machine(os.path.join(HERE, '..', 'crates', 'core', 'prices.tsv'), 50, 3000, os.path.join(folder, 'wide.tsv'))
+wide = machine(os.path.join(HERE, 'estimated-prices.tsv'), 50, 3000, os.path.join(folder, 'wide.tsv'))
 
 
 def ask(path, *more):
@@ -59,7 +61,7 @@ for title, make in illnesses.ALL.items():
     if isinstance(book, bytes):
         open(path, 'wb').write(book)
         code, r = ask(path)
-        test(code == 1 and r.get('problem', {}).get('code') == want['problem'], 'problem: %s' % r)
+        test(code == 2 and r.get('problem', {}).get('code') == want['problem'], 'problem: %s' % r)
         r = None
     else:
         book.save(path)

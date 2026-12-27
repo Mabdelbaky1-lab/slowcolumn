@@ -1,0 +1,13 @@
+Every formula whose time we can calculate is fast. But we cannot tell the time
+of 1 column.
+
+  Plan!B                                            ?
+
+Columns whose time we do not know
+   Plan, column B: uses MYPRICE, a function we do not know
+   Test it: make a copy of the file, delete this column in the copy, and press
+   Ctrl+Alt+F9. Is it fast now? Then this column was the reason.
+
+These times are for the computer on which we measured. A part of the work
+rests on an estimate, because we have not measured every function yet. Trust
+the shares more than the seconds.

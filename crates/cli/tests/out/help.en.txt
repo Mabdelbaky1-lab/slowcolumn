@@ -1,0 +1,21 @@
+  PROGRAM FILE         why this file is slow, and what to write instead
+  PROGRAM check FILE   for scripts: ends with 1 when the file is over a
+                          limit
+
+  --all                   every column, not only the slow ones
+  --wait SECONDS          how long Excel needs after Ctrl+Alt+F9. All times
+                          then fit your computer
+  --program 2016|2019|2021|2024|365
+                          the Excel that calculates the file. Normally the one
+                          that saved it last
+  --show bare|names|formulas
+                          how much of the file the answer shows. Normally
+                          formulas, for programs bare: no names and no
+                          formulas
+  --json                  the whole answer for programs
+  --lang en|ar            the language of the answer
+  --max-cells N  --max-seconds N  --max-size 20MB
+                          the limits for check
+
+The file is only read. Nothing is sent anywhere.
+The program ends with 0 (read), 1 (over a limit) or 2 (not read).

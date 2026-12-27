@@ -168,6 +168,8 @@ pub struct Book {
     pub refresh_on_open: u64,
     pub power_query: bool,
     pub macros: bool,
+    /// When it was saved last, as `2026-12-27T10:00:00Z`. Empty: not in the file, or written in another way.
+    pub saved: String,
 }
 
 /// Names without a sheet of their own.
@@ -548,6 +550,41 @@ impl Reader for App {
     }
 }
 
+/// The time of the last saving. Everything else in this part is about people and is not kept.
+#[derive(Default)]
+struct Saved {
+    inside: bool,
+    text: Vec<u8>,
+}
+impl Reader for Saved {
+    fn tag(&mut self, t: Tag) -> Result<Flow, Problem> {
+        self.inside = t.name == b"modified" && t.open && !t.close;
+        Ok(Flow::Used(0))
+    }
+    fn text(&mut self, raw: &[u8], _v: bool) {
+        if self.inside && self.text.len() < 64 {
+            self.text.extend_from_slice(raw);
+        }
+    }
+}
+/// `2026-12-27T10:00:00Z` and nothing else, so that no word of a person can come through here.
+fn time(d: &[u8]) -> Option<String> {
+    let form = d.len() == 20 && d.iter().zip(b"0000-00-00T00:00:00Z").all(|(c, f)| if *f == b'0' { c.is_ascii_digit() } else { c == f });
+    if !form {
+        return None;
+    }
+    let n = |i: usize| (d[i] - b'0') as u32 * 10 + (d[i + 1] - b'0') as u32;
+    let (year, month, day) = (n(0) * 100 + n(2), n(5), n(8));
+    let days = match month {
+        2 if year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        1..=12 => 31,
+        _ => 0,
+    };
+    ((1..=days).contains(&day) && n(11) < 24 && n(14) < 60 && n(17) < 60).then(|| String::from_utf8_lossy(d).into())
+}
+
 fn link_kind(target: &str) -> LinkKind {
     let t = target.to_lowercase();
     let t = t.strip_prefix("file:///").or_else(|| t.strip_prefix("file:")).unwrap_or(&t);
@@ -672,6 +709,13 @@ pub fn read(src: &mut dyn Source, zip: &Zip, meter: &mut Meter) -> Result<Book, 
             } else if !a.is_empty() {
                 b.writer = Writer::Other;
             }
+        }
+    }
+    let core = rels_of(src, zip, "", meter)?.iter().find(|r| r.kind == "core-properties" && !r.outside).and_then(|r| zip.find(&target_name("", &r.target)));
+    if let Some(p) = core.or_else(|| zip.find("docProps/core.xml")) {
+        let mut s = Saved::default();
+        if walk(src, zip, p, meter, &mut s).is_ok() {
+            b.saved = time(&s.text).unwrap_or_default();
         }
     }
     for i in 0..zip.parts.len() {

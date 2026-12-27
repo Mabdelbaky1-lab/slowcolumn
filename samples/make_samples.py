@@ -69,8 +69,10 @@ class Sheet:
 # Which program saved the file last: lastEdited, rupBuild, calcId. On Windows rupBuild is 10,000 + the build: 30625 is build 20625 (version 2611, December 2026).
 NEW, OLD = ('7', '30625', '191029'), ('6', '14420', '162913')       # OLD is what the first Excel 2016 writes: it keeps no index for lookups
 
+SAVED = {False: '2026-12-31T08:00:00Z', True: '2026-12-31T09:00:00Z'}       # the repaired copy was saved an hour later: two versions of one file are put into this order
+
 class Book:
-    def __init__(s, lang): s.lang, s.rtl, s.sheets, s.strings, s.names, s.parts, s.links, s.caches, s.by, s.calc = lang, lang == 'ar', [], {}, [], {}, [], [], NEW, ''
+    def __init__(s, lang, after=False): s.after = after; s.lang, s.rtl, s.sheets, s.strings, s.names, s.parts, s.links, s.caches, s.by, s.calc = lang, lang == 'ar', [], {}, [], {}, [], [], NEW, ''
     def text(s, t): return s.strings.setdefault(t, len(s.strings))
     def sheet(s, name, widths=()): x = Sheet(s, name, widths); s.sheets.append(x); return x
     def part(s, name, kind, body): s.parts[name] = (kind, body)
@@ -92,12 +94,13 @@ class Book:
             files[n] = b
             if k: types[n] = k
         files['docProps/app.xml'] = HEAD + '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Excel</Application><AppVersion>16.0300</AppVersion></Properties>'; types['docProps/app.xml'] = CT + 'extended-properties+xml'
-        files['_rels/.rels'] = rels([('officeDocument', 'xl/workbook.xml'), ('extended-properties', 'docProps/app.xml')])
+        files['docProps/core.xml'] = HEAD + '<cp:coreProperties xmlns:cp="%smetadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dcterms:created xsi:type="dcterms:W3CDTF">%s</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">%s</dcterms:modified></cp:coreProperties>' % (PKG, SAVED[False], SAVED[s.after]); types['docProps/core.xml'] = 'application/vnd.openxmlformats-package.core-properties+xml'
+        files['_rels/.rels'] = rels([('officeDocument', 'xl/workbook.xml'), ('extended-properties', 'docProps/app.xml'), ('core-properties', 'docProps/core.xml')])
         files['[Content_Types].xml'] = HEAD + '<Types xmlns="%scontent-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>%s</Types>' % (PKG, ''.join('<Override PartName="/%s" ContentType="%s"/>' % x for x in sorted(types.items())))
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             for n in sorted(files, key=lambda n: (n != '[Content_Types].xml', n != '_rels/.rels', n)):
                 i = zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16; z.writestr(i, files[n])
-def rels(x): return HEAD + '<Relationships xmlns="%srelationships">%s</Relationships>' % (PKG, ''.join('<Relationship Id="rId%d" Type="%s/%s" Target="%s"%s/>' % (i, REL, k, escape(t), ' TargetMode="External"' if k in ('externalLinkPath', 'hyperlink') else '') for i, (k, t) in enumerate(x, 1)))
+def rels(x): return HEAD + '<Relationships xmlns="%srelationships">%s</Relationships>' % (PKG, ''.join('<Relationship Id="rId%d" Type="%s/%s" Target="%s"%s/>' % (i, PKG + 'relationships/metadata' if k == 'core-properties' else REL, k, escape(t), ' TargetMode="External"' if k in ('externalLinkPath', 'hyperlink') else '') for i, (k, t) in enumerate(x, 1)))
 
 # ------------------------------------------------------------------ words
 W = {
@@ -266,5 +269,5 @@ if __name__ == '__main__':
         for name, make in ALL:
             for lang in ('en', 'ar'):
                 if AFTER and name[:2] in ('10', '12'): continue
-                b = Book(lang); make(b, W[lang], random.Random(2026)); p = os.path.join(out, '%s.%s.xlsx' % (name, lang)); b.save(p); print('%8d bytes  %s%s' % (os.path.getsize(p), 'after/' if AFTER else '', os.path.basename(p)))
+                b = Book(lang, AFTER); make(b, W[lang], random.Random(2026)); p = os.path.join(out, '%s.%s.xlsx' % (name, lang)); b.save(p); print('%8d bytes  %s%s' % (os.path.getsize(p), 'after/' if AFTER else '', os.path.basename(p)))
     with open(os.path.join(folder, 'truth.json'), 'w') as f: json.dump(TRUTH, f, indent=1)

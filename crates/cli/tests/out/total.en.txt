@@ -1,0 +1,23 @@
+On a slow computer, the formulas may make you wait. The slowest is column C on
+the sheet “Orders”.
+Calculating the whole file takes less than 1 second, on an old computer
+perhaps up to 10 seconds. Change one number in column B, and Excel does almost
+all of this again.
+
+  Orders!C         ██████████████████████████ 100%  less than 1 second
+
+1. Every row adds up everything above it again
+   Orders!C2:C60001, Running total, about 100%, less than 1 second
+   The last row alone reads 60,000 cells. All rows together read 1.8 billion
+   cells.
+   Now            =SUM($B$2:B2)
+   Write instead  =SUM(OFFSET(C2,-1,0),B2)
+   Same result in this file. We looked: all 60,000 rows hold the same formula;
+   C1 holds no number, so the total begins with 0; the column is not part of
+   an Excel table. With decimal numbers the 15th digit can differ.
+   Later: After inserting a row, fill the formula into it too. Until then the
+   totals start again from zero there. OFFSET is repeated after every change.
+   Here that takes less than a third of a second, even on an old computer.
+
+These times are for the computer on which we measured. A slower computer needs
+longer, often several times as long. Trust the shares more than the seconds.

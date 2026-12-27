@@ -7,11 +7,17 @@
 #![forbid(unsafe_code)]
 extern crate alloc;
 
-use alloc::{vec, vec::Vec};
-use engine_core::answer::{Answer, Sure};
+use alloc::vec::Vec;
+use engine_core::answer::{Answer, Basis, Sure};
+use engine_core::book::Version;
 use engine_core::table::Tables;
 
+mod advice;
+mod first;
+mod rest;
 mod write;
+pub use advice::unknown;
+pub use rest::names_help;
 pub use write::write;
 #[cfg(any(test, feature = "words"))]
 pub mod words;
@@ -49,12 +55,18 @@ pub enum Value {
     Number(u64),
     /// `{"bytes":5600000}`
     Bytes(u64),
-    /// `{"text":"kind.grow"}`: another key of texts.csv
+    /// `{"text":"kind.grow"}`: another key of texts.csv. When that text has holes too, their values stand in the same line, under other names.
     Text(&'static str),
     /// `{"texts":["has.macros","has.queries"]}`
     Texts(Vec<&'static str>),
     /// `{"fixed":"* ? ~"}`: signs, and names of built-in functions
     Fixed(&'static str),
+    /// `{"fixed":"FILTER, XLOOKUP"}`: several names of built-in functions
+    Functions(Vec<&'static str>),
+    /// `{"sheets":[1,3]}`
+    Sheets(Vec<u16>),
+    /// `{"rows":[402,30001],"sheet":6}`: whole rows. Sheet, from, to.
+    Rows(u16, u32, u32),
     /// `{"formula":"1!C"}`: the page takes it from `columns[]`. The number is the place in `Answer::columns`.
     Formula(u32),
     /// `{"wait":true}`: the words follow `felt` and the time that the person has typed
@@ -97,9 +109,16 @@ pub enum Offer {
     /// Nothing, and the reason.
     None(Line),
 }
-pub struct Advice {
+/// What an advice speaks about.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum About {
     /// The place in `Answer::columns`.
-    pub column: usize,
+    Column(usize),
+    /// A what-if table stands in no column of formulas. The place in `Answer::beside`.
+    Beside(usize),
+}
+pub struct Advice {
+    pub about: About,
     pub kind: &'static str,
     pub title: Line,
     pub why: Vec<Line>,
@@ -125,7 +144,8 @@ pub struct Talk {
     pub own: Own,
     /// One pair for each of `Answer::columns`, in the same order: everything, after each change.
     pub marks: Vec<(Mark, Mark)>,
-    pub times: Line,
+    /// Where the times come from. `None`: nothing is calculated, so there are none.
+    pub times: Option<Line>,
     pub advice: Vec<Advice>,
     /// Name, bytes in the file, bytes when it is read, what to do about it.
     pub big: Vec<(Line, u64, u64, Option<Line>)>,
@@ -158,30 +178,42 @@ pub fn own(o: &Own, typed: Option<f64>) -> Typed {
     }
 }
 
-/// STAND-IN until package 2: one fixed line, so that the module, the program and the page link from the first day. Nobody may show it.
-pub fn talk(a: &Answer, _: &Tables, _: Option<&Answer>) -> Talk {
-    let most = engine_core::report::of_wall(a.total_wall, a).hi;
+/// The whole conversation about one file. `newer`: the same file, asked for a new program, when `needs_a_second_look` wanted it.
+pub fn talk(a: &Answer, t: &Tables, newer: Option<&Answer>) -> Talk {
+    let (view, said) = first::sentences(a, t, newer);
+    let marks = first::marks(a, said.not_the_reason);
     Talk {
-        view: View::Everything,
-        not_the_reason: false,
-        notes: Vec::new(),
-        first: Line::new("app.name"),
-        then: Vec::new(),
-        card: vec![Line::new("card.head.unknown")],
-        ask: Line::new("ask.start.unknown"),
-        own: Own { about: a.about_all(false), most: most.is_finite().then_some(most) },
-        marks: vec![(Mark::None, Mark::None); a.columns.len()],
-        times: Line::new("ans.calculated.estimate"),
-        advice: Vec::new(),
-        big: Vec::new(),
-        also: Vec::new(),
-        sheets: Vec::new(),
+        view,
+        not_the_reason: said.not_the_reason,
+        notes: first::notes(a),
+        own: first::own_time(a),
+        times: match a.basis() {
+            Basis::Measured => Some(Line::new("ans.calculated")),
+            Basis::Partly => Some(Line::new("ans.calculated.partly")),
+            Basis::Estimate => Some(Line::new("ans.calculated.estimate")),
+            Basis::Nothing => None,
+        },
+        advice: advice::all(a, t, view, &marks),
+        big: rest::big(a),
+        also: rest::also(a, t, said.first.key),
+        sheets: rest::sheets(a),
+        first: said.first,
+        then: said.then,
+        card: said.card,
+        ask: said.ask,
+        marks,
     }
 }
 
-/// STAND-IN until package 2. An old program has no index for searches, a new one has: then the file is asked a second time for the new one.
-pub fn needs_a_second_look(_: &Answer, _chosen: bool) -> bool {
-    false
+/// An old program has no index for searches, a new one has: then the file is asked a second time for the new one. `chosen`: the person has named a program.
+/// The exact border stands in the table of prices, and `talk` looks there. Here it is only about not asking twice for nothing.
+pub fn needs_a_second_look(a: &Answer, chosen: bool) -> bool {
+    let old = match a.program {
+        Version::Old => true,
+        Version::Build(n) => n < 13_000,
+        Version::NotKnown => false,
+    };
+    old && !chosen && first::searches_named(a)
 }
 
 #[cfg(test)]

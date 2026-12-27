@@ -22,7 +22,7 @@ def fits(x, s, at='$'):
         return '%s: %r is not %s' % (at, str(x)[:60], types)
     if 'minimum' in s and isinstance(x, (int, float)) and x < s['minimum']:
         return '%s: %r too small' % (at, x)
-    if 'pattern' in s and not re.search(s['pattern'], x):
+    if 'pattern' in s and isinstance(x, str) and not re.search(s['pattern'], x):
         return '%s: %r has another form' % (at, x)
     if isinstance(x, dict):
         for k in s.get('required', []):

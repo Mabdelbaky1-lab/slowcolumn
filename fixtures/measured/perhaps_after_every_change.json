@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 1201
  },
  "program": {
@@ -135,6 +136,7 @@
    "formula": {
     "cell": "B2",
     "text": "=SUMIF(Data!$A$2:$A$3001,A2,Data!$C$2)",
+    "key": "a164e6ef98888e7e",
     "below": [
      "=SUMIF(Data!$A$2:$A$3001,A3,Data!$C$2)",
      "=SUMIF(Data!$A$2:$A$3001,A4,Data!$C$2)"
@@ -216,6 +218,7 @@
    "formula": {
     "cell": "D1",
     "text": "=CELL(\"filename\",A1)",
+    "key": "7928e9109425131d",
     "below": []
    }
   }
@@ -305,6 +308,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -546,21 +550,30 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": false,
+  "not_the_reason": true,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.fine",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.fine.text",
+    "with": {}
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.fine",
+    "with": {}
+   },
+   {
+    "key": "card.fine",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start",
    "with": {}
   },
   "own": {
@@ -569,12 +582,76 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 2
+      }
+     }
+    },
+    "bytes": 45205,
+    "unpacked": 316026,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 14186,
+    "unpacked": 144473,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1368,
+    "unpacked": 3971
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.by",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 1200
+     },
+     "list": {
+      "sheets": [
+       1
+      ]
+     }
+    }
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

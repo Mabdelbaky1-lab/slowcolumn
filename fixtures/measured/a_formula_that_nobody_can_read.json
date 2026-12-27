@@ -8,6 +8,7 @@
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": null,
   "formulas": 4000
  },
  "program": {
@@ -143,6 +144,7 @@
    "formula": {
     "cell": "B1",
     "text": "=SUM($A$1:A1)",
+    "key": "afad7296632c30dc",
     "below": [
      "=SUM($A$1:A2)",
      "=SUM($A$1:A3)"
@@ -221,7 +223,8 @@
    "cells_known_only_when_calculating": false,
    "formula": {
     "cell": "C1",
-    "text": "=SUM(A1:A9 | FAST[1})"
+    "text": "=SUM(A1:A9 | FAST[1})",
+    "key": "8a54629364f655af"
    }
   }
  ],
@@ -262,6 +265,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -409,10 +413,25 @@
  "say": {
   "view": "everything",
   "not_the_reason": false,
-  "notes": [],
+  "notes": [
+   {
+    "key": "note.partly",
+    "with": {
+     "n": {
+      "count": "say.formulas",
+      "n": 2000
+     }
+    }
+   }
+  ],
   "first": {
-   "key": "app.name",
-   "with": {}
+   "key": "ans.unknown",
+   "with": {
+    "n": {
+     "count": "count.columns",
+     "n": 1
+    }
+   }
   },
   "then": [],
   "card": [
@@ -429,14 +448,54 @@
    "about": 0.0004495,
    "most": null
   },
-  "marks": [],
+  "marks": [
+   {
+    "column": "1!C",
+    "everything": "unknown",
+    "after_each_change": "unknown"
+   }
+  ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 39256,
+    "unpacked": 292497,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 1081,
+    "unpacked": 2140
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }

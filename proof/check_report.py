@@ -24,8 +24,9 @@ for title, make in {**illnesses.ALL, **blame.ALL}.items():
     path = os.path.join(folder, title + '.xlsx')
     open(path, 'wb').write(b) if isinstance(b, bytes) else b.save(path)
     for show in ('bare', 'names', 'formulas'):
-        r = json.loads(ask(path, '--json', '--show', show)[0])
-        e = fits(r, SCHEMA) or crossed(r)
+        # Also as it is after a measurement, on a small computer with two cores
+        r = json.loads(ask(path, '--json', '--show', show, *(['--cores', '2', '--prices', os.path.join(HERE, 'like-measured.tsv')] if show == 'names' else []))[0])
+        e = fits(r, SCHEMA) or crossed(r, about=True)
         n += 1
         if e:
             bad += 1
@@ -53,12 +54,12 @@ book = Book(s, Sheet(M('hiddensheet'), 'hidden').put('A', 1, M('secret')), names
             parts={'xl/externalLinks/externalLink1.xml': (link, OD + 'externalLink'),
                    'xl/externalLinks/_rels/externalLink1.xml.rels': '<Relationships xmlns="%s"><Relationship Id="rId1" Type="%sexternalLinkPath" Target="file:///\\\\%s\\%s\\%s.xlsx" TargetMode="External"/></Relationships>' % (PKG, OD, M('server'), M('folder'), M('filename')),
                    'xl/connections.xml': ('<connections xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><connection id="1" name="%s"><dbPr connection="%s"/></connection></connections>' % (M('connection'), M('password')), OD + 'connections'),
-                   'xl/media/%s.png' % M('picture'): b'x' * 5000, 'docProps/core.xml': '<x>%s</x>' % M('person'), 'docProps/custom.xml': '<x>%s</x>' % M('company')})
+                   'xl/media/%s.png' % M('picture'): b'x' * 5000, 'docProps/core.xml': '<x><creator>%s</creator><modified>%s</modified></x>' % (M('person'), M('time')), 'docProps/custom.xml': '<x>%s</x>' % M('company')})
 path = os.path.join(folder, M('file') + '.xlsx')
 book.save(path)
 raw = open(path, 'rb').read()
 allowed = {'bare': set(), 'names': {'sheetname', 'hiddensheet', 'heading', 'otherheading', 'third', 'Macro', 'Newer'}}
-allowed['formulas'] = allowed['names'] | {'constant', 'rangename', 'foreign', 'table', 'address', 'broken'}
+allowed['formulas'] = allowed['names'] | {'constant', 'rangename', 'foreign', 'table', 'address', 'broken', 'ruletext'}
 slow = os.path.join(folder, 'slow-computer.tsv')  # on a slow computer the small columns are a reason too, and then the engine writes a better formula
 open(slow, 'w').write(''.join('machine\t1000000\t3000000\t' + '\t'.join(l.split('\t')[3:]) if l.startswith('machine\t') else l for l in open(os.path.join(HERE, 'narrow-prices.tsv'), encoding='utf-8')))
 written = 0

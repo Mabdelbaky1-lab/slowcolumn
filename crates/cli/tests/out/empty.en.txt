@@ -1,0 +1,13 @@
+Most of this file is empty.
+Excel reads 5.6 MB when it opens, and 5.5 MB of that are coloured cells
+without content. All formulas together need less than 1 second.
+
+What to change
+   Press Ctrl+G, type Stock!402:30001 and press Enter. Right-click a selected
+   row number, choose Delete, and save. The Del key is not enough. A formula
+   that points to these rows becomes shorter or shows #REF!, so try it in a
+   copy of the file first.
+
+These times are for the computer on which we measured. A part of the work
+rests on an estimate, because we have not measured every function yet. Trust
+the shares more than the seconds.

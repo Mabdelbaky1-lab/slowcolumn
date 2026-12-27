@@ -89,13 +89,16 @@ ans.two,{wait}. Most of the time goes to column {col} on {sheet} and column {col
 ans.either,{wait}. The slowest is column {col} on {sheet} or column {col2} on {sheet2}.,{wait}. والأبطأ هو العمود {col} في ورقة {sheet} أو العمود {col2} في ورقة {sheet2}.,headline when the cheap and the dear price give different answers
 ans.either.same,{wait}. The slowest is column {col} or column {col2} on the sheet {sheet}.,{wait}. والأبطأ هو العمود {col} أو العمود {col2} في ورقة {sheet}.,answer: first sentence
 ans.several,{wait}. The slowest is one of the {n} marked columns.,{wait}. والأبطأ واحد من الأعمدة المعلَّمة في الصورة، وعددها {n}.,answer: first sentence
-ans.several.why,Their times are too close to say which one is the slowest on your computer.,أوقاتها متقاربة، فلا يمكن الجزم أيها الأبطأ على جهازك.,answer: first sentence
+ans.several.why,"Which of them is the slowest depends on your computer and your Excel, so we name them all.",أيها الأبطأ يعتمد على جهازك وإصدار إكسل لديك، لذلك نذكرها كلها.,answer: first sentence
 ans.unknown,Every formula whose time we can calculate is fast. But we cannot tell the time of {n}.,كل المعادلات التي نستطيع حساب وقتها سريعة. لكننا لا نستطيع معرفة وقت {n}.,answer: first sentence
 ans.old,"This file was saved with an old Excel, and there column {col} on the sheet {sheet} makes you wait. A new Excel needs almost no time for it.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار يجعلك العمود {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت له.,"answer, when only an old Excel is slow with this file (exact searches and SUMIFS that a new Excel remembers)"
 ans.old.block,"This file was saved with an old Excel, and there columns {col} on the sheet {sheet} make you wait. A new Excel needs almost no time for them.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار تجعلك الأعمدة {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت لها.,"answer, when only an old Excel is slow with this file (exact searches and SUMIFS that a new Excel remembers)"
 ans.old.block.pair,"This file was saved with an old Excel, and there columns {col} on the sheet {sheet} make you wait. A new Excel needs almost no time for them.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار يجعلك العمودان {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت لهما.,"like the key without .pair, for exactly two neighbouring columns. Arabic has a form of its own for two"
+ans.old.maybe,"This file was saved with an old Excel, and there column {col} on the sheet {sheet} may make you wait. A new Excel needs almost no time for it.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار قد يجعلك العمود {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت له.,"the same, when the engine says ""felt"": ""perhaps"" for the old Excel"
+ans.old.maybe.block,"This file was saved with an old Excel, and there columns {col} on the sheet {sheet} may make you wait. A new Excel needs almost no time for them.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار قد تجعلك الأعمدة {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت لها.,the same for a block
+ans.old.maybe.block.pair,"This file was saved with an old Excel, and there columns {col} on the sheet {sheet} may make you wait. A new Excel needs almost no time for them.",حُفظ هذا الملف بإصدار قديم من إكسل، وفي ذلك الإصدار قد يجعلك العمودان {col} في ورقة {sheet} تنتظر. أما الإصدار الجديد فلا يحتاج تقريبًا إلى أي وقت لهما.,the same for two columns
 ans.old.time,"Old Excel (2016, probably also 2019): {time}. Excel 2021, Excel 2024 and Microsoft 365: {new}.",إكسل القديم (2016، وربما 2019 أيضًا): {time}. أما إكسل 2021 وإكسل 2024 وMicrosoft 365: {new}.,"answer, when only an old Excel is slow with this file (exact searches and SUMIFS that a new Excel remembers)"
-ans.either.why,Their times are too close to say which one is slower on your computer.,وقتاهما متقاربان، فلا يمكن الجزم أيهما أبطأ على جهازك.,under the headline before
+ans.either.why,"Which of them is slower depends on your computer and your Excel, so we name both.",أيهما أبطأ يعتمد على جهازك وإصدار إكسل لديك، لذلك نذكر كليهما.,under the headline before
 ans.spread,"{wait}, but no single column is to blame. The work is spread over {n}.",{wait}، لكن لا يوجد عمود واحد هو السبب. العمل موزّع على {n}.,"answer, first sentence. No column has 10 percent. {n} is count.columns"
 ans.unsure,Column {col} on the sheet {sheet} makes you wait. There may be more: we cannot tell the time of {n}.,العمود {col} في ورقة {sheet} يجعلك تنتظر. وقد توجد أسباب أخرى: لا نستطيع معرفة وقت {n}.,"answer, first sentence. Some columns cannot be calculated. {n} is count.columns"
 ans.fine,This file is not the reason. All its formulas together need less than 1 second.,هذا الملف ليس السبب. كل معادلاته معًا تحتاج إلى أقل من ثانية.,"answer, first sentence. The whole file needs less than 1 second"
@@ -118,7 +121,9 @@ ans.time.all.block.pair,"Calculating the whole file takes {time}, almost all of 
 ans.time.spread,Calculating the whole file takes {time}.,يستغرق حساب الملف كله {time}.,"answer, second sentence, when no column is named"
 ans.time.maybe,"Calculating the whole file takes {time}, on an old computer perhaps up to {most}.",يستغرق حساب الملف كله {time}، وقد يصل على جهاز قديم إلى {most}.,"second sentence together with ans.wait.maybe. {most} is plain.*, seconds.most of the engine"
 ans.change,"Change one number in column {col}, and Excel repeats up to {time} of it.",إذا غيّرت رقمًا واحدًا في العمود {col}، يعيد إكسل جزءًا من الحساب قد يستغرق {time}.,second sentence under the headline. {col} is the typed column that starts the most work
+ans.change.sheet,"Change one number in column {col} on the sheet {sheet}, and Excel repeats up to {time} of it.",إذا غيّرت رقمًا واحدًا في العمود {col} في ورقة {sheet}، يعيد إكسل جزءًا من الحساب قد يستغرق {time}.,"ans.change, when the typed column stands on another sheet than the named one"
 ans.change.most,"Change one number in column {col}, and Excel does almost all of this again.",إذا غيّرت رقمًا واحدًا في العمود {col}، يعيد إكسل حساب كل ذلك تقريبًا.,the same when it is 90 percent or more
+ans.change.most.sheet,"Change one number in column {col} on the sheet {sheet}, and Excel does almost all of this again.",إذا غيّرت رقمًا واحدًا في العمود {col} في ورقة {sheet}، يعيد إكسل حساب كل ذلك تقريبًا.,"ans.change.most, when the typed column stands on another sheet than the named one"
 ans.calculated,"These times are for the computer on which we measured. A slower computer needs longer, often several times as long. Trust the shares more than the seconds.",هذه الأوقات محسوبة للجهاز الذي أجرينا عليه القياس. والجهاز الأبطأ يحتاج إلى وقت أطول، وقد يبلغ أضعاف ذلك. والنِّسب أدق من الثواني.,"answer, small, under the picture, as long as no own time stands in the field. prices.state is ""measured"""
 ans.calculated.mine,The shares are calculated from the file. The seconds follow from the time that you typed.,النسب محسوبة من الملف. أما الثواني فمأخوذة من الوقت الذي كتبته.,"the same place, while an own time stands in the field"
 ans.calculated.estimate,"These times are an estimate. They come from measurements that others have published, and yours may be very different. The order of the columns is more certain than the seconds.",هذه الأوقات تقديرية، ومصدرها قياسات نشرها آخرون، وقد تختلف كثيرًا على جهازك. وترتيب الأعمدة أوثق من الثواني.,"the same place, as long as the time per cell was not measured in the real Excel"
@@ -132,6 +137,7 @@ ans.spread.kind,Most of it is the same kind of work: {kind}. It stands in {n}.,�
 but.unknown,"But we cannot tell the time of {n}, and the reason could be there too.",لكننا لا نستطيع معرفة وقت {n}، وقد يكون السبب هناك أيضًا.,after the second sentence. Engine: but = columns_with_unknown_time. {n} is count.columns
 but.circles,"But some formulas wait for each other in a circle, and a file does not say how many rounds Excel needs.",لكن بعض المعادلات يعتمد بعضها على بعض في حلقة، ولا يذكر الملف كم دورة يحتاجها إكسل.,the same place. Engine: but = circles_with_rounds
 but.rules,"But the colour rules of a sheet work each time it is drawn, and they could take longer.",لكن قواعد التنسيق الشرطي تعمل كلما رُسمت الورقة، وقد تستغرق وقتًا أطول.,"the same place, view after each change. Engine: but = colour_rules"
+but.links,It also reads from files on the network or the internet: {n}. Opening it may have to wait for them.,ويقرأ هذا الملف أيضًا من ملفات على الشبكة أو الإنترنت، وعددها {n}. وقد يتأخر فتحه بسببها.,"after the second sentence, when such links are not the first sentence themselves. Then they do not stand under ""Also in this file"""
 ans.fine.text,"If you wait longer than that, the reason is most probably outside this file. Three short tests help you to find it.",إذا كنت تنتظر أكثر من ذلك، فالسبب على الأرجح خارج هذا الملف. وثلاثة اختبارات قصيرة تساعدك على معرفته.,"not your file, second sentence, only when nothing else is in the file whose time we cannot see (then ans.fine.but)"
 ans.none.text,"If you wait all the same, the reason is most probably outside this file. Three short tests help you to find it.",إذا كنت تنتظر رغم ذلك، فالسبب على الأرجح خارج هذا الملف. وثلاثة اختبارات قصيرة تساعدك على معرفته.,second sentence with ans.none
 ans.hardly,"The formulas are most probably not the reason. On the computer on which we measured, they need less than 1 second.",المعادلات ليست السبب على الأرجح. فهي تحتاج على الجهاز الذي أجرينا عليه القياس إلى أقل من ثانية.,"answer, first sentence. The engine says ""felt"": ""hardly"". No column is named and none is marked"
@@ -279,6 +285,7 @@ break.K17,"{cell} holds no number and no date, and the two formulas treat such a
 break.K19,"{cell} holds 0, TRUE or FALSE, and only the old formula finds empty cells with it",في الخلية {cell} القيمة 0 أو TRUE أو FALSE، والمعادلة القديمة وحدها تجد بها الخلايا الفارغة,K19
 break.K21,"{cell} holds another spelling of a search value, and we do not know whether both formulas take the two for the same word",في الخلية {cell} كتابة أخرى لإحدى قيم البحث، ولا نعرف هل تعتبرهما المعادلتان الكلمة نفسها,"K21: hamza, vowel signs, wide letters, é and e. No tick, it is only shown when it is broken"
 break.unseen,"the file holds no results for some of these cells, so we cannot look at them",لا يحتوي الملف على نتائج لبعض هذه الخلايا، فلا نستطيع التحقق منها,"any condition whose ""holds"" is null"
+break.some,a condition for the same result does not hold,شرط من شروط تطابق النتيجة غير متحقق,a broken condition for which the engine names no cell
 todo.later,Later,لاحقًا,label of the warning
 todo.sure,How sure?,ما درجة التأكد؟,label
 note.manual,This file is set to manual calculation. Its numbers may be old until you press F9.,هذا الملف مضبوط على الحساب اليدوي. قد تكون أرقامه قديمة إلى أن تضغط F9.,line above the headline of every answer when the file says so
@@ -313,6 +320,7 @@ rank.none,"We know no formula that is surely faster in every version of Excel an
 lookup.title,Every row searches the whole list,كل صف يبحث في القائمة كلها,"advice for exact searches, headline"
 lookup.why,"{rows}, each searches up to {n} until it finds its value.",{rows}، وكل صف منها يبحث في ما يصل إلى {n} حتى يجد قيمته.,why
 lookup.none,"The Excel that saved this file probably searches the list again in every row. Newer ones (Excel 2021, Excel 2024, Microsoft 365) remember it. A shorter list always helps: does it hold items that nobody needs any more?",إصدار إكسل الذي حفظ هذا الملف يبحث على الأرجح في القائمة من جديد في كل صف. أما الإصدارات الأحدث (إكسل 2021 وإكسل 2024 وMicrosoft 365) فتتذكرها. والقائمة الأقصر تفيد دائمًا: هل فيها أصناف لم يعد يحتاجها أحد؟,"advice: search, only for files that an Excel without the index saved last"
+lookup.none.unknown,"An old Excel (2016, probably also 2019) searches the list again in every row. A new one (Excel 2021, Excel 2024, Microsoft 365) remembers it. A shorter list always helps: does it hold items that nobody needs any more?",إكسل القديم (2016، وربما 2019 أيضًا) يبحث في القائمة من جديد في كل صف. أما الجديد (إكسل 2021 وإكسل 2024 وMicrosoft 365) فيتذكرها. والقائمة الأقصر تفيد دائمًا: هل فيها أصناف لم يعد يحتاجها أحد؟,"the same, when the file does not say which Excel saved it, or when the person has chosen one"
 product.title,Every cell goes through the whole list,كل خلية تمر على القائمة كلها,SUMPRODUCT with conditions: headline of the advice
 product.why,"{n} hold this formula, and each reads {total}.",هذه المعادلة موجودة في {n}، وكل خلية منها تقرأ {total}.,SUMPRODUCT: reason
 product.how,SUMIFS gives the same sum and is made for this. Excel calculates it much faster.,تعطي الدالة SUMIFS المجموع نفسه، وهي مصممة لهذا الغرض، ويحسبها إكسل أسرع بكثير.,SUMPRODUCT: what is better
@@ -329,6 +337,7 @@ product.check.errors,no key and no amount is an error,لا يوجد خطأ بي�
 product.how.count,COUNTIFS counts the same rows and is made for this. Excel calculates it much faster.,تعدّ الدالة COUNTIFS الصفوف نفسها، وهي مصممة لهذا الغرض، ويحسبها إكسل أسرع بكثير.,engine: conditional_count
 product.later,"If text or an error gets into the amounts later, SUMPRODUCT shows an error. SUMIFS leaves it out without a word.",إذا دخل نص أو خطأ بين المبالغ لاحقًا، تُظهر SUMPRODUCT خطأً، أما SUMIFS فتتجاهله دون تنبيه.,SUMPRODUCT: warning
 product.later.error,"If an error gets into the amounts later, SUMPRODUCT shows it. SUMIFS leaves it out without a word.",إذا دخل خطأ بين المبالغ لاحقًا، تُظهره SUMPRODUCT، أما SUMIFS فتتجاهله دون تنبيه.,"advice for one kind of formula. .error: when the amounts stand behind a comma in SUMPRODUCT, text is left out by both formulas. .compare: only for conditions with <"
+product.later.count,"If an error gets into the list later, SUMPRODUCT shows it. COUNTIFS leaves it out without a word.",إذا دخل خطأ في القائمة لاحقًا، تُظهره SUMPRODUCT، أما COUNTIFS فتتجاهله دون تنبيه.,"engine: conditional_count, where there are no amounts"
 product.later.compare,"A row without a date or number counts in the old formula, and not at all in the new one.",والصف الذي بلا تاريخ أو رقم يُحسب في المعادلة القديمة، ولا يُحسب في الجديدة.,"advice for one kind of formula. .error: when the amounts stand behind a comma in SUMPRODUCT, text is left out by both formulas. .compare: only for conditions with <"
 draw.now,Now: the first 12 rows read {n} cells,الآن: أول 12 صفًا تقرأ {n} خلية,under the small drawing
 draw.then,Then: {n} cells,بعد التعديل: {n} خلية,under the small drawing
@@ -344,6 +353,7 @@ size.same.file,The same file inside this file is stored {n},الملف نفسه 
 size.same.do,Do you need all of them? Delete the others.,هل تحتاجها كلها؟ احذف الزائد منها.,what to do
 size.empty,Empty cells with colours or borders on {sheet},خلايا فارغة لها ألوان أو حدود في ورقة {sheet},line of the list
 size.empty.do,"Press Ctrl+G, type {rows} and press Enter. Right-click a selected row number, choose Delete, and save. These cells hold nothing: we looked.",اضغط Ctrl+G واكتب {rows} ثم اضغط Enter. انقر رقم أحد الصفوف المحددة بالزر الأيمن واختر «حذف»، ثم احفظ. هذه الخلايا لا تحتوي على شيء، وقد تحققنا من ذلك.,what to do
+size.empty.do.all,"Press Ctrl+G, type {rows} and press Enter. Right-click a selected row number, choose Delete, and save. The Del key is not enough. A formula that points to these rows becomes shorter or shows {error}, so try it in a copy of the file first.",اضغط Ctrl+G واكتب {rows} ثم اضغط Enter. انقر رقم أحد الصفوف المحددة بالزر الأيمن واختر «حذف»، ثم احفظ. المفتاح Del لا يكفي. والمعادلة التي تشير إلى هذه الصفوف تصبح أقصر أو تُظهر {error}، لذلك جرّب ذلك أولًا في نسخة من الملف.,"size.empty.do, .key and .points in one text, for the table ""What makes the file big"""
 size.above,"See above, under “What to change”.",انظر أعلاه تحت «التعديلات المقترحة».,"what to do, when the same advice stands above already"
 size.empty.title,Delete the coloured empty rows,احذف الصفوف الفارغة الملوّنة,the advice on the answer page for a file that is only big
 size.empty.for,"{sheet}: {n}, {part}",{sheet}: {n}، {part},the advice on the answer page for a file that is only big
@@ -360,6 +370,7 @@ size.pivot.same,"After “Refresh” both tables show the numbers of today, not 
 size.data,Your data on {sheet},بياناتك في ورقة {sheet},line of the list
 size.data.do,This is what the file is for. Leave it.,هذه هي البيانات التي أُنشئ الملف من أجلها. اتركها كما هي.,what to do
 size.pivot,"The same pivot table data, stored twice",بيانات الجدول المحوري نفسها، مخزنة مرتين,line of the list
+size.pivot.data,Data kept for pivot tables,بيانات محفوظة للجداول المحورية,"row in ""What makes the file big"". Engine: pivot_data, when it is not stored twice"
 size.pivot.do,Build the second pivot table as a copy of the first one. Then both share the data.,أنشئ الجدول المحوري الثاني بنسخ الأول، فيشتركان في البيانات نفسها.,what to do
 size.rest,Everything else,كل ما عدا ذلك,line of the list
 size.texts,All texts of the file,كل نصوص الملف,"row in ""What makes the file big"""
@@ -407,13 +418,15 @@ also.links.quick,"Quick help: open the other files first, then this one.",حل �
 also.links.far,On the network or the internet: {n}. Opening may have to wait for them.,منها على الشبكة أو الإنترنت: {n}. وقد يتأخر فتح الملف بسببها.,"row in the closed part ""Also in this file"""
 also.circles,This file allows circular references,يسمح هذا الملف بالمراجع الدائرية,"row in the closed part ""Also in this file"""
 also.circles.do,So Excel does not warn you when a formula reads itself by mistake. The setting: File > Options > Formulas > Enable iterative calculation.,لذلك لا ينبهك إكسل إذا قرأت معادلة نفسها بالخطأ. الإعداد: «ملف» ثم «خيارات» ثم «الصيغ» ثم «تمكين الحساب التكراري».,"row in the closed part ""Also in this file"""
-also.lists,"Drop-down lists on {sheet}: {n}, most of them copies",قوائم منسدلة في ورقة {sheet}: {n}، ومعظمها نسخ مكررة,"row in the closed part ""Also in this file"""
-also.lists.do,One list for the whole column is enough. How much time the copies cost is not known.,تكفي قائمة واحدة للعمود كله. ولا يُعرف كم تستغرق النسخ من وقت.,"row in the closed part ""Also in this file"""
+also.lists,Drop-down lists on {sheet}: {n},قوائم منسدلة في ورقة {sheet}: {n},"row in the closed part ""Also in this file"""
+also.lists.do,One list for a whole column is enough. How much time so many of them cost is not known.,تكفي قائمة واحدة للعمود كله. ولا يُعرف كم يستغرق هذا العدد من وقت.,"row in the closed part ""Also in this file"""
 also.view,{sheet} is shown as pages,تُعرض ورقة {sheet} كصفحات,"row in the closed part ""Also in this file"""
 also.charts,A chart on {sheet} with many points: {n},مخطط في ورقة {sheet} فيه نقاط كثيرة: {n},"row in the closed part ""Also in this file"""
 also.charts.do,Excel draws every point. How long that takes is not known.,يرسم إكسل كل نقطة. ولا يُعرف كم يستغرق ذلك.,"row in the closed part ""Also in this file"""
 also.styles,Cell styles: {n},أنماط الخلايا: {n},"row in the closed part ""Also in this file"""
 also.styles.do,"They come along when sheets are copied from file to file. To remove them one by one: Home > Cell Styles, right-click a style, then Delete.",تنتقل مع الأوراق عند نسخها من ملف إلى آخر. لحذفها واحدًا واحدًا: «الصفحة الرئيسية» ثم «أنماط الخلايا»، ثم انقر نمطًا بالزر الأيمن واختر «حذف».,"row in the closed part ""Also in this file"""
+also.formats,Different formats of cells: {n},تنسيقات الخلايا المختلفة: {n},"row in the closed part ""Also in this file"". Engine: many_styles, when only the formats are many"
+also.formats.do,"They come from many small differences in colours, borders and fonts. How much time they cost is not known.",تنشأ من فروق صغيرة كثيرة في الألوان والحدود والخطوط. ولا يُعرف كم تستغرق من وقت.,"row in the closed part ""Also in this file"""
 also.comments,Comments: {n},التعليقات: {n},"row in the closed part ""Also in this file"""
 also.comments.do,With each comment comes a small drawing. Delete those that nobody needs any more.,مع كل تعليق رسم صغير. احذف ما لم يعد يحتاجه أحد.,"row in the closed part ""Also in this file"""
 also.hyperlinks,Hyperlinks on {sheet}: {n},ارتباطات تشعبية في ورقة {sheet}: {n},"row in the closed part ""Also in this file"""
@@ -428,6 +441,8 @@ also.unsorted,"{sheet}, column {col}: searches in a list that is not sorted",{sh
 also.unsorted.do,This kind of search needs a sorted list. The results can be wrong. Is it on purpose?,هذا النوع من البحث يحتاج إلى قائمة مرتبة، وقد تكون النتائج خاطئة. هل هذا مقصود؟,"row in the closed part ""Also in this file"""
 also.full,Everything is calculated each time this file is opened,يُحسب كل شيء كلما فُتح هذا الملف,"row in the closed part ""Also in this file"""
 also.full.do,The program that made the file asked for it. Save it once in Excel and drop it here again. Then you see whether that is gone.,طلب ذلك البرنامج الذي أنشأ الملف. احفظه مرة واحدة في إكسل واسحبه إلى هنا من جديد، لترى هل زال ذلك.,"row in the closed part ""Also in this file"""
+also.refresh,The file fetches new data each time it is opened,يجلب الملف بيانات جديدة كلما فُتح,"row in the closed part ""Also in this file"". Engine: asks_for_new_data_when_it_opens"
+also.refresh.do,How long that takes depends on the place from which the data come. You find these connections under Data > Queries & Connections.,تتوقف المدة على المكان الذي تأتي منه البيانات. تجد هذه الاتصالات في «بيانات» ثم «الاستعلامات والاتصالات».,"row in the closed part ""Also in this file"""
 also.every,Excel calculates the whole file after every change,يحسب إكسل الملف كله بعد كل تغيير,"row in the closed part ""Also in this file"""
 also.every.do,"A setting in the file demands it. To change it, press Alt+F11, then Ctrl+G, paste this line and press Enter: {rule}. Then save the file.",يفرض ذلك إعداد داخل الملف. لتغييره اضغط Alt+F11 ثم Ctrl+G، والصق هذا السطر واضغط Enter: {rule}. ثم احفظ الملف.,"row in the closed part ""Also in this file"""
 also.onecore,This file uses only one processor core,يستخدم هذا الملف نواة واحدة فقط من المعالج,"row in the closed part ""Also in this file"""
@@ -445,15 +460,17 @@ heavy.rules.for,"{sheet}: {n}, only {m} of them different",{sheet}: {n}، منه
 heavy.rules.why,"Each time rows are copied, Excel copies their colour rules (conditional formatting) too. It goes through all of them when it draws the sheet.",كلما نُسخت صفوف، نسخ إكسل قواعدها معها. وهو يمر عليها كلها عندما يرسم الورقة.,why
 heavy.rules.test,"Go to an empty sheet and press F9. Is it fast there, and slow here? Then it is the rules.",انتقل إلى ورقة فارغة واضغط F9. سريع هناك وبطيء هنا؟ إذن السبب هو القواعد.,test
 heavy.rules.keep,"Only these rules are different, {m} in all:",هذه هي القواعد المختلفة، وعددها {m}:,above the short table of rules
-heavy.rules.do.1,Choose Home > Conditional Formatting > Clear Rules > Clear Rules from Entire Sheet.,اختر «الصفحة الرئيسية» ثم «التنسيق الشرطي» ثم «مسح القواعد» ثم «من الورقة بأكملها».,step 1
+heavy.rules.do.1,Write down the colours of the rules first (Home > Conditional Formatting > Manage Rules). Then choose Home > Conditional Formatting > Clear Rules > Clear Rules from Entire Sheet.,اكتب أولًا ألوان القواعد لديك («الصفحة الرئيسية» ثم «التنسيق الشرطي» ثم «إدارة القواعد»). ثم اختر «الصفحة الرئيسية» ثم «التنسيق الشرطي» ثم «مسح القواعد» ثم «من الورقة بأكملها».,"step 1. We do not show the colours yet, so they have to be noted before the rules are cleared"
 heavy.rules.do.2,"Make each of the rules above once, for {range}.",أنشئ كل قاعدة من القواعد أعلاه مرة واحدة للنطاق {range}.,step 2
+heavy.rules.do.each,"Then make each different rule once, for the cells that it belongs to.",ثم أنشئ كل قاعدة مختلفة مرة واحدة للخلايا التي تخصّها.,"step 2, when the rules have different areas, or one that is scattered. Also in the command line"
 heavy.rules.same,The numbers stay as they are. The colours stay the same because all copies are equal. We looked.,تبقى الأرقام كما هي. وتبقى الألوان نفسها لأن كل النسخ متطابقة، وقد تحققنا من ذلك.,same result
 heavy.rules.sure,The copies are certain. The time is not known.,النسخ مؤكدة. أما الوقت فغير معروف.,how sure
 heavy.test,Test it,جرّب بنفسك,name of a row in an advice
 heavy.change,What to do,ما العمل؟,name of a row in an advice
 heavy.draw.now,Now: a rule for every row,الآن: قاعدة لكل صف,under the small drawing
 heavy.draw.then,Then: one rule for all rows,بعد التعديل: قاعدة واحدة لكل الصفوف,under the small drawing
-heavy.drawings,"{n} drawings, {m} of them invisible",{n} من الرسوم، منها {m} غير مرئية,"the same page, for invisible drawings"
+heavy.drawings,"{a} drawings, {m} of them invisible",{a} من الرسوم، منها {m} غير مرئية,"goes into {n} of ans.heavy.file and card.heavy.file. Its own holes are {a} and {m}, so that they never have the name of the hole in which it stands"
+heavy.drawings.seen,{a} drawings,رسوم عددها {a},"the same, when none of them is invisible"
 heavy.drawings.do,Home > Find & Select > Selection Pane shows them all. Look first: charts and buttons are in the same list. Then delete the invisible ones.,«الصفحة الرئيسية» ثم «بحث وتحديد» ثم «جزء التحديد» يعرضها كلها. انظر إليها أولًا، فالمخططات والأزرار في القائمة نفسها، ثم احذف غير المرئي منها.,"the same page, for invisible drawings"
 heavy.drawings.why,They are empty text boxes and usually come with pages that somebody copied from the web.,هي مربعات نص فارغة، وتأتي عادةً مع صفحات نُسخت من الإنترنت.,"for invisible drawings. .new and .same only when no other sheet reads this sheet and it holds no chart, no button and no picture"
 heavy.drawings.new,"With thousands of them this way is quicker: make a new sheet, copy the cells, and choose Paste Special > Formulas and Number Formats. Then delete the old sheet.",وإذا كانت بالآلاف فهذه الطريقة أسرع: أنشئ ورقة جديدة، وانسخ الخلايا، ثم الصق من «لصق خاص» الصيغ مع تنسيقات الأرقام فقط. وبعدها احذف الورقة القديمة.,"version 1.1: the engine has to know first on which sheet the drawings are, and whether a chart, a button or a picture is among them"
@@ -539,7 +556,7 @@ no.damaged.how,"In Excel: File > Open, choose the file, click the small arrow ne
 no.kind.head,This kind of file is not supported,لا نستطيع قراءة هذا النوع من الملفات,"mistake, headline"
 no.kind.old,"{file} is in an older or a special format. Open it in Excel, choose File > Save As > Excel Workbook (.xlsx), and open the new file here.",الملف {file} بتنسيق قديم أو خاص. افتحه في إكسل، واختر «ملف» ثم «حفظ باسم» ثم «مصنف Excel» بصيغة xlsx، وافتح الملف الجديد هنا.,"wrong kind: .xls, .xlsb and others that Excel can open"
 no.kind.csv,{file} holds only values and no formulas. So there is nothing in it that Excel would have to calculate.,الملف {file} يحتوي على قيم فقط دون معادلات، فلا يوجد فيه ما يحسبه إكسل.,"mistake: .csv, .txt"
-no.kind.other,{file} is not a workbook. This page reads .xlsx and .xlsm.,الملف {file} ليس مصنفًا. تقرأ هذه الصفحة ملفات xlsx وxlsm.,mistake: everything else
+no.kind.other,{file} is not a workbook. We read .xlsx and .xlsm.,{file} ليس مصنف إكسل. نحن نقرأ .xlsx و.xlsm.,mistake: everything else
 no.large.head,This file is too large for a browser,هذا الملف أكبر مما يستطيع المتصفح قراءته,"mistake, headline"
 no.large.text,{size}: a browser gives one page only a part of the memory. The same program outside the browser may use much more.,حجمه {size}، والمتصفح يعطي الصفحة الواحدة جزءًا من الذاكرة فقط. أما البرنامج نفسه خارج المتصفح فيستطيع استخدام ذاكرة أكبر بكثير.,mistake
 no.large.get,Get the program,تنزيل البرنامج,"button, leads to the download on GitHub"
@@ -651,10 +668,13 @@ again.new.where,Where,المكان,head of the table
 again.next,The slowest column is now {col} on the sheet {sheet}. You can stop here if the time is fine for you.,أبطأ عمود الآن هو {col} في ورقة {sheet}. ويمكنك التوقف هنا إذا كان هذا الوقت يناسبك.,"the same file again, under the headline above the advice"
 again.left,What is left,ما بقي,"the same file again, headline above the advice"
 again.saved,{time} less,{time} أقل,"the same file again, inside the empty space"
+again.text.nothing,"We found no difference in the formulas, the rules or the settings.",لم نجد فرقًا في المعادلات ولا في القواعد ولا في الإعدادات.,"two versions of one file: the times are the same, and the table below is empty"
+again.head.fast,The formulas are fast in both versions.,المعادلات سريعة في النسختين.,"two versions of one file: headline when both are fast, but something else has changed"
+again.text.fast,Here is what else is different in the file.,وهذا ما اختلف في الملف غير ذلك.,"the sentence below it, above the table"
 boss.open,One page for my manager,صفحة واحدة لمديري,button beside Share this answer
 boss.head,We wait {time} for this workbook. It could be {after}.,ننتظر هذا الملف {time}، ويمكن أن يصبح الانتظار {after}.,"one page, headline"
 boss.often,How often a day?,كم مرة في اليوم؟,"one page, field that is not printed"
-boss.day,"{times} a day, that is {less} less waiting for each person every day.",إذا تكرر ذلك {times} في اليوم، يقل انتظار كل شخص {less} كل يوم.,"one page. {times} is count.times, {less} is a time"
+boss.day,"{times} a day, that is {less} less waiting for each person every day.",إذا تكرر ذلك {times} في اليوم، يوفّر كل شخص {less} من الانتظار كل يوم.,"one page. {times} is count.times, {less} is a time"
 boss.now,Today: {time},الآن: {time},"one page, above the first picture"
 boss.after,After the change: {time},بعد التعديل: {time},"one page, above the second picture"
 count.times.one,Once,مرة واحدة,
@@ -700,6 +720,7 @@ unknown.web,asks the internet or another program,يطلب بيانات من ال
 unknown.pivot,reads from a pivot table,يقرأ من جدول محوري,columns whose time is not in the file
 unknown.python,runs Python,يشغّل Python,columns whose time is not in the file
 unknown.place,reads cells that are only known while Excel calculates,يقرأ خلايا لا تُعرف إلا أثناء الحساب في إكسل,columns whose time is not in the file. Engine: cells_known_only_when_calculating
+unknown.read,holds a formula that we cannot read,فيه معادلة لا نستطيع قراءتها,columns whose time is not in the file. Engine: formulas_not_understood
 unknown.head,Columns whose time we do not know,أعمدة لا نعرف وقتها,"answer, headline above the list of these columns"
 unknown.text,A function from an add-in or a macro can take a moment or a minute. The file does not say which.,قد تستغرق دالة من وظيفة إضافية أو من ماكرو لحظة أو دقيقة، والملف لا يبيّن ذلك.,answer
 unknown.test,"Test it: make a copy of the file, delete this column in the copy, and press Ctrl+Alt+F9. Is it fast now? Then this column was the reason.",جرّب ذلك: أنشئ نسخة من الملف، واحذف هذا العمود في النسخة، ثم اضغط Ctrl+Alt+F9. أصبح سريعًا؟ إذن هذا العمود هو السبب.,answer
@@ -713,7 +734,7 @@ count.how,"MATCH finds the first row with this value. If that is this row, the v
 count.check.words,no value begins with {first},لا توجد قيمة تبدأ بـ {first},advice for one kind of formula
 count.check.kinds,"no value is an error, or a text that looks like a number or a date",لا توجد قيمة خاطئة، ولا نص يشبه رقمًا أو تاريخًا,advice for one kind of formula
 count.check.empty,no cell in this list is empty,لا توجد خلية فارغة في هذه القائمة,"version 1.1, with the formula for ""is it the first one"". An empty search cell: COUNTIF gives 0, MATCH gives #N/A (to be confirmed in the real Excel)"
-count.none,The list is not sorted by this column. For such a list we know no formula that is surely faster and surely gives the same result.,القائمة غير مرتبة حسب هذا العمود. ولمثل هذه القائمة لا نعرف معادلة أسرع بالتأكيد وتعطي النتيجة نفسها بالتأكيد.,advice for one kind of formula
+count.none,For a list that is not sorted by this column we know no formula that is surely faster and surely gives the same result.,إذا كانت القائمة غير مرتبة حسب هذا العمود، فلا نعرف معادلة أسرع بالتأكيد وتعطي النتيجة نفسها بالتأكيد.,advice for one kind of formula
 helper.title,The same search again in every column,البحث نفسه يتكرر في كل عمود,advice for one kind of formula
 helper.why,Excel looks for the same value in the same list in {n}.,يبحث إكسل عن القيمة نفسها في القائمة نفسها في {n}.,advice for one kind of formula
 helper.how,One helper column searches once. The other columns only fetch the value from the row that it found.,عمود مساعد واحد يبحث مرة واحدة، وبقية الأعمدة تجلب القيمة من الصف الذي وجده.,advice for one kind of formula
@@ -723,12 +744,15 @@ helper.check.exact,"all of them search for exactly this value, and both ways tak
 helper.later,"If somebody inserts a column into the list, the new formulas still fetch the right one. The old ones would not.",إذا أضاف أحد عمودًا في القائمة، تبقى المعادلات الجديدة تجلب العمود الصحيح، بخلاف القديمة.,advice for one kind of formula
 once.title,Every row calculates the same number again,كل صف يحسب الرقم نفسه من جديد,advice for one kind of formula
 once.why,"{part} has the same result in every row, but Excel calculates it {n}.",للجزء {part} النتيجة نفسها في كل صف، ومع ذلك يحسبه إكسل {n}.,advice for one kind of formula
+once.why.name,"The part with {name} has the same result in every row, but Excel calculates it {n}.",للجزء الذي فيه {name} النتيجة نفسها في كل صف، ومع ذلك يحسبه إكسل {n}.,"version 1: the engine names the function, not the part"
 once.how,"Calculate it once, in a cell of its own. All rows then read only this cell.",احسبه مرة واحدة في خلية خاصة به، فتقرأ كل الصفوف هذه الخلية فقط.,advice for one kind of formula
 once.check.same,this part reads the same cells in every row,يقرأ هذا الجزء الخلايا نفسها في كل صف,advice for one kind of formula
 once.check.free,cell {cell} is free,الخلية {cell} فارغة,advice for one kind of formula
 totals.title,Every row adds up the whole list,كل صف يجمع القائمة كلها,advice for one kind of formula
 totals.why,"{rows}, each goes through {n}. But there are only {m} different totals.",{rows}، وكل صف منها يمر على {n}. لكن عدد المجاميع المختلفة {m} فقط.,advice for one kind of formula
+totals.why.rows,"{rows}, each goes through {n}.",{rows}، وكل صف منها يمر على {n}.,version 1: the engine does not count how many totals are different
 totals.helps,Calculate each total only once: on a small extra sheet with every name one time. The long list then fetches the total from there. New names must be added to the small sheet by hand.,احسب كل مجموع مرة واحدة فقط: في ورقة إضافية صغيرة يظهر فيها كل اسم مرة واحدة، ثم تجلب القائمة الطويلة المجموع منها. ويجب إضافة الأسماء الجديدة إلى الورقة الصغيرة يدويًا.,advice for one kind of formula
+totals.helps.if,Do the same names come back in many rows? Then calculate each total only once: on a small extra sheet with every name one time. The long list then fetches the total from there. New names must be added to the small sheet by hand.,هل تتكرر الأسماء نفسها في صفوف كثيرة؟ إذن احسب كل مجموع مرة واحدة فقط: في ورقة إضافية صغيرة يظهر فيها كل اسم مرة واحدة، ثم تجلب القائمة الطويلة المجموع منها. ويجب إضافة الأسماء الجديدة إلى الورقة الصغيرة يدويًا.,version 1: the same help with its condition
 whole.title,The formula goes through whole columns,تمر المعادلة على أعمدة كاملة,advice for one kind of formula
 whole.why,"{name} reads all {all} rows, also the empty ones. This file uses only {n} of them.",تقرأ الدالة {name} كل الصفوف، وعددها {all}، حتى الفارغ منها. وهذا الملف لا يستخدم منها إلا {n}.,advice for one kind of formula
 whole.how,The new formula reads only the rows that are used.,تقرأ المعادلة الجديدة الصفوف المستخدمة فقط.,advice for one kind of formula
@@ -747,6 +771,7 @@ datatable.title,The whole calculation runs once for each cell here,الحساب 
 datatable.why,"This is a data table (What-If Analysis) with {n}. For each cell Excel calculates everything behind it again ({m}), one after the other.",هذا جدول بيانات (تحليل ماذا لو) فيه {n}. ولكل خلية يعيد إكسل حساب كل ما تعتمد عليه ({m})، واحدة بعد الأخرى.,advice for one kind of formula
 datatable.work,That makes {n} calculations each time.,أي {n} عملية حساب في كل مرة.,advice for one kind of formula
 datatable.helps,"Choose Formulas > Calculation Options > Automatic Except for Data Tables (newer versions call it “Partial”). The table then waits until you press F9, and shows its old numbers until then.",اختر «الصيغ» ثم «خيارات الحساب» ثم «تلقائي باستثناء جداول البيانات» (واسمه في الإصدارات الأحدث «جزئي»). عندها ينتظر الجدول حتى تضغط F9، ويعرض أرقامه القديمة إلى ذلك الحين.,advice for one kind of formula
+datatable.waits,This table already waits until you press F9. A smaller table helps: each of its cells costs one whole calculation.,هذا الجدول ينتظر أصلًا حتى تضغط F9. والجدول الأصغر يفيد، لأن كل خلية فيه تكلّف حسابًا كاملًا.,"instead of datatable.helps, when the file does not calculate such tables by itself"
 circle.title,These cells wait for each other in a circle,هذه الخلايا يعتمد بعضها على بعض في حلقة,advice for one kind of formula
 circle.why,"Excel goes round this circle up to {n} times at every calculation, with one processor core only.",يدور إكسل في هذه الحلقة عددًا من المرات يصل إلى {n} في كل عملية حساب، وبنواة واحدة فقط من المعالج.,advice for one kind of formula
 circle.helps,"Is the circle on purpose? If not, remove it. Excel does not warn you, because this file allows circular references: File > Options > Formulas > Enable iterative calculation.",هل هذه الحلقة مقصودة؟ إن لم تكن كذلك، فأزلها. لا ينبهك إكسل إليها لأن هذا الملف يسمح بالمراجع الدائرية: «ملف» ثم «خيارات» ثم «الصيغ» ثم «تمكين الحساب التكراري».,advice for one kind of formula
@@ -757,6 +782,7 @@ twice.check.na,"both formulas catch only the error {error}, and all other errors
 twice.check.error,both formulas catch every error,كلتا المعادلتين تلتقط كل الأخطاء,advice for one kind of formula
 twice.check.empty,no result comes from an empty cell,لا توجد نتيجة تأتي من خلية فارغة,"NOT in version 1: the engine does not look at this. If the proof workbooks (lines 57, 72, 73) show a difference, the engine first needs a condition for it"
 name.title,The name {name} hides a long calculation,الاسم {name} يخفي وراءه حسابًا طويلًا,advice for one kind of formula
+name.title.some,A name in this formula hides a long calculation,اسم في هذه المعادلة يخفي وراءه حسابًا طويلًا,"version 1: say holds no word of the file, so the name itself stands only in the formula"
 name.why,"{n} use this name, and Excel calculates it again for each of them.",تستخدم هذا الاسم {n}، ويحسبه إكسل من جديد لكل واحدة منها.,advice for one kind of formula
 name.now,The name refers to,يشير الاسم إلى,advice for one kind of formula
 name.how,This way the name finds the end of the list without {old}. Excel then no longer calculates it after every change.,بهذه الطريقة يجد الاسم نهاية القائمة دون {old}. وعندها لا يعيد إكسل حسابه بعد كل تغيير.,advice for one kind of formula
@@ -765,6 +791,7 @@ name.where,"Choose Formulas > Name Manager and the name, and paste this into the
 name.check.full,the list is not empty,القائمة ليست فارغة,advice for one kind of formula
 filter.title,Every row makes the same list again,كل صف ينشئ القائمة نفسها من جديد,advice for one kind of formula
 filter.helps,"Let one cell make the list once, and let all rows read from there. {ref} means the whole list that begins in cell {cell}.",اجعل خلية واحدة تنشئ القائمة مرة واحدة، ودع كل الصفوف تقرأ منها. {ref} تعني القائمة كلها التي تبدأ من الخلية {cell}.,advice for one kind of formula
+filter.helps.plain,"Let one cell make the list once, and let all rows read from there.",اجعل خلية واحدة تنشئ القائمة مرة واحدة، ودع كل الصفوف تقرأ منها.,version 1: the engine does not name a free cell
 solve.title,Excel finds these results by trying,يصل إكسل إلى هذه النتائج بالتجريب,advice for one kind of formula
 solve.why,{name} tries one value after the other until the result fits.,تجرّب الدالة {name} قيمة بعد أخرى حتى تصل إلى النتيجة.,advice for one kind of formula
 solve.none,"This cannot be calculated directly, so there is no faster formula. When the numbers are final, you can copy them and paste them as values.",لا يمكن حساب ذلك مباشرة، لذلك لا توجد معادلة أسرع. وعندما تصبح الأرقام نهائية، يمكنك نسخها ولصقها كقيم.,advice for one kind of formula
@@ -781,6 +808,7 @@ ans.again.block.pair,{each}. Excel calculates columns {col} on the sheet {sheet}
 ans.again.table,{each}. Excel calculates the data table on the sheet {sheet} again each time.,{each}. ففي كل مرة يعيد إكسل حساب جدول البيانات في ورقة {sheet}.,the same for a data table that is only fairly sure
 ans.again.many,"{each}. Excel calculates several columns again each time, with {n} formulas.",{each}. ففي كل مرة يعيد إكسل حساب أعمدة عدة، وعدد معادلاتها {n}.,"the same: one_of_these, spread or not_known. {n} is a plain number"
 ans.again.perhaps,Some versions of Excel also calculate other formulas after every change. Their number: {n}.,وتعيد بعض إصدارات إكسل حساب معادلات أخرى بعد كل تغيير، وعددها {n}.,"second sentence, view after each change. Engine: formulas_perhaps is not 0"
+ans.again.time,"Each time, that takes {time}.",ويستغرق ذلك في كل مرة {time}.,second sentence with ans.again.*: what Excel repeats after a change
 ans.manual,"Nothing is calculated after a change, because this file waits for F9. Then it takes {time}.",لا يُحسب شيء بعد التغيير، لأن هذا الملف ينتظر الضغط على F9. وعندها يستغرق {time}.,view after each change. Engine: only_when_asked
 ans.once,After a change Excel repeats nothing by itself. It only calculates what depends on the cell that you changed.,بعد التغيير لا يعيد إكسل شيئًا من تلقاء نفسه، بل يحسب فقط ما يعتمد على الخلية التي غيّرتها.,view after each change. Engine: nothing
 ans.table,The data table on the sheet {sheet} makes you wait each time you press F9.,جدول البيانات في ورقة {sheet} يجعلك تنتظر كلما ضغطت F9.,"answer, first sentence. A data table (What-If Analysis) is the reason, and the file calculates ""automatically except for data tables"" or by hand"
@@ -805,9 +833,18 @@ plain.m.one,1 minute,دقيقة واحدة,"after ""at least"" and behind a numb
 plain.m.two,2 minutes,دقيقتين,"after ""at least"" and behind a number that a person typed"
 plain.m.few,{n} minutes,{n} دقائق,"after ""at least"" and behind a number that a person typed"
 plain.m.many,{n} minutes,{n} دقيقة,"after ""at least"" and behind a number that a person typed"
+plain.h.two,2 hours,ساعتين,"the same from two hours on, as the end of an estimate"
+plain.h.few,{n} hours,{n} ساعات,"the same from two hours on, as the end of an estimate"
+plain.h.many,{n} hours,{n} ساعة,"the same from two hours on, as the end of an estimate"
 cli.rest,the rest,الباقي,"command line, last bar"
 cli.same,Same result in this file. We looked: {list}.,النتيجة نفسها في هذا الملف. تحققنا من أن: {list}.,"command line, under a better formula. {list} is what was checked, with ; between the parts"
 cli.not,{file} was not read: {reason},لم يُقرأ {file}: {reason},"command line, mistake. It goes to the error output, the program ends with 2"
+cli.no.file,"There is no such file, or it cannot be opened.",لا يوجد ملف بهذا الاسم، أو لا يمكن فتحه.,command line: goes into {reason} of cli.not
+cli.too.large,It is larger than this program can read.,هو أكبر مما يستطيع هذا البرنامج قراءته.,command line: goes into {reason} of cli.not
+cli.wrong.option,This is not an option: {what},هذا ليس خيارًا: {what},"command line, wrong call. Below it stands the help"
+cli.wrong.value,{what} needs another value.,يحتاج {what} إلى قيمة أخرى.,"command line, wrong call"
+cli.wrong.file,"One file is needed, not more and not less.",المطلوب ملف واحد، لا أكثر ولا أقل.,"command line, wrong call"
+cli.wrong.limit,check needs at least one limit.,يحتاج الأمر check إلى حدّ واحد على الأقل.,"command line, wrong call"
 cli.usage.one,"why this file is slow, and what to write instead",لماذا هذا الملف بطيء، وماذا تكتب بدلًا من معادلاته البطيئة,command line
 cli.usage.two,what has changed between two versions of a file,ما الذي تغيّر بين نسختين من ملف واحد,"command line, version 1.1"
 cli.usage.check,for scripts: ends with 1 when the file is over a limit,للتشغيل الآلي: ينتهي بالرمز 1 إذا تجاوز الملف حدًّا من الحدود,command line
@@ -823,3 +860,7 @@ cli.safe,The file is only read. Nothing is sent anywhere.,يُقرأ الملف 
 cli.good,"{file} is within the limits: its formulas read {n}, and it has {size}.",الملف {file} ضمن الحدود: معادلاته تقرأ {n}، وحجمه {size}.,"command line, check, everything fine"
 cli.over,{file} is over the limit: {value}. Allowed: {limit}.,الملف {file} تجاوز الحد: {value}. والمسموح: {limit}.,command line
 cli.reads,its formulas read {n},معادلاته تقرأ {n},command line
+cli.takes,calculating it takes {time},حسابه يستغرق {time},"command line, check: goes into {value}"
+cli.weighs,it has {size},حجمه {size},"command line, check: goes into {value}"
+cli.unknown,The time of {n} is not known. Only the rest was compared.,وقت {n} غير معروف. قارنّا الباقي فقط.,"command line, check, when the file has columns whose time nobody can know"
+cli.hidden,(name not shown),(الاسم غير معروض),"command line with --show bare, instead of a name out of the file"

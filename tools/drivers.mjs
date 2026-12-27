@@ -86,6 +86,8 @@ export async function drive(browser, { driver = placeOf(BROWSERS[browser]) } = {
       run: code => session('POST', '/execute/sync', { script: `return (${code})`, args: [] }),
       click: async css => { await withElement(css, found => session('POST', `/element/${found}/click`, {})) },
       type: async (css, text) => { await withElement(css, found => session('POST', `/element/${found}/value`, { text })) },
+      /** Gives files of this computer to a field for files, also to a hidden one. */
+      files: async (css, paths) => { await withElement(css, found => session('POST', `/element/${found}/value`, { text: paths.join('\n') })) },
       async key(name) {
         const value = KEYS[name] ?? name, actions = ['keyDown', 'keyUp'].map(type => ({ type, value }))
         await session('POST', '/actions', { actions: [{ type: 'key', id: 'keys', actions }] })

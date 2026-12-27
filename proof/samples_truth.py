@@ -67,8 +67,11 @@ for title, (code, columns, again, findings) in WANT.items():
         if title == 'five-lookups':
             # The sentence that was wrong: with an old program nobody may say that the formulas are harmless, least of all "fairly sure".
             for p in ('2016', '2019', 'unknown', '365'):
-                x = ask(path, '--program', p)['answer']['calculate_everything']
-                test(x['code'] == code and x['columns'] == columns, 'program %s: %s' % (p, x))
+                x = ask(path, '--program', p)
+                # Once the price of a question to an index is measured, a new program is really quick here
+                quick = x['prices']['state'] in ('measured', 'partly') and x['program']['index_for_searches'] is True
+                x = x['answer']['calculate_everything']
+                test(x['code'] == code and x['columns'] == columns or quick and x['code'] == 'not_the_formulas', 'program %s: %s' % (p, x))
             x = ask(path)
             test(x['program']['index_for_searches'] is False, 'an old program has no index, the answer says %s' % x['program'])
         print('%-4s %-22s %s  %s' % ('ok' if not wrong else 'BAD', title, language, '; '.join(wrong)[:600]))

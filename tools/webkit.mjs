@@ -30,6 +30,8 @@ export async function webkit() {
     child.stdin.write(JSON.stringify(command) + '\n')
   })
   return {
+    /** Another address in the page that is open. */
+    go: address => tell({ do: 'open', address }),
     async page(address, { w = 1200, h = 900, scale = 1 } = {}) {
       let pixels
       const size = (width, height, scale = 1) => {

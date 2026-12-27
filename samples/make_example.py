@@ -14,7 +14,7 @@ SHOPS, ITEMS, ROWS = 640, 210, 2400
 
 
 def example(lang, after):
-    w, R, b = W[lang], random.Random(27), m.Book(lang)
+    w, R, b = W[lang], random.Random(27), m.Book(lang, after)
     s, t, o = b.sheet(w['report'], (12, 18, 12, 10, 10, 3, 9, 12)), b.sheet(w['items'], (12, 12)), b.sheet(w['orders'], (12, 12, 12, 9, 12, 9, 9))
     O = q(w['orders'])
     o.line(1, [w['date'], w['shop'], w['item'], w['pieces'], w['amount'], w['quarter'], w['state']], [1] * 7)

@@ -25,7 +25,7 @@ for folder in folders:
                 e = fits(r, SCHEMA)
             except ValueError:
                 r, e = {}, 'no JSON'
-            if p.returncode not in (0, 1) or e:
+            if p.returncode not in (0, 2) or e:
                 bad += 1
                 print('BAD', path, p.returncode, e, p.stderr.decode()[:200])
                 continue

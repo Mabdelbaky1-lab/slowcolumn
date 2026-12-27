@@ -27,10 +27,13 @@ pub enum What {
     Any,
 }
 
+/// Sheet and the four borders of an area, and how many cells it holds.
+type Counted = BTreeMap<(u16, u32, u32, u32, u32), u64>;
+
 pub struct Grid<'a> {
     pub cells: &'a [Cells],
     pub used: Vec<(u32, u32)>,
-    memo: RefCell<BTreeMap<(u16, u32, u32, u32, u32), u64>>,
+    memo: RefCell<Counted>,
 }
 
 /// The rows and columns of an area as numbers, seen from a cell.

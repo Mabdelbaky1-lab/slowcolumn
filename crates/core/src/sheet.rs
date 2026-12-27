@@ -1,6 +1,7 @@
 //! Reads one sheet from beginning to end and keeps only what the counting needs: which rows are filled, where which formula stands,
 //! and how much text is there for cells that hold nothing.
 
+use crate::formula::moves;
 use crate::groups::{Groups, How};
 use crate::inflate::{unpack, Flow, Meter, Place, Sink};
 use crate::rows::Rows;
@@ -90,6 +91,12 @@ pub struct Rule {
     /// Everything else that makes it another rule: the colour, the operator, the text, "stop here". Rules without a formula (bars, scales, signs) have
     /// their content somewhere else, so none of them is ever called a copy.
     pub look: u64,
+    /// `lessThan` and so on: one of the words that the format knows, or nothing.
+    pub operator: &'static str,
+    /// Rules with a smaller number work first.
+    pub priority: u64,
+    /// Several areas, and the first one is not in the corner of all: from which cell the formula counts is then not known.
+    pub adrift: bool,
 }
 
 #[derive(Default)]
@@ -195,7 +202,9 @@ struct Scan<'a, 'b> {
     areas: Vec<Rect>,
     depth: i32,
     /// Rules in the newer part of the file, whose area comes after the rule.
-    new_rules: Vec<Rule>,
+    new_rules: Vec<(Rule, Vec<Vec<u8>>)>,
+    /// The formulas of the rule that is being read.
+    rule_texts: Vec<Vec<u8>>,
 }
 
 impl<'a, 'b> Scan<'a, 'b> {
@@ -227,6 +236,7 @@ impl<'a, 'b> Scan<'a, 'b> {
             areas: Vec::new(),
             depth: 0,
             new_rules: Vec::new(),
+            rule_texts: Vec::new(),
         }
     }
 }
@@ -248,7 +258,7 @@ fn cell_name(s: &[u8]) -> Option<(u32, u32)> {
         r = r * 10 + (s[i] - b'0') as u32;
         i += 1;
     }
-    (i == s.len() && from > 0 && c <= LAST_COL && r >= 1 && r <= LAST_ROW).then_some((c, r))
+    (i == s.len() && from > 0 && c <= LAST_COL && (1..=LAST_ROW).contains(&r)).then_some((c, r))
 }
 pub fn rect(s: &[u8]) -> Option<Rect> {
     let mut e = s.split(|&c| c == b':');
@@ -744,34 +754,35 @@ impl Scan<'_, '_> {
         v.split(|c| c.is_ascii_whitespace()).filter_map(rect).collect()
     }
     fn outside_tag(&mut self, t: &Tag) -> Result<(), Problem> {
+        // The newer kind of rule holds its colours inside itself.
+        if let (Some(r), true, false) = (&mut self.rule, t.open, matches!(t.name, b"formula" | b"f" | b"cfRule" | b"sqref")) {
+            r.look = mix(mix(r.look, t.name), t.rest);
+        }
         match (t.name, t.open) {
             (b"conditionalFormatting", true) => self.areas = t.get(b"sqref").map(Self::areas_of).unwrap_or_default(),
             (b"conditionalFormatting", false) => {
-                for mut r in self.new_rules.drain(..) {
+                for (mut r, texts) in core::mem::take(&mut self.new_rules) {
                     r.areas = self.areas.clone();
-                    self.out.rules.push(r);
+                    self.add_rule(r, &texts)?;
                 }
             }
             (b"cfRule", true) => {
                 let kind = KINDS.iter().find(|k| Some(k.as_bytes()) == t.get(b"type")).copied().unwrap_or("other");
                 let mut look = 0xcbf2_9ce4_8422_2325u64;
                 for key in [&b"dxfId"[..], b"operator", b"text", b"timePeriod", b"rank", b"percent", b"bottom", b"aboveAverage", b"equalAverage", b"stdDev", b"stopIfTrue"] {
-                    for c in t.get(key).unwrap_or(b"-").iter().chain(b"|") {
-                        look = (look ^ *c as u64).wrapping_mul(0x0100_0000_01b3);
-                    }
+                    look = mix(look, t.get(key).unwrap_or(b"-"));
                 }
-                self.rule = Some(Rule { areas: self.areas.clone(), kind, formulas: vec![], look });
+                let operator = OPERATORS.iter().find(|k| Some(k.as_bytes()) == t.get(b"operator")).copied().unwrap_or("");
+                self.rule = Some(Rule { areas: self.areas.clone(), kind, formulas: vec![], look, operator, priority: t.number(b"priority").unwrap_or(u64::MAX), adrift: false });
+                self.rule_texts.clear();
                 if t.close {
-                    self.end_rule(t);
+                    self.end_rule(t)?;
                 }
             }
-            (b"cfRule", false) => self.end_rule(t),
+            (b"cfRule", false) => self.end_rule(t)?,
             (b"formula", true) | (b"f", true) if self.rule.is_some() && !t.close => self.rule_text = Some(Vec::new()),
             (b"formula", false) | (b"f", false) if self.rule.is_some() => {
-                if let (Some(text), Some(rule)) = (self.rule_text.take(), &mut self.rule) {
-                    let (c, r) = rule.areas.first().map_or((1, 1), |a| (a.c0, a.r0));
-                    rule.formulas.push(self.groups.number(&text, self.sheet, c, r, How::Rule, None)?);
-                }
+                self.rule_texts.extend(self.rule_text.take());
             }
             (b"sqref", true) if !t.close => self.rule_text = Some(Vec::new()),
             (b"sqref", false) => {
@@ -793,14 +804,26 @@ impl Scan<'_, '_> {
         }
         Ok(())
     }
-    fn end_rule(&mut self, t: &Tag) {
-        if let Some(r) = self.rule.take() {
-            if t.prefix.is_empty() || !r.areas.is_empty() {
-                self.out.rules.push(r)
-            } else {
-                self.new_rules.push(r)
+    fn end_rule(&mut self, t: &Tag) -> Result<(), Problem> {
+        let texts = core::mem::take(&mut self.rule_texts);
+        match self.rule.take() {
+            Some(r) if t.prefix.is_empty() || !r.areas.is_empty() => self.add_rule(r, &texts),
+            Some(r) => {
+                self.new_rules.push((r, texts));
+                Ok(())
             }
+            None => Ok(()),
         }
+    }
+    /// Its area has to be known first: the formula counts from there.
+    fn add_rule(&mut self, mut r: Rule, texts: &[Vec<u8>]) -> Result<(), Problem> {
+        let (col, row) = r.areas.first().map_or((1, 1), |a| (a.c0, a.r0));
+        r.adrift = r.areas.iter().any(|a| a.c0 < col || a.r0 < row) && texts.iter().any(|t| moves(t));
+        for t in texts {
+            r.formulas.push(self.groups.number(t, self.sheet, col, row, How::Rule, None)?);
+        }
+        self.out.rules.push(r);
+        Ok(())
     }
 
     fn finish(mut self) -> Result<Cells, Problem> {
@@ -909,6 +932,10 @@ fn first_words(d: &[u8], mut i: usize) -> String {
     String::new()
 }
 
+const OPERATORS: [&str; 8] = ["lessThan", "lessThanOrEqual", "equal", "notEqual", "greaterThanOrEqual", "greaterThan", "between", "notBetween"];
+fn mix(h: u64, word: &[u8]) -> u64 {
+    word.iter().chain(b"|").fold(h, |h, c| (h ^ *c as u64).wrapping_mul(0x0100_0000_01b3))
+}
 const KINDS: [&str; 18] = [
     "expression",
     "cellIs",

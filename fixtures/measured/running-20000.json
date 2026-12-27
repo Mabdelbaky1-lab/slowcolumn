@@ -3,11 +3,12 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 396103,
-  "unpacked": 2976996,
+  "bytes": 396505,
+  "unpacked": 2977737,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
+  "saved": "2026-12-31T08:00:00Z",
   "formulas": 20000
  },
  "program": {
@@ -179,6 +180,7 @@
    "formula": {
     "cell": "C2",
     "text": "=SUM($B$2:B2)",
+    "key": "413d7fb8a4e22e9d",
     "below": [
      "=SUM($B$2:B3)",
      "=SUM($B$2:B4)"
@@ -223,6 +225,7 @@
   }
  ],
  "beside": [],
+ "colour_rules": [],
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
@@ -267,9 +270,9 @@
    },
    {
     "kind": "rest",
-    "parts": 4,
-    "bytes": 910,
-    "unpacked": 2184
+    "parts": 5,
+    "bytes": 1202,
+    "unpacked": 2925
    },
    {
     "kind": "formats",
@@ -385,18 +388,33 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "app.name",
+   "key": "ans.hardly",
    "with": {}
   },
-  "then": [],
+  "then": [
+   {
+    "key": "ans.hardly.text",
+    "with": {
+     "most": {
+      "least": 0.01986,
+      "about": 0.04034,
+      "most": 1.21
+     }
+    }
+   }
+  ],
   "card": [
    {
-    "key": "card.head.unknown",
+    "key": "card.head.hardly",
+    "with": {}
+   },
+   {
+    "key": "card.hardly",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.unknown",
+   "key": "ask.start.hardly",
    "with": {}
   },
   "own": {
@@ -405,12 +423,46 @@
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],
-  "big": [],
+  "big": [
+   {
+    "name": {
+     "key": "size.data",
+     "with": {
+      "sheet": {
+       "sheet": 1
+      }
+     }
+    },
+    "bytes": 393297,
+    "unpacked": 2972277,
+    "todo": {
+     "key": "size.data.do",
+     "with": {}
+    }
+   },
+   {
+    "name": {
+     "key": "size.rest",
+     "with": {}
+    },
+    "bytes": 2180,
+    "unpacked": 5460
+   }
+  ],
   "also": [],
-  "sheets": []
+  "sheets": [
+   {
+    "key": "who.none",
+    "with": {}
+   },
+   {
+    "key": "who.note",
+    "with": {}
+   }
+  ]
  }
 }
