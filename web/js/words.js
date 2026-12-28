@@ -47,11 +47,13 @@
       return (t[key + '.many'] ?? t[key + '.other']).replace('{n} ', '{n}\u00A0').replace('{n}', big)
     }
 
+    /* A second or more on the computer of the measurement: then "on a slow computer" would be too little. words.rs says the same */
+    const measured = (view, own, which) => !own && view.state !== 'estimate' && (view.seconds?.[which]?.about ?? 0) >= 1
     /* What a hole becomes on the page: strings and elements */
     function hole(name, line, view, own, here) {
       const v = line.with?.[name]
-      if (name === 'wait' && (!v || 'wait' in v)) return [own && view.felt.full === 'perhaps' ? me.say.fill('ans.wait.mine', { mine: exact(own.seconds) }) : t[view.felt.full === 'yes' ? 'ans.wait' : 'ans.wait.maybe']]
-      if (name === 'each' && (!v || 'each' in v)) return [t[view.felt.edit === 'yes' || own && (view.seconds?.edit.about ?? 0) * own.scale >= 1 ? 'ans.each' : 'ans.each.maybe']] // measured, and at least a second of it comes back: words.rs says the same
+      if (name === 'wait' && (!v || 'wait' in v)) return [own && view.felt.full === 'perhaps' ? me.say.fill('ans.wait.mine', { mine: exact(own.seconds) }) : t[view.felt.full === 'yes' ? 'ans.wait' : measured(view, own, 'full') ? 'ans.wait.likely' : 'ans.wait.maybe']]
+      if (name === 'each' && (!v || 'each' in v)) return [t[view.felt.edit === 'yes' || own && (view.seconds?.edit.about ?? 0) * own.scale >= 1 ? 'ans.each' : measured(view, own, 'edit') ? 'ans.each.likely' : 'ans.each.maybe']] // measured, and at least a second of it comes back: words.rs says the same
       if (!v) throw new Error(`${line.key}: no value for ${name}`)
       if ('columns' in v) {
         const all = v.columns.map(place)
@@ -91,7 +93,7 @@
       say: Picture.speak(t), exact, code, named, sheetName, speak, joined, time, count,
       /* One of our texts, with elements or words in its holes */
       fill: (key, holes = {}) => Picture.keep(t[key]).split(/(\{\w+\})/).filter(Boolean).flatMap(p => holes[p.slice(1, -1)] !== undefined && /^\{\w+\}$/.test(p) ? holes[p.slice(1, -1)] : [p]),
-      nodes: (line, view, own = null, here = 0) => parts(own && line.key === 'ans.time.maybe' ? { ...line, key: 'ans.time.spread' } : line, view, own, here), // "on an old computer" is only said as long as nobody has measured
+      nodes: (line, view, own = null, here = 0) => parts(own ? { ...line, key: line.key === 'ans.time.maybe' ? 'ans.time.spread' : line.key.replace(/(\.time.*)\.maybe$/, '$1') } : line, view, own, here), // "on an old computer" is only said as long as nobody has measured
       /* For the card and the question: a pointer into the file is refused, so no word of the file can come this way */
       outside(line, view, own = null, begins = /^(card|ask|kind|has|heavy|count|say)\./) {
         if (!begins.test(line.key) || !(line.key in t)) throw new Error('not a sentence of ours: ' + line.key)

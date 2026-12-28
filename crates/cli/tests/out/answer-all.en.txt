@@ -9,15 +9,15 @@ outside this file.
 
 https://ADDRESS
 
-  Orders!F         ██████████████████▉         73%  less than 1 second
-  Report!B         ███████▏                    27%  less than 1 second
+  Orders!F         ███████████████▍            59%  less than 1 second
+  Report!B         ██████████▋                 41%  less than 1 second
 
 What makes the file big
    Your data on “Orders”: 97 kB (When Excel reads it: 713 kB)
    Everything else: 4 kB (When Excel reads it: 23 kB)
 
 Who needs which sheet?
-   Report: No formula of this file reads it
+   Report: No formula on another sheet reads it
    Orders: 12 formulas on “Report”
    Charts, pivot tables, lists, colour rules and other files may read it too.
    We do not look there.

@@ -545,7 +545,7 @@ pub fn play(
                     turning[c] += Sum { formulas: 1, perhaps: 0, cost };
                 }
                 // At least one round, at most all that are allowed.
-                let cost = Cost { lo: cost.lo, hi: cost.hi * if st.mask & ROUND != 0 { rounds } else { 1.0 } };
+                let cost = Cost { hi: cost.hi * if st.mask & ROUND != 0 { rounds } else { 1.0 }, ..cost };
                 if always {
                     again[c] += Sum { formulas: 1, perhaps: 0, cost };
                     let from = (st.mask >> ROOT) as u8;
@@ -554,7 +554,7 @@ pub fn play(
                         *s += Sum { formulas: 1, perhaps: 0, cost };
                     }
                 } else if st.mask & PERHAPS != 0 {
-                    again[c] += Sum { formulas: 0, perhaps: 1, cost: Cost { lo: 0.0, hi: cost.hi } };
+                    again[c] += Sum { formulas: 0, perhaps: 1, cost: Cost::new(0.0, cost.hi) };
                 }
                 // What is always calculated is added to every sample at the end.
                 let mut m = st.mask >> 1 & if always { (1 << inputs) - 1 } else { TYPED };

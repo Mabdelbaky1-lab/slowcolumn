@@ -7,20 +7,34 @@ use alloc::{string::String, vec::Vec};
 pub struct Cost {
     pub lo: f64,
     pub hi: f64,
+    /// Work of a kind that was measured only in one way, while another program may do it in another way (an index or not): the borders hold both ways.
+    /// So much above `lo` and below `hi` lie the borders of the way that was measured. The middle is taken from these.
+    pub above: f64,
+    pub below: f64,
 }
 impl core::ops::AddAssign for Cost {
     fn add_assign(&mut self, o: Cost) {
         self.lo += o.lo;
         self.hi += o.hi;
+        self.above += o.above;
+        self.below += o.below;
     }
 }
 impl Cost {
+    pub const fn new(lo: f64, hi: f64) -> Cost {
+        Cost { lo, hi, above: 0.0, below: 0.0 }
+    }
+    /// The borders of what was measured: the same as `lo` and `hi`, but for work that another program may do in another way.
+    pub fn seen(&self) -> Cost {
+        Cost::new(self.lo + self.above, if self.hi.is_finite() { (self.hi - self.below).max(0.0) } else { self.hi })
+    }
     /// The middle between two borders that are far apart. Only for drawing and sorting, never for blaming.
     pub fn middle(&self) -> f64 {
-        if self.hi.is_finite() {
-            root(self.lo * self.hi)
+        let s = self.seen();
+        if s.hi.is_finite() {
+            root(s.lo * s.hi)
         } else {
-            self.lo
+            s.lo
         }
     }
 }
@@ -219,7 +233,7 @@ impl Tables {
             }
             let f: Vec<&str> = l.split('\t').collect();
             let pair = |k: usize| -> Option<Cost> {
-                let c = Cost { lo: number(f.get(k)?)?, hi: number(f.get(k + 1)?)? };
+                let c = Cost::new(number(f.get(k)?)?, number(f.get(k + 1)?)?);
                 (c.lo <= c.hi && c.lo.is_finite()).then_some(c)
             };
             let (Some(call), Some(cell), Some(blank), Some(row)) = (pair(1), pair(3), pair(5), pair(7)) else { return Err(i + 1) };

@@ -164,7 +164,7 @@ pub fn seconds(c: Cost, par: (f64, f64), a: &Answer) -> Cost {
     of_wall(a.machine.wall(c, par), a)
 }
 pub fn of_wall(w: Cost, a: &Answer) -> Cost {
-    Cost { lo: w.lo * a.machine.factor.lo / 1e9, hi: w.hi * a.machine.factor.hi / 1e9 }
+    Cost::new(w.lo * a.machine.factor.lo / 1e9, w.hi * a.machine.factor.hi / 1e9)
 }
 /// Several columns together: how well they can be shared is not known.
 pub const ANY: (f64, f64) = (1.0, f64::INFINITY);
@@ -234,7 +234,7 @@ impl Json {
         }
         self.two("work_ns", c.work);
         self.time(seconds(c.work, c.par, a), known(c.work, c.par, a));
-        self.two("useful_cores", Cost { lo: c.par.0, hi: c.par.1 });
+        self.two("useful_cores", Cost::new(c.par.0, c.par.1));
         self.judged(&c.verdict);
         self.key("why").open('{');
         self.key("code").text(c.why.word());

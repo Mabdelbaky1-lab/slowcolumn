@@ -1,7 +1,7 @@
 On a slow computer, every change may make you wait. Excel calculates the data
 table on the sheet “Loan plan” again each time.
 With every change, Excel calculates everything behind this table 2,400 times.
-That takes less than 1 second.
+That takes less than 1 second, on an old computer perhaps up to 15 seconds.
 
 1. The whole calculation runs once for each cell here
    Loan plan

@@ -8,6 +8,7 @@ E="$1"; S="${2:-samples/out}"; W="$(mktemp -d)"; P=python3; L=proof/like-measure
 go() { [ -z "$ONLY" ] || [[ " $ONLY " == *" ${1%%[ ,]*} "* ]] || return 0; echo "--- $1"; shift; "$@" > "$W/out" 2>&1; c=$?; grep -v '^ok' "$W/out" | tail -${LINES_EACH:-4}; [ $c = 0 ] || { echo "exit $c"; bad=1; }; }
 go illnesses $P -I proof/check_illnesses.py "$E" "$W/a"
 go blame $P -I proof/blame.py "$E" "$W/b"
+go stranger $P -I proof/stranger.py "$E" "$W/m"
 go samples $P -I proof/samples_truth.py "$E" "$S"
 go better $P -I proof/better.py "$E" "$W/c" "${BETTER:-1500}" 200001
 go "advice, followed" $P -I proof/after_advice.py "$E" "$W/d" $L "$S"

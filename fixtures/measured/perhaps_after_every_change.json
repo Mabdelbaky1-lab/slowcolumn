@@ -26,7 +26,7 @@
    "but": [],
    "seconds": {
     "least": 7.404e-07,
-    "about": 6.033e-05,
+    "about": 0.001714,
     "most": 0.06166
    }
   },
@@ -77,7 +77,7 @@
    },
    "seconds": {
     "least": 7.403e-07,
-    "about": 6.03e-05,
+    "about": 0.001714,
     "most": 0.06165
    },
    "useful_cores": {
@@ -234,7 +234,7 @@
      "formulas": 1,
      "seconds": {
       "least": 3.688e-10,
-      "about": 3.041e-06,
+      "about": 0.0001118,
       "most": 0.1234
      }
     },
@@ -243,7 +243,7 @@
      "formulas": 1,
      "seconds": {
       "least": 3.688e-10,
-      "about": 3.041e-06,
+      "about": 0.0001118,
       "most": 0.1234
      }
     },
@@ -252,7 +252,7 @@
      "formulas": 1,
      "seconds": {
       "least": 3.688e-10,
-      "about": 3.041e-06,
+      "about": 0.0001118,
       "most": 0.1234
      }
     }
@@ -267,7 +267,7 @@
      "formulas": 1200,
      "seconds": {
       "least": 4.425e-07,
-      "about": 0.0001489,
+      "about": 0.005474,
       "most": 0.2466
      }
     },
@@ -276,7 +276,7 @@
      "formulas": 1200,
      "seconds": {
       "least": 4.425e-07,
-      "about": 0.0001489,
+      "about": 0.005474,
       "most": 0.2466
      }
     },
@@ -285,7 +285,7 @@
      "formulas": 1200,
      "seconds": {
       "least": 4.425e-07,
-      "about": 0.0001489,
+      "about": 0.005474,
       "most": 0.2466
      }
     }
@@ -300,7 +300,7 @@
      "formulas": 1200,
      "seconds": {
       "least": 4.425e-07,
-      "about": 0.0001489,
+      "about": 0.005474,
       "most": 0.2466
      }
     }
@@ -312,7 +312,7 @@
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
-  "share_of_work_in_one_chain": 0.0008332,
+  "share_of_work_in_one_chain": 0.0008333,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -447,8 +447,8 @@
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
   "cores_used": 5.1,
-  "state": "estimate",
-  "measured_share": 0.1957,
+  "state": "measured",
+  "measured_share": 0.9987,
   "list": {
    "state": "measured",
    "not_measured": []
@@ -567,7 +567,6 @@
   ]
  },
  "not_known": [
-  "prices_are_not_measured",
   "functions_that_are_sometimes_always_calculated",
   "computer_and_program"
  ],
@@ -600,12 +599,12 @@
    "with": {}
   },
   "own": {
-   "about": 6.033e-05,
+   "about": 0.001714,
    "most": 0.06166
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],

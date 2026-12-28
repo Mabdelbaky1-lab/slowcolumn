@@ -46,7 +46,7 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | Rule | Reason |
 |---|---|
 | C1. The parser never guesses. An unknown sign or order refuses the formula, and its column is then "unknown". | wrong advice is worse than none |
-| C2. Every number that depends on a price is a pair, least and most. The middle is used only for sorting, drawing and showing. | nobody knows the exact price on your computer |
+| C2. Every number that depends on a price is a pair, least and most. The middle is used only for sorting, drawing and showing. Where the borders hold a way of working that nobody has measured, it is the middle of the measured way. | nobody knows the exact price on your computer |
 | C3. Areas end at the last used row, except inside work with arrays (`SUMPRODUCT`, array formulas), where empty rows cost time too. | [whole columns do no harm in SUMIFS, but they do in SUMPRODUCT](https://fastexcel.wordpress.com/2015/12/12/excel-full-column-references-and-used-range-good-idea-or-bad-idea/) |
 | C4. Repeated searches and equal conditions use an index only when the list stands still and the version of Excel is known to have one. Not known: both cases stand between the borders. | [Microsoft: performance and limit improvements](https://learn.microsoft.com/en-us/office/vba/excel/concepts/excel-performance/excel-performance-and-limit-improvements) |
 | C5. A branch of `IF` costs at least nothing. | it may never be taken |
@@ -57,7 +57,7 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | C10. Inside a colour rule no index is counted on, and all of it is work for one core. | nobody has seen an index there |
 | C11. A column that meets a row makes a table: `A1:A3000=TRANSPOSE(A1:A3000)` is nine million comparisons, not 3,000. The same holds for `MMULT`. | one cell can do more than a whole column beside it |
 | C12. Texts that a formula has made, inside the list of a condition such as `COUNTIF`, get the price of a pattern as their upper border too. | in the real Excel one such list needed nine times as long as typed texts, and nobody knows yet why |
-| C13. The prices were measured in Excel for the Mac, which has an index for exact searches and none for conditions. For Windows, where Microsoft names an index for conditions, the measured price is only the dear end. | nobody has measured Excel for Windows yet |
+| C13. The prices were measured in Excel for the Mac, which has an index for exact searches and none for conditions. For Windows, where Microsoft names an index for conditions, the measured price is only the dear end. The time that is shown is the measured one, for every version of Excel. | nobody has measured Excel for Windows yet |
 
 ### After every change
 
@@ -74,7 +74,7 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | Rule | Reason |
 |---|---|
 | B1. **Sure**: the column is above all others for every mixture of prices between the borders, and it does at least 30 percent of the work. | the guard against a wrong blame |
-| B2. **Fairly sure**: it is the worst with cheap and with dear prices, each time at least 1.5 times ahead and with at least 30 percent. | close pairs are named together |
+| B2. **Fairly sure**: it is the worst with cheap prices, with dear prices, and in the way that was measured, each time at least 1.5 times ahead and with at least 30 percent. | close pairs are named together |
 | B3. Beside a column of unknown time another one is named only when it alone surely needs a second. | "it is one of these" would be a promise that the unknown one can break |
 | B4. "The formulas are not the reason" is said only when the dear case on the slowest computer stays below 1 second, after a change below 0.3 seconds. "This file is not the reason" needs more: nothing in it that can open slowly, such as the old way of sharing, a protected structure, macros, queries, or thousands of links, lists, comments or formats. | the middle never decides, and a fast formula clears only the formulas |
 | B5. `but` lists what could be just as bad: unknown columns, circles, colour rules. With one entry the answer is at most "fairly sure". | a sentence that names a reason has to name its doubt |
@@ -151,6 +151,7 @@ EXAMPLE=samples/out/example proof/all.sh "$PWD/proof/module.sh" samples/out     
 |---|---|
 | `check_illnesses.py` | 67 small workbooks with one illness each. The numbers were worked out by hand, or come from examples of Microsoft |
 | `blame.py` | 38 workbooks that invite a wrong blame |
+| `stranger.py` | twelve workbooks of somebody who has not built the tool, with the honest answer written down before |
 | `samples_truth.py` | the twelve practice files, in both languages, against their written truth |
 | `better.py` | random workbooks with nasty values: does the new formula give the same result? In four worlds, because region and spelling change what Excel does |
 | `after_advice.py` | follows each advice and asks again. Our own advice may never make a file worse |

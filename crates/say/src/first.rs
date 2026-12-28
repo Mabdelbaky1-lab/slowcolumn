@@ -213,14 +213,18 @@ fn each_change(a: &Answer, t: &Tables) -> Option<Said> {
     }
     let sure = again.sure == Sure::High;
     let time = || whole(a, true);
+    // "On a slow computer" needs a number for the slow one too. An estimate shows both ends already.
+    let both = again.felt != Felt::Yes && a.basis() != Basis::Estimate && a.again_wall.hi.is_finite();
+    let takes = |sure: &'static str, maybe: &'static str| if both { Line::new(maybe).with("time", time()).with("most", time()) } else { Line::new(sure).with("time", time()) };
     let mut then = Vec::new();
     let table = what_if(a).filter(|_| again.code == Code::WhatIfTable);
     let one_sheet = named.iter().all(|c| c.sheet == named[0].sheet);
     let first = if let Some(b) = table {
         let b = &a.beside[b];
-        then.push(Line::new("ans.volatile.time.table").with("n", Value::Count("count.times", b.cells)).with("time", time()));
+        then.push(takes("ans.volatile.time.table", "ans.volatile.time.table.maybe").with("n", Value::Count("count.times", b.cells)));
         Line::new(if sure { "ans.volatile.table" } else { "ans.again.table" }).with("sheet", Value::Sheet(b.sheet))
-    } else if !named.is_empty() && one_sheet && (named.len() == 1 || again.code == Code::ColumnsTogether) {
+    } else if !named.is_empty() && one_sheet && (named.len() == 1 || again.code == Code::ColumnsTogether || named.len() == 2 && widths(&named) == 2) {
+        // Which of two is the slower one may be open. That both are repeated is not.
         let n = widths(&named);
         // Exactly one column starts all of it, and it is known which one.
         let start = match a.starts[..] {
@@ -230,17 +234,17 @@ fn each_change(a: &Answer, t: &Tables) -> Option<Said> {
         if let Some(s) = start {
             let others: u64 = a.columns.iter().filter(|c| c.again.formulas > 0).map(width).sum::<u64>() - 1;
             then.push(match others {
-                0 => Line::new("ans.volatile.time.alone").with("time", time()),
-                n => Line::new("ans.volatile.time").with("n", Value::Count("count.others", n)).with("time", time()),
+                0 => takes("ans.volatile.time.alone", "ans.volatile.time.alone.maybe"),
+                n => takes("ans.volatile.time", "ans.volatile.time.maybe").with("n", Value::Count("count.others", n)),
             });
             let alone = (s.sheet, s.col) == (named[0].sheet, named[0].col);
             Line::new(if alone { "ans.volatile.alone" } else { "ans.volatile" }).with("col", columns(&[s])).with("sheet", Value::Sheet(s.sheet))
         } else {
-            then.push(Line::new("ans.again.time").with("time", time()));
+            then.push(takes("ans.again.time", "ans.again.time.maybe"));
             Line::new(form(n, ["ans.again", "ans.again.block.pair", "ans.again.block"])).with("col", columns(&named)).with("sheet", Value::Sheet(named[0].sheet))
         }
     } else {
-        then.push(Line::new("ans.again.time").with("time", time()));
+        then.push(takes("ans.again.time", "ans.again.time.maybe"));
         Line::new("ans.again.many").with("n", Value::Number(a.again.formulas))
     };
     then.extend(hidden(a, &named, table.map(|b| a.beside[b].sheet)));

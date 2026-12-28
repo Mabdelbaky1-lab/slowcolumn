@@ -52,7 +52,7 @@ All promises, and what is not promised: [docs/PRIVACY.md](docs/PRIVACY.md).
 ## How sure is it?
 
 - **The work is counted.** SlowColumn reads every formula and counts the cells it has to read. Where a search can stop early, it knows the least and the most.
-- **The time is calculated.** We measured in the real Excel, on one Mac, how long each function needs for one cell. Our first guess from old pages had been wrong in five of six test workbooks, and this measurement repaired it: [what we measured, and what is still open](docs/prices.md). We have not measured Excel for Windows yet, and another computer often needs several times as long. So trust the shares more than the seconds. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in Excel, type how many seconds it needs, and all times fit your computer.
+- **The time is calculated.** We measured in the real Excel, on one Mac, how long the most common functions need for one cell; the rest is an estimate. Our first guess from old pages had been wrong in five of six test workbooks, and this measurement repaired it: [what we measured, and what is still open](docs/prices.md). We have not measured Excel for Windows yet, and another computer often needs several times as long. So trust the shares more than the seconds. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in Excel, type how many seconds it needs, and all times fit your computer.
 - **Every answer says how sure it is**: sure, fairly sure, or not sure, with the reason. A column that cannot be proven is not blamed.
 
 It cannot see your computer, your add-ins, macros, or data that comes from other files. It reads `.xlsx` and `.xlsm`, not the older `.xls`, not `.xlsb`, and no file with a password.

@@ -6,7 +6,7 @@ use crate::{About, Advice, Line, Mark, Offer, Value, View};
 use alloc::{string::String, vec, vec::Vec};
 use engine_core::answer::{Answer, Basis, Check, Code, ColumnAnswer, Sure};
 use engine_core::better::Better;
-use engine_core::book::Mode;
+use engine_core::book::{Mode, Version};
 use engine_core::count::{block, Block};
 use engine_core::formula::{copied, parse, Area, Formula, Node, Shape, Where, N};
 use engine_core::plan::{index_known, Why, NONE};
@@ -68,7 +68,9 @@ impl Read {
         match self.f.nodes[n as usize] {
             Node::Call(w, first, count, Where::Here) => {
                 let name = String::from_utf8_lossy(&self.f.words[w as usize]).to_uppercase();
-                Some((name.strip_prefix("_XLFN.").unwrap_or(&name).into(), &self.f.list[first as usize..(first + count) as usize]))
+                // FILTER and SORT stand in the file as `_xlfn._xlws.FILTER`.
+                let name = name.strip_prefix("_XLFN.").unwrap_or(&name);
+                Some((name.strip_prefix("_XLWS.").unwrap_or(name).into(), &self.f.list[first as usize..(first + count) as usize]))
             }
             _ => None,
         }
@@ -102,9 +104,10 @@ impl Read {
             name == "OFFSET" && one_up && own
         })
     }
-    /// The work stands behind a name: the function that costs the time is not in the formula itself.
+    /// The work stands behind a name: the function that costs the time is not in the formula itself. The names inside LET and LAMBDA (`_xlpm.x`) hide nothing.
     fn hides(&self, function: &str) -> bool {
-        !self.calls(function) && self.f.nodes.iter().any(|n| matches!(n, Node::Word(..)))
+        let own = |w: u32| self.f.words[w as usize].get(..6).is_some_and(|p| p.eq_ignore_ascii_case(b"_xlpm."));
+        !self.calls(function) && self.f.nodes.iter().any(|n| matches!(n, Node::Word(w, ..) if !own(*w)))
     }
 }
 
@@ -194,17 +197,27 @@ pub fn all(a: &Answer, t: &Tables, view: View, marks: &[(Mark, Mark)]) -> Vec<Ad
     out
 }
 
+/// The dear case is at most so many times the cheap one: measured prices lie three times apart, and small steps add a little.
+const CLEAR: f64 = 10.0;
 fn how_sure(a: &Answer, t: &Tables, c: Option<&ColumnAnswer>, sure: Sure) -> Vec<Line> {
+    let index = |p: P| index_known(t, p, a.program);
+    // A condition is shown with the time of the Mac, which has no index for it. Has this Excel one, then it is quicker.
+    let less = c.is_some_and(|c| c.why == Why::Compare && !c.grow && index(P::SinceCompare) != Some(false)) && index_known(t, P::SinceCompare, Version::Mac) == Some(false);
     let open = c.is_some_and(|c| match c.why {
-        Why::Search => index_known(t, P::SinceSearch, a.program).is_none(),
-        Why::Compare => index_known(t, P::SinceCompare, a.program).is_none(),
+        Why::Search => index(P::SinceSearch).is_none(),
+        Why::Compare => index(P::SinceCompare).is_none(),
         _ => false,
     });
+    // Its own borders are near to each other: the doubt comes from another column.
+    let clear = c.is_some_and(|c| c.work.hi <= CLEAR * c.work.lo);
     let keys = match sure {
         Sure::High if a.basis() == Basis::Estimate => ["sure.high", "sure.high.estimate"],
+        Sure::High if a.basis() == Basis::Partly => ["sure.high", "sure.high.partly"],
         Sure::High => ["sure.high", "sure.high.text"],
         Sure::Mid => ["sure.mid", "sure.mid.text"],
+        Sure::Low if less => ["sure.low", "sure.low.index.less"],
         Sure::Low if open => ["sure.low", "sure.low.index"],
+        Sure::Low if clear => ["sure.low", "sure.low.other"],
         Sure::Low => ["sure.low", "sure.low.text"],
     };
     keys.into_iter().map(Line::new).collect()
@@ -240,7 +253,14 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
     let per = c.cells.hi / n.max(1) as f64;
     // Whole columns: the empty cells below the list are gone through too.
     let empty = c.voids.hi / n.max(1) as f64;
-    let rows = || Value::Count("count.rows", n);
+    // Several columns side by side with the same formula: 900 rows of twelve months are 10,800 cells.
+    let each = |rows: &'static str, block: &'static str| {
+        if crate::first::width(c) == 1 {
+            Line::new(rows).with("rows", Value::Count("count.rows", n))
+        } else {
+            Line::new(block).with("cells", Value::Count("say.cells", n))
+        }
+    };
     let total = || cells(c.cells.hi);
     let line = Line::new;
     let none = || Offer::None(line("other.none"));
@@ -302,12 +322,12 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
             };
             (line("whole.title"), vec![why], Offer::Help(line("whole.helps")))
         }
-        "rank" => (line("rank.title"), vec![line("rank.why").with("rows", rows()).with("n", cells(per))], Offer::None(line("rank.none"))),
+        "rank" => (line("rank.title"), vec![each("rank.why", "rank.why.cells").with("n", cells(per))], Offer::None(line("rank.none"))),
         "lookup" => {
             let r = read(a, c);
             let filled = |x: (Area, u16, Block)| a.cells.get(x.1 as usize)?.columns.get(x.2.c0 as usize - 1).map(|k| k.filled.between(x.2.r0 as i64, x.2.r1 as i64));
             let longest = r.iter().flat_map(|r| r.areas(c)).filter_map(filled).max().unwrap_or(0);
-            let why = if longest > 0 { line("lookup.why").with("rows", rows()).with("n", Value::Count("say.cells", longest)) } else { reads() };
+            let why = if longest > 0 { each("lookup.why", "lookup.why.cells").with("n", Value::Count("say.cells", longest)) } else { reads() };
             let offer = match index_known(t, P::SinceSearch, a.program) {
                 Some(true) => none(),
                 Some(false) if a.program == a.book.version() => Offer::None(line("lookup.none")),
@@ -315,8 +335,8 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
             };
             (line("lookup.title"), vec![why], offer)
         }
-        "totals" => (line("totals.title"), vec![line("totals.why.rows").with("rows", rows()).with("n", cells(per))], Offer::Help(line("totals.helps.if"))),
-        "filter" => (line("filter.title"), vec![line("growany.why").with("total", total())], Offer::Help(line("filter.helps.plain"))),
+        "totals" => (line("totals.title"), vec![each("totals.why.rows", "totals.why.cells").with("n", cells(per))], Offer::Help(line("totals.helps.if"))),
+        "filter" => (line("filter.title"), vec![line("growany.why").with("total", total())], none()),
         "solve" => (line("solve.title"), vec![line("solve.why").with("name", name(&TRIES))], Offer::None(line("solve.none"))),
         "circle" => (line("circle.title"), vec![line("circle.why").with("n", Value::Number(a.book.calc.iterations.max(1) as u64))], Offer::Help(line("circle.helps"))),
         "offset" if read(a, c).is_some_and(|r| r.takes_the_cell_above()) => (always_title(), vec![cannot_know("OFFSET")], Offer::None(line("offset.own"))),
@@ -352,7 +372,21 @@ fn column(a: &Answer, t: &Tables, i: usize, sure: Sure) -> Advice {
             _ if c.volatile == 0 => {
                 let start: Vec<(u16, u32, u32)> = c.hangs_on.iter().filter(|x| **x != i).map(|x| (a.columns[*x].sheet, a.columns[*x].col, a.columns[*x].to)).collect();
                 if !start.is_empty() && start.len() <= 3 {
-                    why.push(line("again.why").with("list", Value::Columns(start)));
+                    // Which functions of these columns are always calculated? Only that makes the place findable.
+                    let mut names: Vec<&'static str> = Vec::new();
+                    for f in c.hangs_on.iter().filter(|x| **x != i).flat_map(|x| &a.columns[*x].functions) {
+                        if let Some(n) = name_of(t, *f).filter(|n| t.functions[*f as usize].volatile && !names.contains(n)) {
+                            names.push(n);
+                        }
+                    }
+                    let days = !names.is_empty() && names.iter().all(|n| DAYS.contains(n));
+                    why.push(match names.is_empty() {
+                        true => line("again.why").with("list", Value::Columns(start)),
+                        false => line("again.why.name").with("list", Value::Columns(start)).with("name", Value::Functions(names)),
+                    });
+                    if days {
+                        why.push(line("today.helps"));
+                    }
                 }
             }
             _ if mine(&DAYS) => why.push(day()),

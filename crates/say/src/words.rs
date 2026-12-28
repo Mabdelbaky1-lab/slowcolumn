@@ -291,7 +291,11 @@ impl Speaker<'_> {
     }
     fn about(&self, l: &Line, here: Option<u16>) -> String {
         // The person knows how long it takes. "On an old computer" has nothing to say any more.
-        let key = if self.own.is_some() && l.key == "ans.time.maybe" { "ans.time.spread" } else { l.key };
+        let key = match l.key {
+            k if self.own.is_none() => k,
+            "ans.time.maybe" => "ans.time.spread",
+            k => k.strip_suffix(".maybe").filter(|k| k.contains(".time")).unwrap_or(k),
+        };
         self.text(key, l, here)
     }
     fn text(&self, key: &str, l: &Line, here: Option<u16>) -> String {
@@ -321,11 +325,21 @@ impl Speaker<'_> {
             Value::Wait => match (self.a.open_code.felt, self.own) {
                 (Felt::Yes, _) => t.get("ans.wait").into(),
                 (Felt::Perhaps, Some(o)) => t.fill("ans.wait.mine", &[("mine", &t.typed(o.seconds))]),
-                _ => t.get("ans.wait.maybe").into(),
+                _ => t.get(if self.felt_where_measured(false) { "ans.wait.likely" } else { "ans.wait.maybe" }).into(),
             },
             // The person has measured the whole file, and at least a second of it comes back with every change: then nothing is "maybe on a slow computer".
-            Value::Each => t.get(if self.a.again_code.felt == Felt::Yes || self.own.is_some_and(|o| self.a.about_all(true) * o.scale >= 1.0) { "ans.each" } else { "ans.each.maybe" }).into(),
+            Value::Each => t
+                .get(match () {
+                    _ if self.a.again_code.felt == Felt::Yes || self.own.is_some_and(|o| self.a.about_all(true) * o.scale >= 1.0) => "ans.each",
+                    _ if self.felt_where_measured(true) => "ans.each.likely",
+                    _ => "ans.each.maybe",
+                })
+                .into(),
         }
+    }
+    /// A second or more on the computer of the measurement, and most others are slower: "on a slow computer" would be too little.
+    fn felt_where_measured(&self, again: bool) -> bool {
+        self.own.is_none() && self.a.basis() != Basis::Estimate && self.a.about_all(again) >= 1.0
     }
     /// The formula of a column as it stands in its first cell. `None`: the person did not ask for formulas.
     pub fn formula(&self, column: usize) -> Option<String> {

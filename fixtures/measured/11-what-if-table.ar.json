@@ -655,16 +655,21 @@
   },
   "then": [
    {
-    "key": "ans.volatile.time.table",
+    "key": "ans.volatile.time.table.maybe",
     "with": {
-     "n": {
-      "count": "count.times",
-      "n": 2400
-     },
      "time": {
       "least": 0.02245,
       "about": 0.2376,
       "most": 16.09
+     },
+     "most": {
+      "least": 0.02245,
+      "about": 0.2376,
+      "most": 16.09
+     },
+     "n": {
+      "count": "count.times",
+      "n": 2400
      }
     }
    }

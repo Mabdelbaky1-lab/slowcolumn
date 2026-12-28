@@ -58,13 +58,13 @@ pub struct Verdict {
     /// Its part of all the work: the borders hold for every mixture of prices inside their borders.
     pub share: Cost,
 }
-pub const HARMLESS: Verdict = Verdict { part: Part::Fine, sure: Sure::High, proof: "nothing_to_calculate", share: Cost { lo: 0.0, hi: 0.0 } };
+pub const HARMLESS: Verdict = Verdict { part: Part::Fine, sure: Sure::High, proof: "nothing_to_calculate", share: Cost::new(0.0, 0.0) };
 
 impl Machine {
     /// Waiting time instead of work, when `n` cores can help. `par`: how many of them this work can use, at least and at most.
     /// Work that cannot be shared must never be compared with work that can: a chain of 9,000 steps waits longer than three times as much independent work.
     pub fn wall(&self, c: Cost, par: (f64, f64)) -> Cost {
-        Cost { lo: c.lo / self.cores.hi.min(par.1), hi: c.hi / self.cores.lo.min(par.0) }
+        Cost::new(c.lo / self.cores.hi.min(par.1), c.hi / self.cores.lo.min(par.0))
     }
 }
 
@@ -74,14 +74,15 @@ type Piece = (u16, u32, u32, u32);
 type Place = (u16, Block);
 
 /// The rule for blaming. "Sure" always means: true for every mixture of prices inside the borders, and with few cores as well as with many.
-/// "Fairly sure": true when all prices are cheap and also when all are dear.
+/// "Fairly sure": true when all prices are cheap, when all are dear, and also in the way of working that was measured.
 pub fn judge(costs: &[Cost], par: &[(f64, f64)], m: &Machine) -> Vec<Verdict> {
-    let at = |n: f64| judge_at(&costs.iter().zip(par).map(|(c, p)| Cost { lo: c.lo / n.min(p.1), hi: c.hi / n.min(p.0) }).collect::<Vec<_>>(), m);
+    let wait = |c: &Cost, p: &(f64, f64), n: f64| Cost { lo: c.lo / n.min(p.1), hi: c.hi / n.min(p.0), above: c.above / n.min(p.1), below: c.below / n.min(p.0) };
+    let at = |n: f64| judge_at(&costs.iter().zip(par).map(|(c, p)| wait(c, p, n)).collect::<Vec<_>>(), m);
     let (few, many) = (at(m.cores.lo), at(m.cores.hi));
     few.into_iter()
         .zip(many)
         .map(|(a, b)| {
-            let share = Cost { lo: a.share.lo.min(b.share.lo), hi: a.share.hi.max(b.share.hi) };
+            let share = Cost::new(a.share.lo.min(b.share.lo), a.share.hi.max(b.share.hi));
             if a.part == b.part {
                 return Verdict { share, ..if a.sure <= b.sure { a } else { b } };
             }
@@ -108,7 +109,7 @@ fn judge_at(costs: &[Cost], m: &Machine) -> Vec<Verdict> {
         }
         best
     };
-    let (cheap, dear) = (top(&|c| c.lo), top(&|c| c.hi));
+    let (cheap, dear, seen) = (top(&|c| c.lo), top(&|c| c.hi), top(&|c| c.middle()));
     let strangers = costs.iter().any(|c| !known(c));
     let part = |x: f64, rest: f64| if x > 0.0 { x / (x + rest.max(0.0)) } else { 0.0 };
     costs
@@ -116,9 +117,9 @@ fn judge_at(costs: &[Cost], m: &Machine) -> Vec<Verdict> {
         .enumerate()
         .map(|(i, c)| {
             if !known(c) {
-                return Verdict { part: Part::Unknown, sure: Sure::Low, proof: "time_not_in_the_file", share: Cost { lo: part(c.lo, total.hi), hi: 1.0 } };
+                return Verdict { part: Part::Unknown, sure: Sure::Low, proof: "time_not_in_the_file", share: Cost::new(part(c.lo, total.hi), 1.0) };
             }
-            let share = Cost { lo: if strangers { 0.0 } else { part(c.lo, total.hi - c.hi) }, hi: part(c.hi, total.lo - c.lo) };
+            let share = Cost::new(if strangers { 0.0 } else { part(c.lo, total.hi - c.hi) }, part(c.hi, total.lo - c.lo));
             let say = |part, sure, proof| Verdict { part, sure, proof, share };
             if c.hi * m.factor.hi < m.noticed {
                 return say(Part::Fine, Sure::High, "too_small_even_in_the_dear_case");
@@ -132,17 +133,17 @@ fn judge_at(costs: &[Cost], m: &Machine) -> Vec<Verdict> {
             if least >= if strangers { m.waiting } else { m.noticed } && c.lo > others && (share.lo >= LARGE || strangers) {
                 return if strangers { say(Part::Main, Sure::Mid, "above_all_others_that_are_known") } else { say(Part::Main, Sure::High, "above_all_others_for_every_mixture_of_prices") };
             }
-            let both = [c.lo / total.lo.max(1e-9), c.hi / total.hi.max(1e-9)];
+            let all = [c.lo / total.lo.max(1e-9), c.hi / total.hi.max(1e-9), c.middle() / total.middle().max(1e-9)];
             // Two columns that cost nearly the same are both a reason. The first one is only blamed when it is clearly ahead.
-            let ahead = [cheap, dear].iter().all(|t| t.1 == i && t.0 >= AHEAD * t.2);
-            if ahead && both.iter().all(|s| *s >= LARGE) && c.hi * m.factor.hi >= m.waiting {
+            let ahead = [cheap, dear, seen].iter().all(|t| t.1 == i && t.0 >= AHEAD * t.2);
+            if ahead && all.iter().all(|s| *s >= LARGE) && c.hi * m.factor.hi >= m.waiting {
                 return if strangers { say(Part::Candidate, Sure::Low, "worst_of_those_that_are_known") } else { say(Part::Main, Sure::Mid, "worst_with_cheap_and_with_dear_prices") };
             }
             if least >= m.noticed {
                 return say(Part::Candidate, Sure::High, "noticeable_even_in_the_cheap_case");
             }
             // A column that could still do half of the work is never called harmless.
-            if both.iter().all(|s| *s < SMALL) && share.hi < HALF {
+            if all.iter().all(|s| *s < SMALL) && share.hi < HALF {
                 return say(Part::Fine, Sure::Mid, "small_share_with_cheap_and_with_dear_prices");
             }
             say(Part::Candidate, Sure::Low, "noticeable_only_in_the_dear_case")
@@ -434,7 +435,7 @@ const HARDLY_MOST: f64 = 6.0;
 fn wall(costs: &[Cost], par: &[(f64, f64)], m: &Machine) -> Cost {
     let known = || costs.iter().zip(par).filter(|(c, _)| c.hi.is_finite());
     let shared = known().map(|(c, _)| c.lo).sum::<f64>() / m.cores.hi;
-    Cost { lo: known().map(|(c, p)| m.wall(*c, *p).lo).fold(shared, f64::max), hi: known().map(|(c, p)| m.wall(*c, *p).hi).sum() }
+    Cost::new(known().map(|(c, p)| m.wall(*c, *p).lo).fold(shared, f64::max), known().map(|(c, p)| m.wall(*c, *p).hi).sum())
 }
 
 /// `about`: nanoseconds on the computer of the measurement, `None` when the prices are estimates: then nobody can say "hardly".
@@ -518,12 +519,8 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     let grid = Grid::new(&cells);
     let program = options.program.unwrap_or_else(|| book.version());
     let mut maker = Maker::new(&book, &grid, tables, program);
-    let limits = |p: P| Machine {
-        factor: tables.price(P::Machine).call,
-        cores: Cost { lo: 1.0, hi: options.cores.max(1) as f64 },
-        noticed: tables.price(p).call.lo * 1e6,
-        waiting: tables.price(p).call.hi * 1e6,
-    };
+    let limits =
+        |p: P| Machine { factor: tables.price(P::Machine).call, cores: Cost::new(1.0, options.cores.max(1) as f64), noticed: tables.price(p).call.lo * 1e6, waiting: tables.price(p).call.hi * 1e6 };
     // More cores than have ever helped do not help: a chain of steps, the memory and the program itself hold them back.
     let used = tables.price(P::CoresUsed).call;
     let cores = match &book.calc {
@@ -532,7 +529,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
         c => c.threads.filter(|n| *n > 0).unwrap_or(u32::MAX).min(options.cores.max(used.middle() as u32)),
     };
     // And hardly any computer on which this program runs has less than two.
-    let limits = |p: P| Machine { cores: Cost { lo: (cores.max(1) as f64).min(2.0), hi: (cores.max(1) as f64).min(used.hi).max((cores.max(1) as f64).min(2.0)) }, ..limits(p) };
+    let limits = |p: P| Machine { cores: Cost::new((cores.max(1) as f64).min(2.0), (cores.max(1) as f64).min(used.hi).max((cores.max(1) as f64).min(2.0))), ..limits(p) };
     let (machine, each_time) = (limits(P::Noticed), limits(P::NoticedTyping));
 
     // One plan for each different formula in each column.
@@ -546,7 +543,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     meter = Meter::stage(0.65, 0.75, cells.iter().map(|c| c.formulas).sum());
     let mut asked_for: Vec<(u16, Block, u64, u32)> = Vec::new();
     let mut tidy = 0;
-    let mut indexes: Vec<((Why, Place), u32, f64)> = Vec::new();
+    let mut indexes: Vec<((Why, Place), u32, Cost)> = Vec::new();
     let mut used_prices: Vec<bool> = vec![false; tables.prices.len()];
     let (mut all_work, mut measured_work) = (Cost::default(), Cost::default());
     let mut pool: BTreeMap<u64, Vec<u32>> = BTreeMap::new();
@@ -643,14 +640,15 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
                         x = if first_time { x } else { Cost::default() };
                         once += x.middle();
                         if let (Some(list), true) = (list, x.lo > 0.0) {
-                            indexes.push(((t.why, list), columns.len() as u32, x.lo));
+                            indexes.push(((t.why, list), columns.len() as u32, x));
                         }
                     }
                     used_prices[t.line()] |= x.hi > 0.0;
                     if x.hi.is_finite() {
-                        all_work += x;
-                        if tables.prices[t.line()].measured {
-                            measured_work += x;
+                        // Asked is where the time that is shown comes from: the way that was measured, not the other one that nobody has seen.
+                        all_work += x.seen();
+                        if tables.prices[t.shown()].measured {
+                            measured_work += x.seen();
                         }
                     }
                     work += x;
@@ -691,7 +689,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
                     let cost = plan.costs(x.terms, &grid, tables, at);
                     if !x.moves && !x.inside_same && rows > 1 && !plan.volatile && x.why != Why::Unknown {
                         let k = (rows - 1) as f64 / rows as f64;
-                        *patterns.entry(("same_in_every_row", x.func)).or_default() += Cost { lo: cost.lo * k, hi: cost.hi * k };
+                        *patterns.entry(("same_in_every_row", x.func)).or_default() += Cost::new(cost.lo * k, cost.hi * k);
                     }
                     if seen.contains(&x.hash) {
                         *patterns.entry(("same_work_twice", x.func)).or_default() += cost;
@@ -775,8 +773,10 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     // Several columns that search the same list can share one index. Then each of them carries only its part of making it.
     indexes.sort_unstable_by_key(|x| (x.0, x.1));
     for who in indexes.chunk_by(|a, b| a.0 == b.0).filter(|w| w.len() > 1) {
-        for (_, i, lo) in who {
-            columns[*i as usize].work.lo -= lo * (who.len() - 1) as f64 / who.len() as f64;
+        for (_, i, one) in who {
+            let (work, k) = (&mut columns[*i as usize].work, (who.len() - 1) as f64 / who.len() as f64);
+            work.lo -= one.lo * k;
+            work.above -= one.above * k;
         }
     }
     drop(indexes);
@@ -871,7 +871,8 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
         for (i, (_, sum, _)) in inputs.iter().zip(&p.typing) {
             // With two inputs both change: together at least as much as one of them, at most as much as both.
             let (b, one) = (&mut beside[i.0], sum.cost);
-            b.work = Cost { lo: b.work.lo.max(one.lo * b.cells as f64), hi: b.work.hi + one.hi * b.cells as f64 };
+            let n = b.cells as f64;
+            b.work = Cost { lo: b.work.lo.max(one.lo * n), hi: b.work.hi + one.hi * n, above: b.work.above.max(one.above * n), below: b.work.below + one.below * n };
             b.formulas = b.formulas.max(sum.formulas * b.cells);
         }
         for (x, sum, dearest) in &p.typing[inputs.len()..] {
@@ -910,7 +911,13 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     for (r, s) in roots.iter().zip(played.iter().flat_map(|p: &Played| &p.starts)) {
         match starts.iter_mut().find(|x| x.0 == place_of[*r]) {
             // Two columns of one block: together at least as much as one of them, at most as much as both.
-            Some(x) => x.1 = Sum { formulas: x.1.formulas.max(s.formulas), perhaps: 0, cost: Cost { lo: x.1.cost.lo.max(s.cost.lo), hi: x.1.cost.hi + s.cost.hi } },
+            Some(x) => {
+                x.1 = Sum {
+                    formulas: x.1.formulas.max(s.formulas),
+                    perhaps: 0,
+                    cost: Cost { lo: x.1.cost.lo.max(s.cost.lo), above: x.1.cost.above.max(s.cost.above), hi: x.1.cost.hi + s.cost.hi, below: x.1.cost.below + s.cost.below },
+                }
+            }
             None => starts.push((place_of[*r], *s)),
         }
     }
@@ -958,7 +965,7 @@ pub fn analyse(src: &mut dyn Source, tables: &Tables, options: &Options) -> Resu
     for (i, c) in columns.iter_mut().enumerate() {
         if c.not_read > 0 && verdicts[i].part != Part::Main {
             // A formula that was not understood has no price. The column is then never called harmless.
-            verdicts[i] = Verdict { part: Part::Unknown, sure: Sure::Low, proof: "formulas_not_understood", share: Cost { lo: verdicts[i].share.lo, hi: 1.0 } };
+            verdicts[i] = Verdict { part: Part::Unknown, sure: Sure::Low, proof: "formulas_not_understood", share: Cost::new(verdicts[i].share.lo, 1.0) };
         }
         c.verdict = verdicts[i];
         c.again_verdict = if c.again.any() { again_verdicts[i] } else { HARMLESS };
@@ -1272,7 +1279,7 @@ fn teams(columns: &mut [ColumnAnswer], place_of: &[usize], searches: &[Vec<usize
         let mut team: Vec<usize> = who.iter().map(|i| place_of[*i]).filter(|i| columns[*i].why == Why::Search && columns[*i].team.is_empty()).collect();
         team.dedup();
         // A column that does next to nothing of this search is not accused together with the others.
-        let most = team.iter().fold(Cost::default(), |m, i| Cost { lo: m.lo.max(columns[*i].work.lo), hi: m.hi.max(columns[*i].work.hi) });
+        let most = team.iter().fold(Cost::default(), |m, i| Cost::new(m.lo.max(columns[*i].work.lo), m.hi.max(columns[*i].work.hi)));
         team.retain(|i| columns[*i].work.lo >= SMALL * most.lo && columns[*i].work.hi >= SMALL * most.hi);
         if team.len() > 1 {
             for &i in &team {
@@ -1470,7 +1477,7 @@ fn second_look(
                                 values.get(ks, b.c0, b.r0)
                             });
                             let (lo, hi) = look::until(places, l.2, all, cell);
-                            sum += Cost { lo: if maybe { 0.0 } else { lo }, hi };
+                            sum += Cost::new(if maybe { 0.0 } else { lo }, hi);
                         }
                         // The borders of the plan were: one cell, and the whole list.
                         let rows = (s.at.b - s.at.a + 1) as f64;
@@ -1742,7 +1749,7 @@ fn whole_columns(grid: &Grid, plans: &[Plan], stretches: &[Stretch], columns: &m
     }
     for (c, hot) in columns.iter_mut().zip(hot) {
         if hot {
-            c.again = Sum { formulas: 0, perhaps: c.formulas, cost: Cost { lo: 0.0, hi: c.work.hi } };
+            c.again = Sum { formulas: 0, perhaps: c.formulas, cost: Cost::new(0.0, c.work.hi) };
         }
     }
 }
@@ -1948,8 +1955,8 @@ impl Answer {
                     0.0
                 }
             };
-            let rest = Cost { lo: self.total.lo - k.work.lo, hi: if k.work.hi.is_infinite() { f64::INFINITY } else { self.total.hi - k.work.hi } };
-            k.share = Cost { lo: part(k.work.lo, rest.hi), hi: part(k.work.hi, rest.lo) };
+            let rest = Cost::new(self.total.lo - k.work.lo, if k.work.hi.is_infinite() { f64::INFINITY } else { self.total.hi - k.work.hi });
+            k.share = Cost::new(part(k.work.lo, rest.hi), part(k.work.hi, rest.lo));
         }
         let mut v: Vec<Common> = kinds.into_values().filter(|k| k.share.hi >= SMALL).collect();
         v.sort_by(|a, b| b.work.middle().total_cmp(&a.work.middle()));

@@ -79,6 +79,9 @@ type Two = (Size, Size);
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Term {
     price: u32,
+    /// The line of the price table for the time that is shown. Another one than `price` only where the borders hold a way of working that nobody has measured;
+    /// `NONE`: in the measured way this piece of work does not exist.
+    shown: u32,
     part: Part,
     lo: Size,
     hi: Size,
@@ -255,6 +258,8 @@ pub struct Maker<'a> {
     compare_index: Option<bool>,
     /// The program is the one in which the lines for single functions were measured.
     mac: bool,
+    /// Goes into the next pieces of work: see `Term::shown`.
+    shown: Option<u32>,
 }
 
 fn mix(h: u64, x: u64) -> u64 {
@@ -315,6 +320,7 @@ impl<'a> Maker<'a> {
             search_index: since(P::SinceSearch),
             compare_index: since(P::SinceCompare),
             mac: version == Version::Mac,
+            shown: None,
         }
     }
     /// Rules for colours: nobody has seen that the program keeps an index for them, so none is counted on.
@@ -382,7 +388,7 @@ impl<'a> Maker<'a> {
         let whole = [lo, hi].iter().any(|s| s.area != NONE && matches!(self.plan.areas[s.area as usize].shape, Shape::Cols | Shape::Rows));
         let lo = if ctx.maybe { ZERO } else { lo };
         let times = self.often(ctx.times);
-        self.plan.terms.push(Term { price: price as u32, part, lo, hi, times, log: false, once: part == Part::Row, why, func, grow, across, whole });
+        self.plan.terms.push(Term { price: price as u32, shown: self.shown.unwrap_or(price as u32), part, lo, hi, times, log: false, once: part == Part::Row, why, func, grow, across, whole });
     }
     fn small(&mut self, p: P, n: f64, ctx: &Ctx) {
         self.work(p as usize, Part::Call, fixed(n), fixed(n), ctx, Why::Small, NONE);
@@ -1331,23 +1337,31 @@ impl<'a> Maker<'a> {
         // An index only exists for lists that stand still, and only in newer versions. The measured lines for "greater than" and for patterns
         // hold for every version.
         // Excel for the Mac read every cell when it was measured. Microsoft says that Excel for Windows keeps an index here, and nobody has measured that one:
-        // then the line without an index is only the dear end.
+        // then the line without an index is only the dear end. The time that is shown is always the measured one: Microsoft's own example (1,200 formulas over a
+        // million cells, 20 seconds before and 8 seconds with the index) lies much nearer to it than to the cheap end.
         let no_index = |l: usize| self.tables.prices[l].row.hi <= 0.0;
         let (cheap, dear) = match (exact, self.compare_index) {
             _ if grow => (running, running),
             (Some(l), _) if kind != Kind::Equal => (l, l),
             (Some(l), _) if self.mac && still => (l, l),
-            (_, Some(false)) => (running, running),
             _ if !still => (running, running),
+            // Without an index an old program reads every cell too. What was measured for that belongs between the borders.
+            (Some(l), Some(false)) if no_index(l) => (if self.tables.prices[l].cell.lo < self.tables.prices[running].cell.lo { l } else { running }, running),
+            (_, Some(false)) => (running, running),
             (Some(l), Some(true)) => (if no_index(l) { P::IndexCompare as usize } else { l }, l),
             (Some(l), None) => (if no_index(l) { P::IndexCompare as usize } else { l }, running),
             (None, v) => (P::IndexCompare as usize, if v == Some(true) { P::IndexCompare as usize } else { plain }),
         };
-        let exact = cheap >= P::Last as usize;
+        let holds_all = |l: usize| l >= P::Last as usize; // measured lines hold the adding up already
+        let measured = exact.filter(|l| kind == Kind::Equal && !grow && still && no_index(*l)).map(|l| l as u32);
+        let exact = holds_all(cheap) && holds_all(dear);
+        self.shown = measured;
         self.work(cheap, Part::Call, ONE, ZERO, &often, Why::Compare, func);
         self.work(dear, Part::Call, ZERO, ONE, &often, Why::Compare, func);
         for v in lists {
+            self.shown = measured;
             self.asked(v, &often, func, Why::Compare, cheap, dear);
+            self.shown = None;
             if !(kind == Kind::Pattern && exact) {
                 // Texts that a formula has made: in the real program one such list needed nine times as long as typed texts of the same number, and nobody
                 // knows yet why. So the dearest comparison that was measured, the one with a pattern, is its upper border.
@@ -1355,6 +1369,7 @@ impl<'a> Maker<'a> {
                 self.patterns(v, star.max(made), &often, func, Why::Compare);
             }
         }
+        self.shown = None;
         for &(what, v, _) in got.iter().filter(|g| g.0 == b's') {
             debug_assert_eq!(what, b's');
             // SUMIF with two areas of different size is always calculated again.
@@ -1367,8 +1382,9 @@ impl<'a> Maker<'a> {
                 _ => continue,
             };
             if !exact {
-                // Measured lines hold the adding up already.
+                self.shown = measured.map(|_| NONE);
                 self.work(P::Read as usize, Part::Cell, ZERO, most, &often, if matches!(v, Val::Place(_)) { Why::Place } else { Why::Compare }, func);
+                self.shown = None;
             }
             self.reads(ZERO, Size { what: if most.area == NONE { most.what } else { What::Used }, ..most }, &often);
         }
@@ -2143,6 +2159,14 @@ impl Term {
     pub fn line(&self) -> usize {
         self.price as usize
     }
+    /// The line on which the time that is shown rests.
+    pub fn shown(&self) -> usize {
+        if self.shown == NONE {
+            self.price as usize
+        } else {
+            self.shown as usize
+        }
+    }
 }
 impl Plan {
     fn many(&self, g: &Grid, s: Size, at: At, r: u32) -> f64 {
@@ -2220,7 +2244,12 @@ impl Plan {
             let times = |i: usize| if k == 0 { l[i].0 } else { l[i].1 };
             price * self.product(g, at, [s, times(0), times(1)], t.log, k == 1)
         };
-        Cost { lo: part(p.lo, t.lo, 0), hi: part(p.hi, t.hi, 1) }
+        let c = Cost::new(part(p.lo, t.lo, 0), part(p.hi, t.hi, 1));
+        if t.shown == t.price {
+            return c;
+        }
+        let s = if t.shown == NONE { Cost::default() } else { tables.prices[t.shown as usize].part(t.part) };
+        Cost { above: part(s.lo, t.lo, 0) - c.lo, below: c.hi - part(s.hi, t.hi, 1), ..c }
     }
     /// Several pieces of work together, without those that are done once.
     pub fn costs(&self, range: (u32, u32), g: &Grid, tables: &Tables, at: At) -> Cost {

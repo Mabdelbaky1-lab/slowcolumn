@@ -5,7 +5,7 @@ from xlsx import Book, F, Sheet, name
 ALL, WANT = {}, {}
 
 NOT_HERE = {
-    **dict.fromkeys(['ans.wait', 'ans.wait.maybe', 'ans.wait.mine', 'ans.each', 'ans.each.maybe', 'ans.calculated.mine'], 'the words for {wait} and {each}: the page and the command line choose them, words.rs'),
+    **dict.fromkeys(['ans.wait', 'ans.wait.maybe', 'ans.wait.likely', 'ans.wait.mine', 'ans.each', 'ans.each.maybe', 'ans.each.likely', 'ans.calculated.mine'], 'the words for {wait} and {each}: the page and the command line choose them, words.rs'),
     **dict.fromkeys(['ans.manual', 'ans.once'], 'only when a person switches to the view "after each change"'),
     'ans.fine.partly': 'an unread formula has no time, so the answer is ans.unknown today. The row stays for an engine that knows better',
     'ans.unsure': 'not used: ans.likely with but.unknown says the same and fits to every form',
@@ -492,3 +492,29 @@ def many_kinds_of_parts():
 def a_connection_in_a_quick_file():
     link = ('<connections xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><connection id="1" name="x" type="5"/></connections>', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/connections')
     return Book(Sheet('Plan').put('A', 1, 1).put('B', 1, F('A1+1', 2)), parts={'xl/connections.xml': link})
+
+
+def block(formula, rows=600):
+    """The same formula in three columns side by side: 600 rows are 1,800 cells, and nobody may call them 1,800 rows"""
+    d = Sheet('Data')
+    for c, first in ((1, 'Shop'), (2, 'Amount'), (3, 'Tax'), (4, 'Total')):
+        d.put(c, 1, first).fill(c, 2, 3001, (lambda r: 'Shop %d' % r) if c == 1 else (lambda r: r * 7 % 3001))
+    s = Sheet('Report').fill('A', 2, rows + 1, lambda r: 'Shop %d' % (r * 5))
+    for c, key in zip('BCD', 'FGH'):
+        s.fill(c, 2, rows + 1, lambda r: F(formula.replace('KEY', key + str(r)) % ((r,) if '%d' in formula else ()), 1)).fill(key, 2, rows + 1, lambda r: 'Shop %d' % (r * 5))
+    return Book(s, d)
+
+
+@book()
+def a_block_of_sums():
+    return block('SUMIFS(Data!$B$2:$B$3001,Data!$A$2:$A$3001,$A%d)')
+
+
+@book()
+def a_block_of_searches():
+    return block('INDEX(Data!$B$2:$B$3001,MATCH(KEY,Data!$A$2:$A$3001,0))')
+
+
+@book()
+def a_block_of_ranks():
+    return block('RANK(ROW()+$E%d,Data!$B$2:$B$3001)')
