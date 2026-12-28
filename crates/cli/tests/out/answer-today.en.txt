@@ -12,22 +12,41 @@ repeats up to about 5 seconds of it.
    640 cells hold this formula, and each reads 4 million cells.
    Now
      =SUMPRODUCT((Orders!$B:$B=$A2)*(Orders!$F:$F=$H$1)*(Orders!$G:$G=$H$2),Orders!$E:$E)
-   We know a faster formula for this. It has not passed our test in the real
-   Excel yet, so we do not show it.
+   Write instead
+     =SUMIFS(Orders!$E:$E,Orders!$B:$B,$A2,Orders!$F:$F,$H$1,Orders!$G:$G,$H$2)
+   Same result in this file. We looked: no search value holds * ? ~ or begins
+   with < > =; no search value is empty, and no number or date is stored as
+   text; no search value is 0, TRUE or FALSE, and no search number has a
+   fraction or more than 15 digits; no key and no amount is an error; no
+   search value holds invisible characters or is longer than 255 characters.
+   Later: If an error gets into the amounts later, SUMPRODUCT shows it. SUMIFS
+   leaves it out without a word.
 
 2. Every cell goes through the whole list
    Items!B2:B211, Pieces, about 16%, about 1 second
    210 cells hold this formula, and each reads 2 million cells.
    Now            =SUMPRODUCT(--(Orders!$C:$C=$A2),Orders!$D:$D)
-   We know a faster formula for this. It has not passed our test in the real
-   Excel yet, so we do not show it.
+   Write instead  =SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2)
+   Same result in this file. We looked: no search value holds * ? ~ or begins
+   with < > =; no search value is empty, and no number or date is stored as
+   text; no search value is 0, TRUE or FALSE, and no search number has a
+   fraction or more than 15 digits; no key and no amount is an error; no
+   search value holds invisible characters or is longer than 255 characters.
+   Later: If an error gets into the amounts later, SUMPRODUCT shows it. SUMIFS
+   leaves it out without a word.
 
 3. Every cell goes through the whole list
    Report!C2:C641, Orders, about 13%, less than 1 second
    640 cells hold this formula, and each reads 400,000 cells.
    Now            =SUMPRODUCT((Orders!$B$2:$B$400000=$A2)*1)
-   We know a faster formula for this. It has not passed our test in the real
-   Excel yet, so we do not show it.
+   Write instead  =COUNTIFS(Orders!$B$2:$B$400000,$A2)
+   Same result in this file. We looked: no search value holds * ? ~ or begins
+   with < > =; no search value is empty, and no number or date is stored as
+   text; no search value is 0, TRUE or FALSE, and no search number has a
+   fraction or more than 15 digits; no key and no amount is an error; no
+   search value holds invisible characters or is longer than 255 characters.
+   Later: If an error gets into the list later, SUMPRODUCT shows it. COUNTIFS
+   leaves it out without a word.
 
 These times are for the one Mac on which we measured Excel. Another computer
 often needs several times as long, and we have not measured Excel for Windows

@@ -168,7 +168,10 @@
      "K20"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUM(OFFSET(C2,-1,0),B2)",
+    "cell": "C2",
+    "fill_to": "C60001"
    },
    "in_circles": 0,
    "one_core": false,
@@ -502,12 +505,61 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "grow.how",
+      "with": {
+       "total": {
+        "count": "say.cells",
+        "n": 120000
+       }
+      }
+     },
+     {
+      "key": "grow.offset",
+      "with": {
+       "part": {
+        "fixed": "OFFSET(…,-1,0)"
+       }
+      }
+     },
+     {
+      "key": "grow.rounding",
+      "with": {}
+     }
+    ],
+    "checked": [
+     {
+      "key": "grow.check.rows",
+      "with": {
+       "n": {
+        "n": 60000
+       }
+      }
+     },
+     {
+      "key": "grow.check.start",
+      "with": {
+       "cell": {
+        "cell": "C1",
+        "sheet": 1
+       }
+      }
+     },
+     {
+      "key": "grow.check.table",
+      "with": {}
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "grow.later",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",

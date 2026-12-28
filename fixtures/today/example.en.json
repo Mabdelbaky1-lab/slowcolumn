@@ -250,7 +250,10 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUMIFS(Orders!$E:$E,Orders!$B:$B,$A2,Orders!$F:$F,$H$1,Orders!$G:$G,$H$2)",
+    "cell": "B2",
+    "fill_to": "B641"
    },
    "in_circles": 0,
    "one_core": false,
@@ -445,7 +448,10 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2)",
+    "cell": "B2",
+    "fill_to": "B211"
    },
    "in_circles": 0,
    "one_core": false,
@@ -639,7 +645,10 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=COUNTIFS(Orders!$B$2:$B$400000,$A2)",
+    "cell": "C2",
+    "fill_to": "C641"
    },
    "in_circles": 0,
    "one_core": false,
@@ -1684,12 +1693,63 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "product.how",
+      "with": {}
+     },
+     {
+      "key": "product.whole",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 9607
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 4194307
+       }
+      }
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "product.later.error",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",
@@ -1724,12 +1784,63 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "product.how",
+      "with": {}
+     },
+     {
+      "key": "product.whole",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 4803
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 2097153
+       }
+      }
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "product.later.error",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",
@@ -1764,12 +1875,50 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "product.how.count",
+      "with": {}
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "product.later.count",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",

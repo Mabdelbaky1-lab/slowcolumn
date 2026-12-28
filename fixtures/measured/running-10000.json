@@ -166,7 +166,7 @@
      "K20"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUM(OFFSET(C2,-1,0),B2)",
     "cell": "C2",
     "fill_to": "C10001"

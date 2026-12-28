@@ -261,7 +261,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS(Invoices!$D:$D,Invoices!$C:$C,$A2,Invoices!$A:$A,\"<\"&TODAY()-30)",
     "cell": "B2",
     "fill_to": "B201"

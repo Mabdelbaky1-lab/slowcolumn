@@ -24,8 +24,7 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 
 ### العمود، والسبب، ومعادلة أخرى
 
-<!-- REPEAT 1: node tools/pictures.mjs again, when the formulas are confirmed. Then this picture shows the new formula. The prices are done -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-ar-dark.png"><img src="docs/pictures/change-ar-light.png" width="780" alt="النصيحة الأولى في المثال، العمود B، 71 بالمئة: كل خلية تمر على القائمة كلها. السبب: 640 خلية فيها هذه المعادلة، وكل منها تقرأ 4 ملايين خلية. وتحته المعادلة الحالية، ثم درجة التأكد."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-ar-dark.png"><img src="docs/pictures/change-ar-light.png" width="780" alt="النصيحة الأولى في المثال، العمود B، 71 بالمئة: كل خلية تمر على القائمة كلها. السبب: 640 خلية فيها هذه المعادلة، وكل منها تقرأ 4 ملايين خلية. وتحته المعادلة الحالية، ثم المعادلة البديلة SUMIFS، مع ملاحظة أن النتيجة تبقى نفسها في هذا الملف."></picture></p>
 
 في المثال 640 صفًا في ورقة «التقرير»، يمر كل منها على أربعة أعمدة كاملة بكل صفوفها، وعددها 1,048,576. ومجموع ذلك 2.7 مليار خلية، وكلها تقريبًا فارغة. أما المعادلة الأخرى فتتوقف عند آخر صف مستخدم وتعطي النتائج نفسها.
 
@@ -65,7 +64,7 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 
 لا تكتفِ بكلامنا، فإكسل على جهازك يستطيع التحقق من الأمرين:
 
-<!-- REPEAT 5: only when both workbooks were opened in the real Excel and agree -->
+<!-- REPEAT 5: as in README.md -->
 
 - **هل تبقى النتيجة نفسها؟** افتح [same-result.xlsx](proof-workbooks/same-result.xlsx). فيه 88 زوجًا، في كل زوج معادلة بطيئة وأخرى أسرع، والخلية B1 في ورقة <bdi>Answers</bdi> تعدّ الأزواج التي لا يوافقنا فيها إكسل على جهازك.
 - **هل هي أسرع؟** نزّل من [صفحة التدريب](https://mabdelbaky1-lab.github.io/slowcolumn/ar/practice/) ملفًا بطيئًا ونسخته المُصلحة، وافتحهما، واضغط <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> في كل منهما، واستخدم ساعة إيقاف.

@@ -261,7 +261,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS('الفواتير'!$D:$D,'الفواتير'!$C:$C,$A2,'الفواتير'!$A:$A,\"<\"&TODAY()-30)",
     "cell": "B2",
     "fill_to": "B201"

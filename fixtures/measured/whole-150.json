@@ -345,7 +345,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2,Orders!$B:$B,B$1)",
     "cell": "B2",
     "fill_to": "M151"

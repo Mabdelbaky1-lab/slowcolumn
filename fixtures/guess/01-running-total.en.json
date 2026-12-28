@@ -167,7 +167,10 @@
      "K13"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUM(C1,B2)",
+    "cell": "C2",
+    "fill_to": "C60001"
    },
    "in_circles": 0,
    "one_core": false,
@@ -509,11 +512,60 @@
       }
      }
     ],
-    "offer": {
-     "is": "unproven"
+    "warn": {
+     "key": "grow.later.simple",
+     "with": {
+      "cell": {
+       "cell": "C2",
+       "sheet": 1
+      }
+     }
     },
-    "how": [],
-    "checked": [],
+    "offer": {
+     "is": "formula"
+    },
+    "how": [
+     {
+      "key": "grow.how.simple",
+      "with": {
+       "total": {
+        "count": "say.cells",
+        "n": 120000
+       }
+      }
+     },
+     {
+      "key": "grow.simple.why",
+      "with": {}
+     },
+     {
+      "key": "grow.rounding",
+      "with": {}
+     }
+    ],
+    "checked": [
+     {
+      "key": "grow.check.rows",
+      "with": {
+       "n": {
+        "n": 60000
+       }
+      }
+     },
+     {
+      "key": "grow.check.start",
+      "with": {
+       "cell": {
+        "cell": "C1",
+        "sheet": 1
+       }
+      }
+     },
+     {
+      "key": "grow.check.table",
+      "with": {}
+     }
+    ],
     "broken": [],
     "later": [],
     "sure": [

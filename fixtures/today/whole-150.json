@@ -345,7 +345,10 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2,Orders!$B:$B,B$1)",
+    "cell": "B2",
+    "fill_to": "M151"
    },
    "in_circles": 0,
    "one_core": false,
@@ -1106,12 +1109,63 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "product.how",
+      "with": {}
+     },
+     {
+      "key": "product.whole",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 9005
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 3145730
+       }
+      }
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "product.later.error",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",

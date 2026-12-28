@@ -168,7 +168,7 @@ A change of the engine begins with a workbook that shows the fault. Add it to `i
 ## What nobody has proven
 
 1. What `prices.md` marks as an estimate was not measured. The rest was measured once, on one Mac. Excel for Windows was not measured at all.
-2. "The same result" was checked against a model of Microsoft's written rules. The proof workbooks ask the real Excel, and until they have agreed no formula is shown.
+2. "The same result" was checked against a model of Microsoft's written rules, and the proof workbooks asked the real Excel: all 69 lines with an expectation agree in Excel 16.118 for the Mac, after the model was repaired for three of them. In Excel for Windows nobody has opened them yet. A new kind of formula is not shown before its lines agree.
 3. How Excel deals out the work to the cores is not public. The number of useful cores is a border that comes from the order of calculation.
 4. How often Excel makes an index again, and how many rounds a circle needs: only borders.
 5. Text functions on very long texts can need more time than their upper price.

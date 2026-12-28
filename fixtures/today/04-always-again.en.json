@@ -261,7 +261,10 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false
+    "proven": true,
+    "write": "=SUMIFS(Invoices!$D:$D,Invoices!$C:$C,$A2,Invoices!$A:$A,\"<\"&TODAY()-30)",
+    "cell": "B2",
+    "fill_to": "B201"
    },
    "in_circles": 0,
    "one_core": false,
@@ -886,12 +889,84 @@
      }
     ],
     "offer": {
-     "is": "unproven"
+     "is": "formula"
     },
-    "how": [],
-    "checked": [],
+    "how": [
+     {
+      "key": "product.how",
+      "with": {}
+     },
+     {
+      "key": "product.whole",
+      "with": {
+       "n": {
+        "count": "say.cells",
+        "n": 9004
+       },
+       "total": {
+        "count": "say.cells",
+        "n": 3145729
+       }
+      }
+     },
+     {
+      "key": "product.again",
+      "with": {}
+     }
+    ],
+    "checked": [
+     {
+      "key": "product.check.words",
+      "with": {
+       "any": {
+        "fixed": "* ? ~"
+       },
+       "first": {
+        "fixed": "< > ="
+       }
+      }
+     },
+     {
+      "key": "product.check.empty",
+      "with": {}
+     },
+     {
+      "key": "product.check.exact",
+      "with": {}
+     },
+     {
+      "key": "product.check.errors",
+      "with": {}
+     },
+     {
+      "key": "product.check.plain",
+      "with": {}
+     },
+     {
+      "key": "product.check.compare",
+      "with": {
+       "col": {
+        "columns": [
+         "2!A"
+        ]
+       },
+       "sheet": {
+        "sheet": 2
+       }
+      }
+     }
+    ],
     "broken": [],
-    "later": [],
+    "later": [
+     {
+      "key": "product.later.error",
+      "with": {}
+     },
+     {
+      "key": "product.later.compare",
+      "with": {}
+     }
+    ],
     "sure": [
      {
       "key": "sure.high",

@@ -23,7 +23,7 @@ def save(source, target, answer):
         if answer: out.writestr('xl/sharedStrings.xml', '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">%s</sst>' % ''.join('<si><t>%s</t></si>' % t for t in texts))
 def run(folder, one, two):
     save(os.path.join(HERE, 'same-result.xlsx'), os.path.join(folder, 'a.xlsx'), one); save(os.path.join(HERE, 'same-result-own-column.xlsx'), os.path.join(folder, 'b.xlsx'), two)
-    offers = os.path.join(folder, 'offers.tsv'); open(offers, 'w').write(open(os.path.join(HERE, '..', 'crates', 'core', 'offers.tsv')).read())
+    offers = os.path.join(folder, 'offers.tsv'); open(offers, 'w').write(open(os.path.join(HERE, '..', 'crates', 'core', 'offers.tsv')).read().replace('\tproven\t', '\tnot_yet\t'))
     p = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'take_proof.py'), os.path.join(folder, 'a.xlsx'), os.path.join(folder, 'b.xlsx'), offers, '--day', '2026-12-28', '--write'], capture_output=True, text=True)
     return p.returncode, {l.split('\t')[0] for l in open(offers) if '\tproven\t' in l}, p.stdout + p.stderr
 right = lambda n, says: (True, 'new: read column F') if says == '?' else (says == '1', 'as we think')

@@ -18,6 +18,7 @@ def as_number(s):                                    # text that looks like a nu
     try: return float(s.strip()) if re.fullmatch(r'\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*', s) else None
     except ValueError: return None
 def shown(x): return ('%.15g' % x)                   # a number joined to text keeps 15 digits
+same15 = lambda x: float(shown(x))                   # and two numbers are compared by 15 digits, by "=" and by a condition: seen in Excel 16.118 on 2026-12-28, lines 43, 63 and 67
 def plus(a, b):
     for v in (a, b):
         if iserr(v): return v
@@ -50,7 +51,7 @@ def eq(a, b):                                        # the = sign between two va
     if b is None: b = '' if isinstance(a, str) else (False if isinstance(a, bool) else 0)
     if isinstance(a, bool) != isinstance(b, bool): return False
     if isinstance(a, str) != isinstance(b, str): return False
-    return a.lower() == b.lower() if isinstance(a, str) else a == b
+    return a.lower() == b.lower() if isinstance(a, str) else a == b if isinstance(a, bool) else same15(a) == same15(b)
 def wild(p):
     out, i = '', 0
     while i < len(p):
@@ -69,9 +70,11 @@ def crit(c):                                         # what SUMIFS and COUNTIF m
     if iserr(x): return lambda v: v == x
     if isinstance(x, bool): return lambda v: isinstance(v, bool) and v == x
     if isnum(x):
+        x = same15(x)
         def f(v):
             if isinstance(v, str): v = as_number(v) if op in ('=', '<>') else None     # "007" counts as 7
             if not isnum(v): return op == '<>'
+            v = same15(v)
             return {'=': v == x, '<>': v != x, '<': v < x, '>': v > x, '<=': v <= x, '>=': v >= x}[op]
         return f
     if x == '' and op == '=': return lambda v: v is None or v == '' if c != '' else v is None or v == ''
@@ -128,10 +131,10 @@ rank = lambda v: (0, v) if isnum(v) else (1, v.lower()) if isinstance(v, str) el
 def MATCH1(x, a):                                    # nearest, halves the list again and again
     if iserr(x): return x
     if x is None: x = 0.0
-    lo, hi, k = 0, len(a), rank(x)
-    while lo < hi:
+    lo, hi, k = 0, len(a) - 1, rank(x)                # the middle is the last-but-one half, as line 49 shows: of eight rows it asks the fourth first
+    while lo <= hi:
         m = (lo + hi) // 2; v = a[m]
-        if v is None or iserr(v) or rank(v) > k: hi = m
+        if v is None or iserr(v) or rank(v) > k: hi = m - 1
         else: lo = m + 1
     return lo - 1 if lo and rank(a[lo - 1])[0] == k[0] else NA
 def pick(r, i): return i if iserr(i) else (0 if r[i] is None else r[i])

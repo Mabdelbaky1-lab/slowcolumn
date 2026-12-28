@@ -250,7 +250,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS('الطلبات'!$E:$E,'الطلبات'!$B:$B,$A2,'الطلبات'!$F:$F,$H$1,'الطلبات'!$G:$G,$H$2)",
     "cell": "B2",
     "fill_to": "B641"
@@ -448,7 +448,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS('الطلبات'!$D:$D,'الطلبات'!$C:$C,$A2)",
     "cell": "B2",
     "fill_to": "B211"
@@ -645,7 +645,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=COUNTIFS('الطلبات'!$B$2:$B$400000,$A2)",
     "cell": "C2",
     "fill_to": "C641"

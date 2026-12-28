@@ -345,7 +345,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS('الطلبات'!$D:$D,'الطلبات'!$C:$C,$A2,'الطلبات'!$B:$B,B$1)",
     "cell": "B2",
     "fill_to": "M61"

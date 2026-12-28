@@ -2,9 +2,9 @@
 # Anything else: the engine says that a quicker form exists, and shows no formula. Only proof-workbooks/take_proof.py writes here, from proof workbooks that were
 # opened and saved in the real program.
 # kind	state	lines in the proof workbooks	program	day
-running_total	not_yet	own 1-5	-	-
-running_total_simple	not_yet	1-4, 6	-	-
-conditional_sum	not_yet	11-15, 18-30 without 20, 35-43, 64-66, 68, 74	-	-
-conditional_count	not_yet	the same and 69-71	-	-
-asked_twice_na	not_yet	56, 72	-	-
-asked_twice_error	not_yet	57, 73	-	-
+running_total	proven	own 1-5	version 16.118, mac	2026-12-28
+running_total_simple	proven	1-4, 6	version 16.118, mac	2026-12-28
+conditional_sum	proven	11-15, 18-30 without 20, 35-43, 64-66, 68, 74	version 16.118, mac	2026-12-28
+conditional_count	proven	the same and 69-71	version 16.118, mac	2026-12-28
+asked_twice_na	proven	56, 72	version 16.118, mac	2026-12-28
+asked_twice_error	proven	57, 73	version 16.118, mac	2026-12-28

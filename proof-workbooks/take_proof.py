@@ -1,12 +1,14 @@
 #!/usr/bin/python3 -I
 """Takes the answers of the real program into core/offers.tsv.
 
-    take_proof.py SAVED/same-result.xlsx SAVED/same-result-own-column.xlsx offers.tsv [--day 2026-12-28] [--write]
+    take_proof.py SAVED/same-result.xlsx SAVED/same-result-own-column.xlsx offers.tsv [--day 2026-12-28] [--write] [--model-of-today]
 
 The two workbooks must have been opened in the real program and saved there: only then they hold results. Without --write it only says what it would do.
 A kind of formula is "proven" when every line below that belongs to it came out as the model says, and when the lines without an expectation that are named
-under "must be the same" say TRUE in column F. Everything else stays "not_yet", with the reason. Standard library only."""
-import re, sys, zipfile
+under "must be the same" say TRUE in column F. Everything else stays "not_yet", with the reason. Standard library only.
+--model-of-today: the model was repaired after the workbooks had been opened. Then the numbers that the real program has calculated are compared with the model as it
+is now, and not with the old expectation inside the workbook. Every line is asked again, not only the repaired one, and the formulas must still be those of make_proof.py."""
+import os, re, sys, zipfile
 import xml.etree.ElementTree as ET
 NS = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 SUMS = [11, 12, 13, 14, 15, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 35, 36, 37, 38, 39, 40, 41, 42, 43, 64, 65, 66, 68, 74]
@@ -34,6 +36,32 @@ def answers(path):
     return cells['C1'], out
 
 
+def again(path, have, tests, M):
+    """have: line -> (same result, verdict, words). The verdict is made new from what the real program shows in the columns D and E of the sheet Cells"""
+    with zipfile.ZipFile(path) as z:
+        shared = [''.join(t.text or '' for t in si.iter(NS + 't')) for si in ET.fromstring(z.read('xl/sharedStrings.xml'))]
+        cells, texts = {}, {}
+        for c in ET.fromstring(z.read('xl/worksheets/sheet2.xml')).iter(NS + 'c'):
+            v, f, t = c.find(NS + 'v'), c.find(NS + 'f'), c.get('t')
+            if v is not None and v.text is not None:
+                cells[c.get('r')] = shared[int(v.text)] if t == 's' else M.E(v.text) if t == 'e' else v.text == '1' if t == 'b' else v.text if t == 'str' else float(v.text)
+            if f is not None and f.text:
+                texts[c.get('r')] = f.text
+    out = {}
+    for n, test in enumerate(tests, 1):
+        s = 11 * n - 8
+        name = {'A': '$A$%d:$A$%d' % (s, s + 7), 'B': '$B$%d:$B$%d' % (s, s + 7), 'C': '$C$%d:$C$%d' % (s, s + 7), 'x': '$K$%d' % s, 'y': '$L$%d' % s, 'r': s, 's': s, 'e': s + 7, 'u': s - 1, 't': s - 1}
+        for column, formula in (('D', test['slow']), ('E', test['fast'])):
+            if texts.get('%s%d' % (column, s), '').replace(' ', '') != formula.format(**name).replace(' ', ''):
+                sys.exit('line %d: the workbook asks %s, make_proof.py asks %s' % (n, texts.get('%s%d' % (column, s)), formula.format(**name)))
+        same, says, words = have[n]
+        if test['model'] and says != 'function not known here':
+            right = all(M.near(cells.get('%s%d' % (c, s + j), 0), 0 if m is None else m) for c, l in zip('DE', test['model']) for j, m in enumerate(l))
+            says = 'as we think' if right else 'LOOK HERE'
+        out[n] = (same, says, words)
+    return out
+
+
 def judge(main, own):
     have, result = {'main': main, 'own': own}, {}
     for kind, (book, lines, same) in KINDS.items():
@@ -53,6 +81,11 @@ def main():
     if len(a) != 3:
         sys.exit(__doc__)
     (version, m), (_, o) = answers(a[0]), answers(a[1])
+    if '--model-of-today' in sys.argv:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import make_proof as P
+        m, o = again(a[0], m, P.TESTS, P.M), again(a[1], o, P.OWN, P.M)
+        print('%d lines asked again with the model of today, %d differ' % (len(m) + len(o), sum(x[1] == 'LOOK HERE' for x in [*m.values(), *o.values()])))
     out, result = [], judge(m, o)
     for l in open(a[2], encoding='utf-8').read().split('\n'):
         k = l.split('\t')

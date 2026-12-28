@@ -19,8 +19,7 @@ Drop your file on the page, or press “Try an example” there. Your browser re
 
 ### The column, the reason, and another formula
 
-<!-- REPEAT 1: node tools/pictures.mjs again, when the formulas are confirmed. Then this picture shows the new formula. The prices are done -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-en-dark.png"><img src="docs/pictures/change-en-light.png" width="780" alt="The first advice for the example, column B, 71 percent: Every cell goes through the whole list. Why: 640 cells hold this formula, and each reads 4 million cells. Below stands the formula, a SUMPRODUCT over whole columns, and how sure the answer is."></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-en-dark.png"><img src="docs/pictures/change-en-light.png" width="780" alt="The first advice for the example, column B, 71 percent: Every cell goes through the whole list. Why: 640 cells hold this formula, and each reads 4 million cells. Below stand the formula of today, a SUMPRODUCT over whole columns, and what to write instead: SUMIFS, with the note that the result is the same in this file."></picture></p>
 
 In the example, 640 rows of the sheet “Report” each go through four whole columns, all 1,048,576 rows of them. Together that is 2.7 billion cells, and nearly all of them are empty. The other formula stops at the last used row and gives the same results.
 
@@ -60,7 +59,7 @@ It cannot see your computer, your add-ins, macros, or data that comes from other
 
 Do not take our word for it. Your own Excel can check both promises:
 
-<!-- REPEAT 5: only when both workbooks were opened in the real Excel and agree -->
+<!-- REPEAT 5: Excel 16.118 for the Mac has opened both workbooks and agrees in all lines that hold an expectation. Three of them held a wrong expectation of ours, so the workbooks were made again. Open them once more: cell B1 has to say 0 -->
 
 - **Same result?** Open [same-result.xlsx](proof-workbooks/same-result.xlsx). It holds 88 pairs of a slow and a faster formula, and cell B1 of the sheet Answers counts the pairs in which your Excel does not agree with us.
 - **Faster?** Load a slow practice file and its repaired copy from the [practice page](https://mabdelbaky1-lab.github.io/slowcolumn/practice/), press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in both, and use a stopwatch.

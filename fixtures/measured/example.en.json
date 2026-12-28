@@ -250,7 +250,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS(Orders!$E:$E,Orders!$B:$B,$A2,Orders!$F:$F,$H$1,Orders!$G:$G,$H$2)",
     "cell": "B2",
     "fill_to": "B641"
@@ -448,7 +448,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2)",
     "cell": "B2",
     "fill_to": "B211"
@@ -645,7 +645,7 @@
      "K21"
     ],
     "same_result": true,
-    "proven": false,
+    "proven": true,
     "write": "=COUNTIFS(Orders!$B$2:$B$400000,$A2)",
     "cell": "C2",
     "fill_to": "C641"

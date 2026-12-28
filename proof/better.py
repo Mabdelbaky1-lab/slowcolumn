@@ -49,7 +49,12 @@ def equal(a, b):
         return False
     if isinstance(a, str) and WORLD['equal']:
         return plain(a.lower()) == plain(b.lower())
-    return a.lower() == b.lower() if isinstance(a, str) else a == b
+    return a.lower() == b.lower() if isinstance(a, str) else a == b if isinstance(a, bool) else digits(a) == digits(b)
+
+
+def digits(x):
+    """Two numbers are compared by 15 digits, by "=" and by a condition: seen in Excel 16.118 on 28 December 2026"""
+    return float('%.15g' % x)
 
 
 def larger(a, b):
@@ -127,10 +132,15 @@ def criterion(op, c):
     if isinstance(x, bool):
         return lambda v: isinstance(v, bool) and v == x
     if isnum(x):
+        c0 = x
+
         def number(v):
             if isinstance(v, str) and sign == '=':
                 v = as_number(v)
-            return isnum(v) and {'=': v == x, '<': v < x, '>': v > x, '<=': v <= x, '>=': v >= x}.get(sign, v != x)
+            if not isnum(v):
+                return False
+            v, x = digits(v), digits(c0)
+            return {'=': v == x, '<': v < x, '>': v > x, '<=': v <= x, '>=': v >= x}.get(sign, v != x)
         return number
     if x == '' and sign in ('=', '<>'):
         return lambda v: (v is None or v == '') == (sign == '=')
