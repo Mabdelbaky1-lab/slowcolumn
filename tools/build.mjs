@@ -16,7 +16,7 @@ import { texts } from './texts.mjs'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), SITE = join(ROOT, 'site'), SAMPLES = join(ROOT, 'samples', 'out')
 const LANGS = ['en', 'ar'], TWELVE = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'))
 // What a page may weigh at most, as it is and packed with gzip
-const LIMITS = { tool: [2.7e6, 1.15e6], practice: [6.9e6, 3.7e6] }
+const LIMITS = { tool: [2.4e6, 1.1e6], practice: [6.6e6, 3.6e6] }
 // The scripts of the page, in the order in which they need each other
 const SCRIPTS = ['old', 'picture', 'words', 'adapter', 'card', 'compare', 'outside', 'answer', 'share', 'manager', 'main']
 
@@ -28,10 +28,8 @@ const ask = (program, args) => run(program, args, { stdio: ['ignore', 'pipe', 'i
 const WEB = 'wasm32-unknown-unknown'
 function makeModule(folder, feature) {
   const file = join(ROOT, folder, WEB, 'release', 'engine_web.wasm')
-  // THE ONE SWITCH. Without the Rust parts for the web a detour makes a module with 64-bit memory at the same place (tools/stopgap). It runs in Chrome only and is never published.
-  // As soon as the parts are there (rustup target add wasm32-unknown-unknown) this line takes the real way. Then delete tools/stopgap and the condition.
-  if (!existsSync(join(ask('rustc', ['--print', 'sysroot']), 'lib', 'rustlib', WEB))) { run('tools/stopgap/make.sh', [file, ...(feature ? [feature] : [])]); return file }
-  run('cargo', ['build', '--release', '--locked', '--target', WEB, '-p', 'engine-web', '--target-dir', folder, ...(feature ? ['--features', feature] : [])])
+  // Small instead of quick: it takes 0.3 MB off the page, and a file with 361,080 formulas still needs less than a second
+  run('cargo', ['build', '--release', '--locked', '--target', WEB, '-p', 'engine-web', '--target-dir', folder, ...(feature ? ['--features', feature] : [])], { env: { ...env, CARGO_PROFILE_RELEASE_OPT_LEVEL: 's' } })
   return file
 }
 if (process.argv.includes('--proofs')) { console.log(relative(ROOT, makeModule('target/proofs', 'proofs'))); process.exit() }

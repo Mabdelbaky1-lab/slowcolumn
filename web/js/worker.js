@@ -2,8 +2,8 @@
 // The engine can call two functions, and both stand here: `file_bytes` gives it bytes of the file, `go_on` tells how far it is. Neither sends anything anywhere.
 'use strict';
 const PIECE = 1 << 20;
-// A place in the memory of the module. A 32-bit module gives it as a signed number: above 2 GB it would be below zero. A 64-bit module gives a BigInt.
-const place = (x) => (typeof x === 'bigint' ? Number(x) : x >>> 0);
+// A place in the memory of the module. A 32-bit module gives it as a signed number: above 2 GB it would be below zero.
+const place = (x) => x >>> 0;
 
 onmessage = async ({ data: { module, file, show, cores, program, prices } }) => {
   const reader = new FileReaderSync();
