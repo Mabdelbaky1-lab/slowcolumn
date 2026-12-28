@@ -6,10 +6,14 @@
 |---|---|---|---|
 | Chrome 159 | macOS 27.3 | 2026-12-28 | 162 right, 0 wrong |
 | The engine of Safari 27.3 (not the program Safari itself) | macOS 27.3 | 2026-12-28 | 162 right, 0 wrong |
-| Safari | macOS | | not yet |
-| Firefox | Linux | | not yet |
-| Edge | Windows | | not yet |
+| The engine of Safari 27.2 | macOS 26.7.3, at GitHub | 2026-12-28 | 162 right, 0 wrong |
+| Safari 27.2, the program itself | macOS 26.7.3, at GitHub | 2026-12-28 | 130 right, 7 wrong, see below |
+| Chrome 159 | Ubuntu 26.04 | 2026-12-28 | 162 right, 0 wrong |
+| Firefox 162 | Ubuntu 26.04 | 2026-12-28 | 162 right, 0 wrong |
+| Edge 159 | Windows Server 2025 | 2026-12-28 | 162 right, 0 wrong |
 | A phone | | | not yet |
+
+**What was wrong in the program Safari:** on GitHub's computer it gave no picture of the card back, and the page said nothing. Since then the page tries a second way, and says so when both fail. Everything else came from the driver that Apple gives away for tests: it puts files into the page that cannot be read, opens no pages from the disk, and writes style attributes that our page forbids. In the engine of Safari, where the test chooses its files in the window for files like a person, none of this happens.
 
 Since the first version, GitHub runs the same test in Chrome, Edge, Firefox and Safari with every change ([check.yml](../.github/workflows/check.yml)).
 
@@ -25,6 +29,6 @@ Since the first version, GitHub runs the same test in Chrome, Edge, Firefox and 
 The page is published only when Safari has passed. If no Mac is free for a long time, a person does it on a Mac:
 
 1. Load the folder `site` from the last run of the workflow, and unpack it.
-2. Safari > Settings > Developer: switch on "Allow remote automation". Afterwards switch it off again.
-3. `node tests/way.mjs site safari` prints a line for the table above. Put it in.
+2. `node tests/way.mjs site webkit` goes the whole way in the engine of Safari and prints a line for the table above. Put it in.
+3. For the program Safari itself: Safari > Settings > Developer, switch on "Allow remote automation", then `node tests/way.mjs site safari`. Afterwards switch it off again.
 4. Start the workflow by hand with `without_safari`.

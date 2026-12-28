@@ -606,6 +606,7 @@ share.on.names,"Also on the card: names of sheets, and the headings of the marke
 share.save,Save the picture,حفظ الصورة,"share window, button"
 share.saved,Saved,حُفظت,"the button Save the picture, for two seconds"
 share.saved.instead,Saved as a file. This browser cannot copy pictures.,حُفظت كملف، لأن هذا المتصفح لا يستطيع نسخ الصور.,read out and shown under the buttons when copying a picture is not possible
+share.no.picture,Your browser could not save the picture. Take a screenshot instead.,لم يستطع متصفحك حفظ الصورة. التقط صورةً للشاشة بدلًا من ذلك.,read out and shown under the buttons when the browser gives no file for the picture
 share.copy,Copy the picture,نسخ الصورة,"share window, button"
 share.text,Copy as text,نسخ كنص,"share window, button"
 share.copied,Copied,نُسخت,"the two copy buttons, for two seconds"

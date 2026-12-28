@@ -9,10 +9,12 @@
       const own = names.checked; head.textContent = t[own ? 'share.head.names' : 'share.head']; off.textContent = t[own ? 'share.on.names' : 'share.off']
       said = await Card.draw(canvas, data, t, { names: own, before, address: t['app.address'], view, own: ctx.own, lines })
     }
-    const png = () => new Promise(done => canvas.toBlob(done))
-    const save = async () => { const a = el('a'); a.href = URL.createObjectURL(await png()); a.download = 'card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000) } // Safari needs the address a little longer
-    const saved = button('button main save', t['share.save'], async () => { await save(); ctx.flash(saved, 'share.saved') })
-    const copied = button('button copy', t['share.copy'], async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); ctx.flash(copied, 'share.copied') } catch { await save(); ctx.tell(t['share.saved.instead'], true) } })
+    // Safari on a computer without a graphics chip gave nothing back here (seen on 28 December 2026). Then the second way, and at last nothing: the page says so
+    const again = () => { const all = canvas.toDataURL('image/png'), at = all.indexOf('base64,'); return at < 0 ? null : new Blob([Uint8Array.from(atob(all.slice(at + 7)), c => c.charCodeAt(0))], { type: 'image/png' }) }
+    const png = async () => await new Promise(done => canvas.toBlob(done)) ?? again()
+    const save = async () => { const file = await png(); if (!file) return ctx.tell(t['share.no.picture'], true); const a = el('a'); a.href = URL.createObjectURL(file); a.download = 'card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); return true } // Safari needs the address a little longer
+    const saved = button('button main save', t['share.save'], async () => { if (await save()) ctx.flash(saved, 'share.saved') })
+    const copied = button('button copy', t['share.copy'], async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]); ctx.flash(copied, 'share.copied') } catch { if (await save()) ctx.tell(t['share.saved.instead'], true) } })
     const text = button('button text', t['share.text'], async () => { if (await ctx.copy([said.join('. ') + '.', t[ctx.own ? 'card.foot.mine' : data.spread ? 'card.foot.estimate' : 'card.foot'], t['app.address']].join('\n'))) ctx.flash(text, 'share.copied'); else ctx.failed() })
     head.id = 'share-head'; head.tabIndex = -1; head.autofocus = true; off.id = 'share-off'; canvas.width = Card.W; canvas.height = Card.H; dialog.setAttribute('aria-labelledby', 'share-head'); names.onchange = draw
     // When no column stands out, no name would stand on the card: then there is no switch

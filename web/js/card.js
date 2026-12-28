@@ -9,7 +9,7 @@
 
   async function draw(canvas, whole, texts, { names = false, before: old = null, address = '', view = 'full', own = null, lines } = {}) { // own: { scale, seconds }, the time that the person typed
     const pass = r => r && Picture.outside(r, texts, { names: names ? 'names' : 'none' }), result = pass(whole), before = pass(old)
-    const words = Words(texts), scale = own?.scale ?? 1, say = Picture.speak(texts, own ? null : result.spread), { t } = say, rtl = say.lang === 'ar', g = canvas.getContext('2d')
+    const words = Words(texts), scale = own?.scale ?? 1, say = Picture.speak(texts, own ? null : result.spread), { t } = say, rtl = say.lang === 'ar', g = canvas.getContext('2d', { willReadFrequently: true }) // drawn once and read once: better in the main memory than on the graphics chip
     canvas.width = W; canvas.height = H
     for (const f of ['400 24px Plex', '600 24px Plex']) { await document.fonts.load(f, 'abc'); if (rtl) await document.fonts.load(f, 'ابج') }
     const total = Picture.marks(result, view)
