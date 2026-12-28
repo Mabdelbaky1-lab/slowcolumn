@@ -78,9 +78,9 @@ jobs:
           path: target/program/
           if-no-files-found: error
 
-  may-publish: # Red until the real Excel has confirmed the faster formulas (proof-workbooks). The prices are measured. That is meant so: only "publish" waits for it, and all other checks can be green without it.
-    # Beside it: "Nothing in the first pages waits" is red as long as a sentence there depends on that test
-    name: may publish (red until Excel has confirmed the faster formulas)
+  may-publish: # Red as long as the real Excel has not measured the prices or not confirmed a faster formula (proof-workbooks), or a sentence of the first pages
+    # waits to be looked at again (REPEAT). Only "publish" waits for it; all other checks can be green meanwhile.
+    name: what the real Excel has confirmed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

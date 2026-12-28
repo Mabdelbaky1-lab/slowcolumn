@@ -1,7 +1,3 @@
-<!--
-Not published yet. REPEAT marks what has to be looked at again after the test in the real Excel. The workflow does not publish as long as one mark stands here.
--->
-
 <h1 align="center"><img src="docs/pictures/sign.svg" width="32" height="32" alt=""> SlowColumn</h1>
 
 <p align="center"><b>See which column makes your Excel file slow, why, and what to write instead.</b></p>
@@ -57,8 +53,6 @@ All promises, and what is not promised: [docs/PRIVACY.md](docs/PRIVACY.md).
 It cannot see your computer, your add-ins, macros, or data that comes from other files. It reads `.xlsx` and `.xlsm`, not the older `.xls`, not `.xlsb`, and no file with a password.
 
 Do not take our word for it. Your own Excel can check both promises:
-
-<!-- REPEAT 5: Excel 16.118 for the Mac has opened both workbooks and agrees in all lines that hold an expectation. Three of them held a wrong expectation of ours, so the workbooks were made again. Open them once more: cell B1 has to say 0 -->
 
 - **Same result?** Open [same-result.xlsx](proof-workbooks/same-result.xlsx). It holds 88 pairs of a slow and a faster formula, and cell B1 of the sheet Answers counts the pairs in which your Excel does not agree with us.
 - **Faster?** Load a slow practice file and its repaired copy from the [practice page](https://mabdelbaky1-lab.github.io/slowcolumn/practice/), press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in both, and use a stopwatch.

@@ -17,8 +17,8 @@ Since the first version, GitHub runs the same test in Chrome, Edge, Firefox and 
 |---|---|---|---|
 | What each kind of work costs, and which columns of six workbooks need the most time | Excel 16.118.1 for Mac, macOS 27.3 | 2026-12-28 | our first guess was right in 1 of 6 workbooks, the measured prices in 5. SlowColumn with these prices: the slowest column stood in the first sentence in 6 of 6 ([more](prices.md)) |
 | Both in Excel for Windows | | | not yet |
-| The workbooks of `proof-workbooks`: does the new formula give the same result? | Excel 16.118 for Mac, macOS 27.3 | 2026-12-28 | all six kinds of formulas confirmed. Of 94 lines, 69 hold an expectation of our model, and all 69 came out like that, after we had repaired the model for three of them (two because Excel compares numbers by 15 digits). The other 25 were open questions: 22 times the same result, 3 times another one, and those three cases were refused already. The workbooks were made again and wait to be opened once more |
-| The twelve practice files, their repaired copies, and the example | | | not yet |
+| The workbooks of `proof-workbooks`: does the new formula give the same result? | Excel 16.118 for Mac, macOS 27.3 | 2026-12-28 | all six kinds of formulas confirmed. Of 94 lines, 69 hold an expectation of our model, and all 69 came out like that, after we had repaired the model for three of them (two because Excel compares numbers by 15 digits). The other 25 were open questions: 22 times the same result, 3 times another one, and those three cases were refused already. The workbooks were made again and opened once more: cell B1 says 0 in both, so Excel agrees with every line |
+| The twelve practice files, their repaired copies, and the example, in both languages: 46 files | Excel 16.118.1 for Mac, macOS 27.3 | 2026-12-28 | all 46 open as they are, with their formulas and without a word about repairs. For the file with links to other files Excel asks, as always, whether it should update them |
 
 ## When GitHub has no free Mac
 

@@ -1,5 +1,5 @@
 <!--
-Not published yet. The same content as README.md, written for readers in Arabic. REPEAT: as in README.md.
+The same content as README.md, written for readers in Arabic.
 Three rules, because GitHub sets the direction of each paragraph by its first letter:
 - every paragraph, title and list entry starts with an Arabic word
 - every formula, code and command stands in <code dir="ltr">
@@ -63,8 +63,6 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 لا يستطيع البرنامج أن يرى جهازك، ولا الوظائف الإضافية، ولا وحدات الماكرو، ولا البيانات القادمة من ملفات أخرى. ويقرأ ملفات <code dir="ltr">.xlsx</code> و<code dir="ltr">.xlsm</code>، ولا يقرأ <code dir="ltr">.xls</code> القديم ولا <code dir="ltr">.xlsb</code> ولا ملفًا محميًا بكلمة مرور.
 
 لا تكتفِ بكلامنا، فإكسل على جهازك يستطيع التحقق من الأمرين:
-
-<!-- REPEAT 5: as in README.md -->
 
 - **هل تبقى النتيجة نفسها؟** افتح [same-result.xlsx](proof-workbooks/same-result.xlsx). فيه 88 زوجًا، في كل زوج معادلة بطيئة وأخرى أسرع، والخلية B1 في ورقة <bdi>Answers</bdi> تعدّ الأزواج التي لا يوافقنا فيها إكسل على جهازك.
 - **هل هي أسرع؟** نزّل من [صفحة التدريب](https://mabdelbaky1-lab.github.io/slowcolumn/ar/practice/) ملفًا بطيئًا ونسخته المُصلحة، وافتحهما، واضغط <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> في كل منهما، واستخدم ساعة إيقاف.
