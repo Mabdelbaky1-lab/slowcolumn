@@ -12,8 +12,7 @@ Not published yet. REPEAT marks what has to be looked at again after the test in
 
 <p align="center"><a href="https://mabdelbaky1-lab.github.io/slowcolumn/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/answer-en-dark.png"><img src="docs/pictures/answer-en-light.png" width="820" alt="The answer for our example: Your formulas make you wait. The slowest is column B on the sheet Report. Below, the workbook is drawn as a sheet. Column B takes 71 percent of the width, a column on another sheet 16 percent, and column C 13 percent."></picture></a></p>
 
-<!-- REPEAT 8: "on a phone" stays only when somebody has opened a file on one, see docs/TESTED.md -->
-Drop your file on the page, or press “Try an example” there. Your browser reads the file right there in the page. It is free, and it works on Windows, on a Mac and on a phone.
+Drop your file on the page, or press “Try an example” there. Your browser reads the file right there in the page. It is free, and it works on Windows and on a Mac.
 
 ## What you get
 
