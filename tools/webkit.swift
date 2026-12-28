@@ -17,11 +17,17 @@ func answer(_ value: Any?, error: String? = nil) {
   FileHandle.standardOutput.write(try! JSONSerialization.data(withJSONObject: line) + Data([10]))
 }
 
-final class Watcher: NSObject, WKNavigationDelegate {
+final class Watcher: NSObject, WKNavigationDelegate, WKUIDelegate {
+  /// When a page opens the window for files, this is what the person has chosen there.
+  var chosen: [URL] = []
   func webView(_ view: WKWebView, didFinish navigation: WKNavigation!) { answer(true) }
+  func webView(_ view: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters, initiatedByFrame frame: WKFrameInfo, completionHandler done: @escaping ([URL]?) -> Void) {
+    done(chosen.isEmpty ? nil : chosen)
+  }
 }
 let watcher = Watcher()
 view.navigationDelegate = watcher
+view.uiDelegate = watcher
 
 func act(_ command: [String: Any]) {
   switch command["do"] as! String {
@@ -30,6 +36,9 @@ func act(_ command: [String: Any]) {
     if file.isFileURL { view.loadFileURL(file, allowingReadAccessTo: file.deletingLastPathComponent()) } else { view.load(URLRequest(url: file)) }
   case "size":
     window.setContentSize(NSSize(width: command["w"] as! Double, height: command["h"] as! Double))
+    answer(true)
+  case "choose":
+    watcher.chosen = (command["paths"] as! [String]).map { URL(fileURLWithPath: $0) }
     answer(true)
   case "run":
     view.callAsyncJavaScript(command["code"] as! String, arguments: [:], in: nil, in: .page) { result in

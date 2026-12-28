@@ -42,7 +42,9 @@ export async function webkit() {
       await tell({ do: 'open', address })
       // As text, because Swift gives the parts of an object back in any order
       const run = async code => JSON.parse(await tell({ do: 'run', code: `return JSON.stringify(await (${code})) ?? null` })) ?? undefined
-      return { log: [], asked: [], size, run, photo: async () => Buffer.from(await tell({ do: 'photo', pixels }), 'base64') }
+      /** What the person chooses when the page opens the window for files. */
+      const choose = paths => tell({ do: 'choose', paths })
+      return { log: [], asked: [], size, run, choose, photo: async () => Buffer.from(await tell({ do: 'photo', pixels }), 'base64') }
     },
     close: () => new Promise(done => { child.on('exit', done); child.stdin.end() }),
   }

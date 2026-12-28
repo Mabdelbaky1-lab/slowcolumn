@@ -167,6 +167,8 @@ jobs:
         with:
           name: site
           path: site
+      - name: The engine of Safari, with files that are chosen in the window for files
+        run: node tests/webkit.mjs site && node tests/way.mjs site webkit target/pictures
       - run: sudo safaridriver --enable
       - run: node tests/way.mjs site safari target/pictures
       - if: always()
