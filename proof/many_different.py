@@ -3,7 +3,9 @@ The limits: 20 seconds, and 400 MB for the program of the command line.
 
   many_different.py ENGINE FOLDER [rows]
 """
-import json, os, resource, subprocess, sys, time, zipfile
+import json, os, sys, time, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from memory import run
 
 engine, folder = sys.argv[1], sys.argv[2]
 rows = int(sys.argv[3]) if len(sys.argv) > 3 else 200000
@@ -50,11 +52,10 @@ for title, formula in KINDS.items():
     path = os.path.join(folder, title + '.xlsx')
     save(path, formula)
     t = time.time()
-    p = subprocess.run(['/usr/bin/time', '-l', engine, path, '--json'], capture_output=True, timeout=55)
+    code, out, err, memory = run([engine, path, '--json'], 55)
     t = time.time() - t
-    r = json.loads(p.stdout)
-    memory = next((int(x.split()[0]) for x in p.stderr.decode().splitlines() if 'maximum resident' in x), 0) / 1e6
-    right = r.get('file', {}).get('formulas') == rows * 2 and t < 20 and (memory < 400 or engine.endswith('.sh'))
+    r = json.loads(out)
+    right = code == 0 and memory > 1 and r.get('file', {}).get('formulas') == rows * 2 and t < 20 and (memory < 400 or engine.endswith('.sh'))
     worst += not right
     print('%s %-10s %d formulas, %d different in the first column: %.2f s, %.0f MB, answer %s, columns %s, sure %s' % (
         'ok ' if right else 'BAD', title, rows * 2, max(c['different_formulas'] for c in r['columns']), t, memory,

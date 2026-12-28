@@ -6,6 +6,7 @@ import io, json, os, random, resource, struct, subprocess, sys, time, zipfile, z
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import illnesses
+from memory import megabytes
 from xlsx import Book, F, Sheet, name
 
 engine, folder = sys.argv[1], sys.argv[2]
@@ -129,7 +130,7 @@ case(bomb(0xFFFFFFF0, 1 << 20), 'part that says it has 4 GB')
 if os.environ.get('BOMB'):
     b = bomb(200, 6 << 30)
     case(b, 'sheet of 6 GB in %.1f MB' % (len(b) / 1e6), limit=30)
-    print('after the bomb: slowest %.2f s, most memory %.0f MB' % (worst[0], resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1048576))
+    print('after the bomb: slowest %.2f s, most memory %.0f MB' % (worst[0], megabytes(resource.getrusage(resource.RUSAGE_CHILDREN))))
     b = bomb((6 << 30) & 0xFFFFFFFF, 6 << 30)
     case(b, 'sheet of 6 GB that says it is one of 2 GB', limit=30)
 many = parts(small)
@@ -282,5 +283,5 @@ for i in range(rounds):
 print('%d known traps: %d right' % (traps, traps_good))
 print('%d random damages: %d right' % (total - traps, good - traps_good))
 print('what came out:', dict(sorted(results.items(), key=lambda x: -x[1])))
-print('slowest: %.2f s (%s); most memory of one run: %.0f MB' % (worst[0], worst[2], resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1048576))
+print('slowest: %.2f s (%s); most memory of one run: %.0f MB' % (worst[0], worst[2], megabytes(resource.getrusage(resource.RUSAGE_CHILDREN))))
 sys.exit(good != total)

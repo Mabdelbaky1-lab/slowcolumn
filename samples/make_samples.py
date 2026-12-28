@@ -238,9 +238,9 @@ def s10_other_files(b, w, R, n=300):
 def s11_what_if(b, w, R, n=360):
     b.calc = ' calcMode="autoNoTable"' if AFTER else ''; s = b.sheet(w['plan'], (18, 14, 12, 12, 4, 12) + (11,) * 40); pay = 5400
     def model(loan, rate):
-        rest = loan; out = []
-        for _ in range(n): z = rest * rate / 12; rest = max(0.0, rest + z - pay); out.append((z, rest))
-        return out, sum(x for x, _ in out)
+        rest = loan; out = []; paid = 0.0 # added by hand: since version 3.12 the sum() of Python gives another last digit
+        for _ in range(n): z = rest * rate / 12; rest = max(0.0, rest + z - pay); out.append((z, rest)); paid += z
+        return out, paid
     loan, rate = 900000, 0.045; rows, paid = model(loan, rate)
     s.line(1, [w['loan'], loan, w['paid'], F('SUM(B6:B%d)' % (n + 5), paid)], [1, 3, 1, 3]); s.line(2, [w['rate'], rate], [1, 5]); s.line(3, [w['payment'], pay], [1, 3]); s.line(5, [w['month'], w['interest'], w['rest']], [1] * 3)
     for i, (z, rest) in enumerate(rows):
