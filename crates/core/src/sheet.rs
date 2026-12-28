@@ -47,6 +47,8 @@ pub struct Column {
     pub formulas: u32,
     /// Cells whose text holds `*`, `?` or `~`, and formulas without a stored result: used as a search word they could be a pattern.
     pub wild: u32,
+    /// Formulas whose result is a text, or that carry no result: to compare such texts can need far longer than typed ones.
+    pub made: u32,
     /// Formulas whose text is missing in the file.
     pub lost: u32,
     messy: bool,
@@ -656,6 +658,7 @@ impl Scan<'_, '_> {
         self.out.formulas += 1;
         self.out.no_result += value.is_none() as u64;
         column.wild += value.is_none() as u32;
+        column.made += (text || value.is_none()) as u32;
         column.formulas += 1;
         let blank = (kind == b"str" && value.is_none_or(|v| v.is_empty())) as u32;
         let near = column.runs.last().map(|r| r.group).filter(|&g| g != NONE);

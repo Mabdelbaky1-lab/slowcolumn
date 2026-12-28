@@ -27,9 +27,9 @@
    ],
    "but": [],
    "seconds": {
-    "least": 0.1777,
-    "about": 0.361,
-    "most": 10.83
+    "least": 0.1932,
+    "about": 0.55,
+    "most": 19.65
    }
   },
   "after_every_change": {
@@ -74,17 +74,17 @@
     "most": 0
    },
    "work_ns": {
-    "least": 1732828800,
-    "most": 2707545000
+    "least": 1601161485,
+    "most": 4913371742
    },
    "seconds": {
-    "least": 0.1777,
-    "about": 0.361,
-    "most": 10.83
+    "least": 0.1932,
+    "about": 0.55,
+    "most": 19.65
    },
    "useful_cores": {
-    "least": 30042,
-    "most": 30042
+    "least": 30016,
+    "most": 30016
    },
    "verdict": "main",
    "sure": "sure",
@@ -104,8 +104,8 @@
     {
      "id": "growing_range",
      "function": "SUM",
-     "share_cheap": 0.9972,
-     "share_dear": 0.9972
+     "share_cheap": 1.0,
+     "share_dear": 0.998
     }
    ],
    "functions": [
@@ -200,27 +200,27 @@
      "row": 2,
      "formulas": 60000,
      "seconds": {
-      "least": 0.1777,
-      "about": 0.8843,
-      "most": 21.66
+      "least": 0.1932,
+      "about": 1.24,
+      "most": 39.31
      }
     },
     {
      "row": 30001,
      "formulas": 30001,
      "seconds": {
-      "least": 0.1332,
-      "about": 0.6626,
-      "most": 16.23
+      "least": 0.1449,
+      "about": 0.9312,
+      "most": 29.46
      }
     },
     {
      "row": 60001,
      "formulas": 1,
      "seconds": {
-      "least": 5.916e-06,
-      "about": 2.943e-05,
-      "most": 0.000721
+      "least": 6.44e-06,
+      "about": 4.138e-05,
+      "most": 0.001309
      }
     }
    ]
@@ -231,7 +231,7 @@
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
-  "share_of_work_in_one_chain": 3.329e-05,
+  "share_of_work_in_one_chain": 3.332e-05,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -324,11 +324,11 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "measured",
   "measured_share": 1.0,
   "list": {
@@ -339,8 +339,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -348,37 +348,37 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "SUM running",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 0,
+     "most": 0
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.8895,
+     "most": 2.72
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -410,14 +410,14 @@
     "key": "ans.time.maybe",
     "with": {
      "time": {
-      "least": 0.1777,
-      "about": 0.361,
-      "most": 10.83
+      "least": 0.1932,
+      "about": 0.55,
+      "most": 19.65
      },
      "most": {
-      "least": 0.1777,
-      "about": 0.361,
-      "most": 10.83
+      "least": 0.1932,
+      "about": 0.55,
+      "most": 19.65
      }
     }
    },
@@ -437,9 +437,9 @@
     "key": "card.head.maybe",
     "with": {
      "time": {
-      "least": 0.1777,
-      "about": 0.361,
-      "most": 10.83
+      "least": 0.1932,
+      "about": 0.55,
+      "most": 19.65
      }
     }
    },
@@ -460,15 +460,15 @@
    "key": "ask.start.slow",
    "with": {
     "time": {
-     "least": 0.1777,
-     "about": 0.361,
-     "most": 10.83
+     "least": 0.1932,
+     "about": 0.55,
+     "most": 19.65
     }
    }
   },
   "own": {
-   "about": 0.361,
-   "most": 10.83
+   "about": 0.55,
+   "most": 19.65
   },
   "marks": [
    {

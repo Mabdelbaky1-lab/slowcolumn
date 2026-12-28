@@ -1,15 +1,14 @@
 Your formulas make you wait. The slowest is column B on the sheet “Report”.
 Calculating the whole file takes about 40 seconds, and this column alone about
-25 seconds. Change one number in column B on the sheet “Orders”, and Excel
+30 seconds. Change one number in column B on the sheet “Orders”, and Excel
 repeats up to about 35 seconds of it.
 
-  Report!B         ███████████████▍            59%  about 25 seconds
-  Report!C         ███████▏                    27%  about 10 seconds
-  Items!B          ███▌                        13%  about 5 seconds
-  the rest         ▎                            1%
+  Report!B         ██████████████████▌         71%  about 30 seconds
+  Items!B          ████▎                       16%  about 6 seconds
+  Report!C         ███▎                        13%  about 5 seconds
 
 1. Every cell goes through the whole list
-   Report!B2:B641, Paid this quarter, about 59%, about 25 seconds
+   Report!B2:B641, Paid this quarter, about 71%, about 30 seconds
    640 cells hold this formula, and each reads 4 million cells.
    Now
      =SUMPRODUCT((Orders!$B:$B=$A2)*(Orders!$F:$F=$H$1)*(Orders!$G:$G=$H$2),Orders!$E:$E)
@@ -24,20 +23,7 @@ repeats up to about 35 seconds of it.
    leaves it out without a word.
 
 2. Every cell goes through the whole list
-   Report!C2:C641, Orders, about 27%, about 10 seconds
-   640 cells hold this formula, and each reads 1 million cells.
-   Now            =SUMPRODUCT((Orders!$B:$B=$A2)*1)
-   Write instead  =COUNTIFS(Orders!$B:$B,$A2)
-   Same result in this file. We looked: no search value holds * ? ~ or begins
-   with < > =; no search value is empty, and no number or date is stored as
-   text; no search value is 0, TRUE or FALSE, and no search number has a
-   fraction or more than 15 digits; no key and no amount is an error; no
-   search value holds invisible characters or is longer than 255 characters.
-   Later: If an error gets into the list later, SUMPRODUCT shows it. COUNTIFS
-   leaves it out without a word.
-
-3. Every cell goes through the whole list
-   Items!B2:B211, Pieces, about 13%, about 5 seconds
+   Items!B2:B211, Pieces, about 16%, about 6 seconds
    210 cells hold this formula, and each reads 2 million cells.
    Now            =SUMPRODUCT(--(Orders!$C:$C=$A2),Orders!$D:$D)
    Write instead  =SUMIFS(Orders!$D:$D,Orders!$C:$C,$A2)
@@ -47,6 +33,19 @@ repeats up to about 35 seconds of it.
    fraction or more than 15 digits; no key and no amount is an error; no
    search value holds invisible characters or is longer than 255 characters.
    Later: If an error gets into the amounts later, SUMPRODUCT shows it. SUMIFS
+   leaves it out without a word.
+
+3. Every cell goes through the whole list
+   Report!C2:C641, Orders, about 13%, about 5 seconds
+   640 cells hold this formula, and each reads 400,000 cells.
+   Now            =SUMPRODUCT((Orders!$B$2:$B$400000=$A2)*1)
+   Write instead  =COUNTIFS(Orders!$B$2:$B$400000,$A2)
+   Same result in this file. We looked: no search value holds * ? ~ or begins
+   with < > =; no search value is empty, and no number or date is stored as
+   text; no search value is 0, TRUE or FALSE, and no search number has a
+   fraction or more than 15 digits; no key and no amount is an error; no
+   search value holds invisible characters or is longer than 255 characters.
+   Later: If an error gets into the list later, SUMPRODUCT shows it. COUNTIFS
    leaves it out without a word.
 
 The shares are calculated from the file. The seconds follow from the time that

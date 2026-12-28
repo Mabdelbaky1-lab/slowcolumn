@@ -1,5 +1,4 @@
-On a slow computer, every change may make you wait. The reason is column B on
-the sheet “Overdue”.
+Every change makes you wait. The reason is column B on the sheet “Overdue”.
 Excel calculates this column again each time you type. That takes less than 1
 second.
 
@@ -26,5 +25,6 @@ second.
    leaves it out without a word. A row without a date or number counts in the
    old formula, and not at all in the new one.
 
-These times are for the computer on which we measured. A slower computer needs
-longer, often several times as long. Trust the shares more than the seconds.
+These times are for the one Mac on which we measured Excel. Another computer
+often needs several times as long, and we have not measured Excel for Windows
+yet. Trust the shares more than the seconds.

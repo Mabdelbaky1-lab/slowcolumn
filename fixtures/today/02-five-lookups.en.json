@@ -31,9 +31,9 @@
    ],
    "but": [],
    "seconds": {
-    "least": 0.01409,
-    "about": 0.8274,
-    "most": 23.33
+    "least": 0.01397,
+    "about": 0.1066,
+    "most": 10.22
    }
   },
   "after_every_change": {
@@ -82,13 +82,13 @@
     "most": 56268386
    },
    "work_ns": {
-    "least": 563433860,
-    "most": 3110761230
+    "least": 23155655,
+    "most": 510908557
    },
    "seconds": {
-    "least": 0.002817,
-    "about": 0.1655,
-    "most": 4.67
+    "least": 0.002794,
+    "about": 0.02133,
+    "most": 2.04
    },
    "useful_cores": {
     "least": 5000,
@@ -98,8 +98,8 @@
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.04332,
-    "most": 0.5799
+    "least": 0.0112,
+    "most": 0.8465
    },
    "why": {
     "code": "exact_search",
@@ -112,8 +112,8 @@
     {
      "id": "exact_search",
      "function": "VLOOKUP",
-     "share_cheap": 0.375,
-     "share_dear": 0.9967
+     "share_cheap": 0.7116,
+     "share_dear": 0.9982
     },
     {
      "id": "same_search_in_columns",
@@ -223,13 +223,13 @@
     "most": 56268386
    },
    "work_ns": {
-    "least": 563433860,
-    "most": 3110761230
+    "least": 23155655,
+    "most": 510908557
    },
    "seconds": {
-    "least": 0.002817,
-    "about": 0.1655,
-    "most": 4.67
+    "least": 0.002794,
+    "about": 0.02133,
+    "most": 2.04
    },
    "useful_cores": {
     "least": 5000,
@@ -239,8 +239,8 @@
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.04332,
-    "most": 0.5799
+    "least": 0.0112,
+    "most": 0.8465
    },
    "why": {
     "code": "exact_search",
@@ -253,8 +253,8 @@
     {
      "id": "exact_search",
      "function": "VLOOKUP",
-     "share_cheap": 0.375,
-     "share_dear": 0.9967
+     "share_cheap": 0.7116,
+     "share_dear": 0.9982
     },
     {
      "id": "same_search_in_columns",
@@ -364,13 +364,13 @@
     "most": 56268386
    },
    "work_ns": {
-    "least": 563433860,
-    "most": 3110761230
+    "least": 23155655,
+    "most": 510908557
    },
    "seconds": {
-    "least": 0.002817,
-    "about": 0.1655,
-    "most": 4.67
+    "least": 0.002794,
+    "about": 0.02133,
+    "most": 2.04
    },
    "useful_cores": {
     "least": 5000,
@@ -380,8 +380,8 @@
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.04332,
-    "most": 0.5799
+    "least": 0.0112,
+    "most": 0.8465
    },
    "why": {
     "code": "exact_search",
@@ -394,8 +394,8 @@
     {
      "id": "exact_search",
      "function": "VLOOKUP",
-     "share_cheap": 0.375,
-     "share_dear": 0.9967
+     "share_cheap": 0.7116,
+     "share_dear": 0.9982
     },
     {
      "id": "same_search_in_columns",
@@ -505,13 +505,13 @@
     "most": 56268386
    },
    "work_ns": {
-    "least": 563433860,
-    "most": 3110761230
+    "least": 23155655,
+    "most": 510908557
    },
    "seconds": {
-    "least": 0.002817,
-    "about": 0.1655,
-    "most": 4.67
+    "least": 0.002794,
+    "about": 0.02133,
+    "most": 2.04
    },
    "useful_cores": {
     "least": 5000,
@@ -521,8 +521,8 @@
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.04332,
-    "most": 0.5799
+    "least": 0.0112,
+    "most": 0.8465
    },
    "why": {
     "code": "exact_search",
@@ -535,8 +535,8 @@
     {
      "id": "exact_search",
      "function": "VLOOKUP",
-     "share_cheap": 0.375,
-     "share_dear": 0.9967
+     "share_cheap": 0.7116,
+     "share_dear": 0.9982
     },
     {
      "id": "same_search_in_columns",
@@ -646,13 +646,13 @@
     "most": 56268386
    },
    "work_ns": {
-    "least": 563433860,
-    "most": 3110761230
+    "least": 23155655,
+    "most": 510908557
    },
    "seconds": {
-    "least": 0.002817,
-    "about": 0.1655,
-    "most": 4.67
+    "least": 0.002794,
+    "about": 0.02133,
+    "most": 2.04
    },
    "useful_cores": {
     "least": 5000,
@@ -662,8 +662,8 @@
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.04332,
-    "most": 0.5799
+    "least": 0.0112,
+    "most": 0.8465
    },
    "why": {
     "code": "exact_search",
@@ -676,8 +676,8 @@
     {
      "id": "exact_search",
      "function": "VLOOKUP",
-     "share_cheap": 0.375,
-     "share_dear": 0.9967
+     "share_cheap": 0.7116,
+     "share_dear": 0.9982
     },
     {
      "id": "same_search_in_columns",
@@ -776,27 +776,27 @@
      "row": 2,
      "formulas": 5,
      "seconds": {
-      "least": 4e-09,
-      "about": 1.821e-05,
-      "most": 0.009948
+      "least": 2.092e-09,
+      "about": 1.361e-06,
+      "most": 0.004357
      }
     },
     {
      "row": 2501,
      "formulas": 5,
      "seconds": {
-      "least": 4e-09,
-      "about": 1.821e-05,
-      "most": 0.009948
+      "least": 2.092e-09,
+      "about": 1.361e-06,
+      "most": 0.004357
      }
     },
     {
      "row": 5001,
      "formulas": 5,
      "seconds": {
-      "least": 4e-09,
-      "about": 1.821e-05,
-      "most": 0.009948
+      "least": 2.092e-09,
+      "about": 1.361e-06,
+      "most": 0.004357
      }
     }
    ]
@@ -809,27 +809,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -842,27 +842,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -875,27 +875,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -908,27 +908,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -941,27 +941,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -974,27 +974,27 @@
      "row": 2,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 6001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     },
     {
      "row": 12001,
      "formulas": 25000,
      "seconds": {
-      "least": 2e-05,
-      "about": 0.09105,
-      "most": 49.74
+      "least": 1.046e-05,
+      "about": 0.006804,
+      "most": 21.79
      }
     }
    ]
@@ -1146,41 +1146,28 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
+  "cores_used": 5.1,
   "state": "estimate",
-  "measured_share": 0,
+  "measured_share": 0.00153,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": [
    {
     "key": "formula",
     "call_ns": {
-     "least": 100.0,
-     "most": 2000
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -1188,21 +1175,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2007 to 2015",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 100.0
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -1223,16 +1210,16 @@
    {
     "key": "search",
     "call_ns": {
-     "least": 50.0,
-     "most": 1000
+     "least": 2.06,
+     "most": 164.5
     },
     "cell_ns": {
-     "least": 10.0,
-     "most": 55.0
+     "least": 0.4113,
+     "most": 9.05
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.3
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
@@ -1253,7 +1240,7 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "ans.likely.block",
+   "key": "ans.old.maybe.block",
    "with": {
     "col": {
      "columns": [
@@ -1262,20 +1249,22 @@
     },
     "sheet": {
      "sheet": 1
-    },
-    "wait": {
-     "wait": true
     }
    }
   },
   "then": [
    {
-    "key": "ans.time.spread",
+    "key": "ans.old.time",
     "with": {
      "time": {
-      "least": 0.01409,
-      "about": 0.8274,
-      "most": 23.33
+      "least": 0.01397,
+      "about": 0.1066,
+      "most": 10.22
+     },
+     "new": {
+      "least": 0.002082,
+      "about": 0.008481,
+      "most": 0.4336
      }
     }
    }
@@ -1285,9 +1274,9 @@
     "key": "card.head.maybe",
     "with": {
      "time": {
-      "least": 0.01409,
-      "about": 0.8274,
-      "most": 23.33
+      "least": 0.01397,
+      "about": 0.1066,
+      "most": 10.22
      }
     }
    },
@@ -1308,15 +1297,15 @@
    "key": "ask.start.slow",
    "with": {
     "time": {
-     "least": 0.01409,
-     "about": 0.8274,
-     "most": 23.33
+     "least": 0.01397,
+     "about": 0.1066,
+     "most": 10.22
     }
    }
   },
   "own": {
-   "about": 0.8274,
-   "most": 23.33
+   "about": 0.1066,
+   "most": 10.22
   },
   "marks": [
    {

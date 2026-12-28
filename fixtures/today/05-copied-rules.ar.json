@@ -63,11 +63,11 @@
    "seconds": {
     "least": 0,
     "about": 0,
-    "most": 0.207
+    "most": 0.08395
    },
-   "verdict": "candidate",
-   "sure": "not_sure",
-   "proof": "only_while_the_sheet_is_visible",
+   "verdict": "fine",
+   "sure": "sure",
+   "proof": "too_small_even_in_the_dear_case",
    "share": {
     "least": 0,
     "most": 0
@@ -211,34 +211,21 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
+  "cores_used": 5.1,
   "state": "none",
   "measured_share": 1.0,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": []
  },

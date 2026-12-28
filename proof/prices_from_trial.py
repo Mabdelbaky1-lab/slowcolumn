@@ -1,6 +1,6 @@
 """Puts measured prices into the table of the engine.
 
-    python3 -I prices_from_trial.py PRICES.json OLD.tsv NEW.tsv [--spread 1.5] [--program "16.x"] [--day 2026-12-25] [--every-version]
+    python3 -I prices_from_trial.py PRICES.json OLD.tsv NEW.tsv [--spread 1.5] [--results results.json] [--program "16.x"] [--day 2026-12-25] [--every-version]
 
 PRICES.json: {"prices": {"SUM": [ns per call, ns per cell, ns per row of an index], ...}}, the file that the trial writes.
 Every price becomes a pair of borders: price / spread and price * spread. The spread should be the largest difference that the trial has seen
@@ -11,6 +11,12 @@ dearer than a column of SUM only because nobody has measured MAX.
 "machine" is not converted: compared with a computer of 2026 other ones need 0.8 to 8 times as long (own estimate; converted from the old line it would be 0.6 to 37,
 and then no time could ever be shown). "cores_used" comes from the trial: how many times faster everything went on all cores.
 A price that the trial could not take is still a guess in PRICES.json (its list "not measured"). Such a line never becomes "measured".
+--results: every single time of the trial. With it two mistakes of its price list are repaired, from the price tests alone, never from the six workbooks:
+  1. Three sizes were measured for each search: 2,000 formulas in 20,000 rows, 2,000 in 100,000, and 8,000 in 20,000. When four times as many formulas need the same
+     time and five times as many rows need more, the program makes an index once and asks it. The trial knew no price for the rows of such an index in its
+     second round, so it wrote "reads every row" with a price for each cell. A list of 100,000 rows with 100,000 searches would have looked 20 times too dear.
+  2. A work that was too short to be seen got the price 0, and 0 times any border is 0. Its upper border is now what could not have been seen: BLIND milliseconds for the
+     formulas of the test, and its lower border one nanosecond.
 --every-version: the index lines hold for all versions of the program, and nothing is converted (only for comparing two counters)."""
 import json, sys
 
@@ -19,7 +25,28 @@ RELATIVES = {'MIN': 'MAX', 'SMALL': 'LARGE', 'OR': 'AND', 'NOT': 'AND', 'RIGHT':
              'ISNA': 'ISNUMBER', 'ISERROR': 'ISNUMBER', 'ISBLANK': 'ISNUMBER', 'ISTEXT': 'ISNUMBER', 'IFNA': 'IFERROR', 'ROUNDUP': 'ROUND', 'ROUNDDOWN': 'ROUND',
              'STDEV.S': 'STDEV', 'PERCENTILE.INC': 'PERCENTILE', 'RANK.EQ': 'RANK', 'QUARTILE': 'PERCENTILE', 'PRODUCT': 'SUM', 'WORKDAY': 'NETWORKDAYS',
              'EOMONTH': 'MONTH', 'EDATE': 'MONTH', 'CONCAT': 'TEXTJOIN', 'CONCATENATE': 'TEXTJOIN', 'MINIFS': 'MAXIFS', 'AVERAGEIFS': 'SUMIFS', 'AGGREGATE': 'SUBTOTAL'}
-CLASSES = {'formula': 'formula', 'operator': 'operator'}
+BLIND = 5.0   # milliseconds: the same empty sheet differed by so much from one time to the next
+middle = lambda x: sorted(x)[len(x) // 2]
+
+
+def seen_index(results):
+    """-> {key: [per call, per row of an index]} for the searches whose time follows the rows and not the number of formulas; the row is 0 when it follows neither"""
+    tests, times = results['tests'], {}
+    empty = middle(results['nothing']['C']['one']) / 1000
+    for name, t in tests.items():
+        words = name.split()
+        if words[0] == 'C' and words[-1].isdigit() and t.get('one again'):
+            times.setdefault(' '.join(words[1:-2]), {})[int(words[-2]), int(words[-1])] = max(0.0, middle(t['one again']) / 1000 - empty)
+    out = {}
+    for key, t in times.items():
+        if set(t) != {(2000, 20000), (2000, 100000), (8000, 20000)} or not key.endswith(('exact', 'exact number', 'sorted')):
+            continue
+        small, rows, calls = t[2000, 20000], t[2000, 100000] - t[2000, 20000], t[8000, 20000] - t[2000, 20000]
+        if rows > BLIND and calls < 0.375 * rows:      # without an index "calls" would be three quarters of "rows"
+            out[key] = [max(0.0, calls) * 1e6 / 6000, rows * 1e6 / 80000]
+        elif rows <= BLIND and calls <= BLIND:
+            out[key] = [small * 1e6 / 2000, 0.0]
+    return out
 
 
 def option(name, other):
@@ -33,15 +60,25 @@ def main():
     spread = float(option('--spread', '1'))
     program, day = option('--program', '-'), option('--day', '-')
     every = '--every-version' in sys.argv
+    from_ = {}      # these functions were not measured themselves: the list says so, and so does docs/prices.md
     for name, like in RELATIVES.items():
         for key in list(prices):
             head, _, tail = key.partition(' ')
-            if head == like:
-                prices.setdefault((name + ' ' + tail).strip(), prices[key])
+            if head == like and (name + ' ' + tail).strip() not in prices:
+                prices[(name + ' ' + tail).strip()], from_[(name + ' ' + tail).strip()] = prices[key], key
+    results = json.load(open(option('--results', None), encoding='utf-8')) if '--results' in sys.argv else None
+    if results:
+        for key, (call, row) in seen_index(results).items():
+            prices[key], notes[key] = [call, 0.0, row], {'most for a call': BLIND * 1e6 / 8000}
+        for key, n in list(notes.items()):
+            if n.get('too short'):
+                n['most for a call'] = BLIND * 1e6 / max([int(t.split()[-2]) for t in results['tests'] if t.split()[-1].isdigit() and ' '.join(t.split()[1:-2]) == key] or [10000])
     # Prices that the trial itself calls inexact get wider borders.
     wide = lambda key: max(spread, 1 + notes.get(key, {}).get('biggest error', 0), 3 if notes.get(key, {}).get('too short') else 1)
     line = lambda key, p, spread=None: line_with(key, p, spread or wide(key))
-    line_with = lambda key, p, spread: '\t'.join([key] + ['%g' % x for a, b, c in [p] for v in (a, b, 0, c) for x in (v / spread, v * spread)][:4] + (['0', '0' if every else blank]) + ['%g' % (p[2] / spread), '%g' % (p[2] * spread)] + ['measured', program, day, ''])
+    most = lambda key, call: max(call, notes.get(key, notes.get(RELATIVES.get(key), {})).get('most for a call', 0))
+    least = lambda key, call: max(call, 1.0) if 'most for a call' in notes.get(key, notes.get(RELATIVES.get(key), {})) else call     # three ticks of the clock: no call is quicker
+    line_with = lambda key, p, spread: '\t'.join([key] + ['%g' % x for x in (least(key, p[0] / spread), most(key, p[0] * spread), p[1] / spread, p[1] * spread)] + (['0', '0' if every else blank]) + ['%g' % (p[2] / spread), '%g' % (p[2] * spread)] + ['measured', program, day, 'price of ' + from_[key] if key in from_ else ''])
     out, seen = [], set()
     text = open(sys.argv[2], encoding='utf-8').read().split('\n')
     old = next((l.split('\t') for l in text if l.startswith('SUM\t')), None)
@@ -63,6 +100,10 @@ def main():
         for i in range(1, 9):
             if c[i] != '-':
                 c[i] = '%g' % (float(c[i]) * k * (2 if i % 2 == 0 else 0.5))
+        # An index that was measured is the better witness for the dear end: the published times knew only the asking, not the making.
+        if c[0] in ('index_search', 'index_compare'):
+            seen_rows = [(prices[x][0], prices[x][2]) for x in ('VLOOKUP exact', 'MATCH exact', 'XLOOKUP exact') if x in prices]
+            c[2], c[8] = '%g' % max([float(c[2])] + [a * spread for a, _ in seen_rows]), '%g' % max([float(c[8])] + [b * spread for _, b in seen_rows])
         c[12] = 'converted from the computer of 2015 with SUM: ' + c[12]
         return '\t'.join(c)
     for l in text:

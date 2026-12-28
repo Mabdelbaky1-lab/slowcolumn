@@ -13,7 +13,12 @@
 
 Since the first version, GitHub runs the same test in Chrome, Edge, Firefox and Safari with every change ([check.yml](../.github/workflows/check.yml)).
 
-**Not tested in the real Excel yet:** the price of each kind of work, the workbooks of `proof-workbooks`, and the twelve practice files with their repaired copies. Until then the page calls its times an estimate and shows no new formula.
+| In the real Excel | System | Day | Result |
+|---|---|---|---|
+| What each kind of work costs, and which columns of six workbooks need the most time | Excel 16.118.1 for Mac, macOS 27.3 | 2026-12-28 | our first guess was right in 1 of 6 workbooks, the measured prices in 5. SlowColumn with these prices: the slowest column stood in the first sentence in 6 of 6 ([more](prices.md)) |
+| The same in Excel for Windows | | | not yet |
+| The workbooks of `proof-workbooks`: is the result the same? | | | not yet, so the page shows no new formula |
+| The twelve practice files, their repaired copies, and the example | | | not yet |
 
 ## When GitHub has no free Mac
 

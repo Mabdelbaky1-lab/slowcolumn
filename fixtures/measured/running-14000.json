@@ -20,14 +20,14 @@
  "answer": {
   "calculate_everything": {
    "code": "not_the_formulas",
-   "sure": "sure",
-   "felt": "no",
+   "sure": "fairly_sure",
+   "felt": "hardly",
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 0.009765,
-    "about": 0.01983,
-    "most": 0.595
+    "least": 0.01052,
+    "about": 0.03005,
+    "most": 1.08
    }
   },
   "after_every_change": {
@@ -72,21 +72,21 @@
     "most": 0
    },
    "work_ns": {
-    "least": 95206720,
-    "most": 148760500
+    "least": 87189854,
+    "most": 269309306
    },
    "seconds": {
-    "least": 0.009765,
-    "about": 0.01983,
-    "most": 0.595
+    "least": 0.01052,
+    "about": 0.03005,
+    "most": 1.08
    },
    "useful_cores": {
-    "least": 7042,
-    "most": 7042
+    "least": 7016,
+    "most": 7016
    },
    "verdict": "candidate",
    "sure": "not_sure",
-   "proof": "noticeable_only_in_the_dear_case",
+   "proof": "it_depends_on_the_number_of_cores",
    "share": {
     "least": 1.0,
     "most": 1.0
@@ -102,8 +102,8 @@
     {
      "id": "growing_range",
      "function": "SUM",
-     "share_cheap": 0.9882,
-     "share_dear": 0.9882
+     "share_cheap": 0.9998,
+     "share_dear": 0.9913
     }
    ],
    "functions": [
@@ -198,27 +198,27 @@
      "row": 2,
      "formulas": 14000,
      "seconds": {
-      "least": 0.009765,
-      "about": 0.04858,
-      "most": 1.19
+      "least": 0.01052,
+      "about": 0.06785,
+      "most": 2.15
      }
     },
     {
      "row": 7001,
      "formulas": 7001,
      "seconds": {
-      "least": 0.007295,
-      "about": 0.0363,
-      "most": 0.8891
+      "least": 0.007891,
+      "about": 0.05082,
+      "most": 1.61
      }
     },
     {
      "row": 14001,
      "formulas": 1,
      "seconds": {
-      "least": 1.387e-06,
-      "about": 6.899e-06,
-      "most": 0.000169
+      "least": 1.503e-06,
+      "about": 9.671e-06,
+      "most": 0.0003064
      }
     }
    ]
@@ -229,7 +229,7 @@
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
-  "share_of_work_in_one_chain": 0.000142,
+  "share_of_work_in_one_chain": 0.0001425,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -322,11 +322,11 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "measured",
   "measured_share": 1.0,
   "list": {
@@ -337,8 +337,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -346,37 +346,37 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "SUM running",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 0,
+     "most": 0
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.8895,
+     "most": 2.72
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -385,35 +385,41 @@
  ],
  "say": {
   "view": "everything",
-  "not_the_reason": true,
+  "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "ans.fine",
+   "key": "ans.hardly",
    "with": {}
   },
   "then": [
    {
-    "key": "ans.fine.text",
-    "with": {}
+    "key": "ans.hardly.text",
+    "with": {
+     "most": {
+      "least": 0.01052,
+      "about": 0.03005,
+      "most": 1.08
+     }
+    }
    }
   ],
   "card": [
    {
-    "key": "card.head.fine",
+    "key": "card.head.hardly",
     "with": {}
    },
    {
-    "key": "card.fine",
+    "key": "card.hardly",
     "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start",
+   "key": "ask.start.hardly",
    "with": {}
   },
   "own": {
-   "about": 0.01983,
-   "most": 0.595
+   "about": 0.03005,
+   "most": 1.08
   },
   "marks": [],
   "times": {

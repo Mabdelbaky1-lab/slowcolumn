@@ -1,4 +1,4 @@
-# NOT MEASURED. The first guess of the trial in the form that a measured list will have: only for the proofs after_advice.py and gate.py.
+# taken: verdict=PRICES; computer=Mac with M5; spread=1.75
 # What one piece of work costs, in nanoseconds on ONE core of the computer on which it was measured. This file can be replaced after
 # every measurement; the program reads it when it starts. "low" and "high" are the borders between which the true price lies.
 # A dash as "high" means: nobody can know it from the file.
@@ -24,133 +24,133 @@
 #
 # key	call_low	call_high	cell_low	cell_high	blank_low	blank_high	row_low	row_high	basis	program	read on	why
 machine	0.8	8	0	0	0	0	0	0	own	the computer of the measurement	2026-12-25	how much faster or slower other computers are, own estimate
-cores_used	4.61538	7.8	0	0	0	0	0	0	measured	16.x	2026-12-27	so many times faster everything went on all cores than on one
-formula	48	75	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-value	0	16.2162	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: takes one value out of another cell
-operator	12	18.75	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-function	0.405405	648.649	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a small function with single values
-text	2.02703	1945.95	0	8.10811	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: functions that make texts
-read	0.810811	81.0811	0.283784	7.2973	0	0.0486486	0	0	read	2013	2026-12-25	converted from the computer of 2015 with SUM: reads all cells of an area: MAX, AVERAGE, COUNT and so on. SUM has a line of its own
-SUM	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SUBTOTAL	48	75	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-AGGREGATE	48	75	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-compare	2.02703	243.243	0.608108	16.2162	0	0.0486486	0	0	read	2010 to 2013	2026-12-25	converted from the computer of 2015 with SUM: COUNTIF 19.4 ns; Microsoft's page: 114 ns against 40 ns for SUM = 2.9 times. The high border is an own estimate for texts
-compare_pattern	2.02703	243.243	0.608108	81.0811	0	0.0486486	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a condition with * or ?
-search	2.02703	162.162	0.405405	8.91892	0	0.0486486	0	0	read	2010 to 2013	2026-12-25	converted from the computer of 2015 with SUM: MATCH 12.8 ns; Microsoft's page: 37 s for 500 lookups in a million rows
-index_compare	2.02703	1621.62	0	16.2162	0	0.0486486	0.810811	162.162	read	365	2026-12-25	converted from the computer of 2015 with SUM: once the index is there, a question costs only "call"; how often it is made again is not known, so the high border is as dear as reading everything
-index_search	2.02703	810.811	0	8.91892	0	0.0486486	0.810811	162.162	read	365	2026-12-25	converted from the computer of 2015 with SUM: the same; 12 s for 500 lookups in a million rows fits "one index for each row"
-step	0.405405	48.6486	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: one halving in a sorted list
-array	0.810811	81.0811	0.202703	16.2162	0.0405405	6.48649	0	0	read	2013	2026-12-25	converted from the computer of 2015 with SUM: SUMPRODUCT 32.6 ns with numbers, 12.5 ns for empty cells. The high border is an own estimate for comparing texts
-sort	4.05405	324.324	0.202703	16.2162	0	0.0486486	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: for each cell and each halving
-solve	20.2703	16216.2	2.02703	810.811	0	0.0486486	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: trial and error
-pivot	8.10811	-	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: asks a pivot table
-outside	40.5405	-	0	-	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: waits for another program or the internet
-unknown	4.05405	-	0	-	0	-	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a function that is not in the list, for example a macro
-link	2.02703	16216.2	0.405405	810.811	0	0.162162	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a cell in another workbook
+cores_used	3.92308	6.63	0	0	0	0	0	0	measured	16.118.1 (1219)	2026-12-28	so many times faster everything went on all cores than on one
+formula	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+value	0	16.45	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: takes one value out of another cell
+operator	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+function	0.41125	658	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a small function with single values
+text	2.05625	1974	0	8.225	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: functions that make texts
+read	0.8225	82.25	0.287875	7.4025	0	0.04935	0	0	read	2013	2026-12-25	converted from the computer of 2015 with SUM: reads all cells of an area: MAX, AVERAGE, COUNT and so on. SUM has a line of its own
+SUM	12.3714	37.8875	0.6956	2.13028	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUBTOTAL	51.3086	157.133	1.49429	4.57625	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+AGGREGATE	51.3086	157.133	1.49429	4.57625	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of SUBTOTAL
+compare	2.05625	246.75	0.616875	16.45	0	0.04935	0	0	read	2010 to 2013	2026-12-25	converted from the computer of 2015 with SUM: COUNTIF 19.4 ns; Microsoft's page: 114 ns against 40 ns for SUM = 2.9 times. The high border is an own estimate for texts
+compare_pattern	2.05625	246.75	0.616875	82.25	0	0.04935	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a condition with * or ?
+search	2.05625	164.5	0.41125	9.0475	0	0.04935	0	0	read	2010 to 2013	2026-12-25	converted from the computer of 2015 with SUM: MATCH 12.8 ns; Microsoft's page: 37 s for 500 lookups in a million rows
+index_compare	2.05625	1645	0	16.45	0	0.04935	0.8225	1590.53	read	365	2026-12-25	converted from the computer of 2015 with SUM: once the index is there, a question costs only "call"; how often it is made again is not known, so the high border is as dear as reading everything
+index_search	2.05625	1355.08	0	9.0475	0	0.04935	0.8225	1590.53	read	365	2026-12-25	converted from the computer of 2015 with SUM: the same; 12 s for 500 lookups in a million rows fits "one index for each row"
+step	0.41125	49.35	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: one halving in a sorted list
+array	0.8225	82.25	0.205625	16.45	0.041125	6.58	0	0	read	2013	2026-12-25	converted from the computer of 2015 with SUM: SUMPRODUCT 32.6 ns with numbers, 12.5 ns for empty cells. The high border is an own estimate for comparing texts
+sort	4.1125	329	0.205625	16.45	0	0.04935	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: for each cell and each halving
+solve	20.5625	16450	2.05625	822.5	0	0.04935	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: trial and error
+pivot	8.225	-	0	0	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: asks a pivot table
+outside	41.125	-	0	-	0	0	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: waits for another program or the internet
+unknown	4.1125	-	0	-	0	-	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a function that is not in the list, for example a macro
+link	2.05625	16450	0.41125	822.5	0	0.1645	0	0	own	-	2026-12-25	converted from the computer of 2015 with SUM: a cell in another workbook
 # From this build on the program keeps an index (versions 1809 and 2005). Read on learn.microsoft.com, 2026-12-25.
 since_search	10827	10827	0	0	0	0	0	0	read	365	2026-12-25	exact lookups
 since_compare	12827	12827	0	0	0	0	0	0	read	365	2026-12-25	SUMIFS, COUNTIFS and their family
 # Borders for the words, in milliseconds. Microsoft: below 100 ms people do not notice it.
 noticed	100	1000	0	0	0	0	0	0	read	-	2026-12-25	milliseconds, not nanoseconds: people notice 0.1 s and wait from 1 s on; learn.microsoft.com, Improving calculation performance
 noticed_typing	100	300	0	0	0	0	0	0	own	-	2026-12-25	milliseconds: a third of a second after every single change is felt as a wait
-ABS	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-AND	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-AVERAGE	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-AVERAGEIF =	320	500	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-AVERAGEIFS =	480	750	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-CHOOSE	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COLUMN	24	37.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-CONCAT	240	375	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-CONCATENATE	240	375	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNT	32	50	0.8	1.25	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNTA	32	50	0.8	1.25	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNTIF *	80	125	24	37.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNTIF =	320	500	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-COUNTIF = number	320	500	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-COUNTIF >	80	125	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNTIF running	48	75	4	6.25	0	0.0486486	0	0	measured	16.x	2026-12-27	
-COUNTIFS =	480	750	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-COUNTIFS >	80	125	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-DATE	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-DAY	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-EDATE	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-EOMONTH	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-FIND	120	187.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-FREQUENCY	80	125	8	12.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-IF	20	31.25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-IFERROR	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-IFNA	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-INDEX	40	62.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-INDIRECT	720	1125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-INT	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ISBLANK	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ISERROR	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ISNA	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ISNUMBER	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ISTEXT	16	25	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-LARGE	32	50	6.4	10	0	0.0486486	0	0	measured	16.x	2026-12-27	
-LEFT	72	112.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-LEN	72	112.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-LOOKUP	32	50	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-LOWER	80	125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MATCH *	80	125	24	37.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MATCH array	32	50	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MATCH exact	240	375	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-MATCH exact number	200	312.5	0	0	0	0.0486486	32	50	measured	16.x	2026-12-27	
-MAX	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MAXIFS =	480	750	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-MEDIAN	32	50	9.6	15	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MID	80	125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MIN	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MINIFS =	480	750	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-MOD	24	37.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-MONTH	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-NETWORKDAYS	240	375	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-NOT	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-NOW	48	75	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-OFFSET	120	187.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-OR	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-PERCENTILE	32	50	9.6	15	0	0.0486486	0	0	measured	16.x	2026-12-27	
-PERCENTILE.INC	32	50	9.6	15	0	0.0486486	0	0	measured	16.x	2026-12-27	
-PRODUCT	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-PRODUCT running	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-PROPER	80	125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-QUARTILE	32	50	9.6	15	0	0.0486486	0	0	measured	16.x	2026-12-27	
-RAND	48	75	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-RANK	32	50	2	3.125	0	0.0486486	0	0	measured	16.x	2026-12-27	
-RANK.EQ	32	50	2	3.125	0	0.0486486	0	0	measured	16.x	2026-12-27	
-RIGHT	72	112.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ROUND	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ROUNDDOWN	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ROUNDUP	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ROW	24	37.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-ROWS	24	37.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SEARCH	120	187.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SMALL	32	50	6.4	10	0	0.0486486	0	0	measured	16.x	2026-12-27	
-STDEV	32	50	2	3.125	0	0.0486486	0	0	measured	16.x	2026-12-27	
-STDEV.S	32	50	2	3.125	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SUBSTITUTE	160	250	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SUM running	32	50	0.96	1.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SUMIF =	320	500	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-SUMIF running	48	75	4	6.25	0	0.0486486	0	0	measured	16.x	2026-12-27	
-SUMIFS =	480	750	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-SUMPRODUCT	32	50	1.6	2.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-TEXT	400	625	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-TEXTJOIN	240	375	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-TODAY	48	75	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-TRIM	80	125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-UPPER	80	125	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-VALUE	120	187.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-VLOOKUP *	80	125	24	37.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-VLOOKUP exact	240	375	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-VLOOKUP exact number	200	312.5	0	0	0	0.0486486	32	50	measured	16.x	2026-12-27	
-VLOOKUP sorted	160	250	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-WORKDAY	240	375	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-XLOOKUP exact	280	437.5	0	0	0	0.0486486	48	75	measured	16.x	2026-12-27	
-YEAR	32	50	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
-array IF	32	50	3.2	5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-array compare number	32	50	3.2	5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-array compare text	32	50	6.4	10	0	0.0486486	0	0	measured	16.x	2026-12-27	
-array empty	0	0	1.6	2.5	0	0.0486486	0	0	measured	16.x	2026-12-27	
-array math	32	50	2.4	3.75	0	0.0486486	0	0	measured	16.x	2026-12-27	
-join	72	112.5	0	0	0	0.0486486	0	0	measured	16.x	2026-12-27	
+ABS	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+AND	4.1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+AVERAGE	42.1143	128.975	1.44446	4.42365	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+AVERAGEIF =	0	0	1.35594	4.15257	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+AVERAGEIFS =	0	0	0.888571	2.72125	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of SUMIFS =
+CHOOSE	0	0	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COLUMN	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ROW
+CONCAT	28.5486	87.43	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TEXTJOIN
+CONCATENATE	28.5486	87.43	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TEXTJOIN
+COUNT	0	0	0.329886	1.01028	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTA	0	0	0.4716	1.44427	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIF *	57.4971	176.085	26.7674	81.9751	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIF =	0	0	1.34931	4.13227	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIF = number	0	0	1.33543	4.08975	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIF >	15.0514	46.095	1.71217	5.24352	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIF running	5.89143	18.0425	5.85926	17.944	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIFS =	177.766	544.407	1.05531	3.2319	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+COUNTIFS >	0	0	0.9928	3.04045	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+DATE	3.37714	10.3425	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MONTH
+DAY	3.37714	10.3425	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MONTH
+EDATE	3.37714	10.3425	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MONTH
+EOMONTH	3.37714	10.3425	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MONTH
+FIND	23.3543	71.5225	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of SEARCH
+FREQUENCY	51.7714	158.55	2.8136	8.61665	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+IF	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+IFERROR	26.5771	81.3925	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+IFNA	26.5771	81.3925	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of IFERROR
+INDEX	97.5257	298.672	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+INDIRECT	617.72	1891.77	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+INT	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ABS
+ISBLANK	3.60571	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ISNUMBER
+ISERROR	3.60571	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ISNUMBER
+ISNA	3.60571	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ISNUMBER
+ISNUMBER	2.10333	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+ISTEXT	3.60571	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ISNUMBER
+LARGE	22.3943	68.5825	21.3423	65.3609	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+LEFT	32.2686	98.8225	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+LEN	32.2686	98.8225	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of LEFT
+LOOKUP	22.6571	69.3875	8.65726	26.5129	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+LOWER	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TRIM
+MATCH *	57.2971	175.472	12.2842	37.6203	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MATCH array	23.0171	70.49	18.5791	56.8986	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MATCH exact	442.476	1355.08	0	0	0	0.04935	513.043	1571.19	measured	16.118.1 (1219)	2026-12-28	
+MATCH exact number	318.762	976.208	0	0	0	0.04935	348.536	1067.39	measured	16.118.1 (1219)	2026-12-28	
+MAX	25.7371	78.82	0.843371	2.58283	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MAXIFS =	289.389	886.253	1.36777	4.1888	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MEDIAN	21.8286	66.85	31.5674	96.6751	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MID	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MIN	25.7371	78.82	0.843371	2.58283	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MAX
+MINIFS =	289.389	886.253	1.36777	4.1888	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MAXIFS =
+MOD	38.2971	117.285	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+MONTH	3	11.6427	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+NETWORKDAYS	27.8571	85.3125	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+NOT	7.02857	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of AND
+NOW	420.629	1288.17	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TODAY
+OFFSET	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+OR	7.02857	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of AND
+PERCENTILE	22.4	68.6	27.5463	84.3605	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+PERCENTILE.INC	22.4	68.6	27.5463	84.3605	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of PERCENTILE
+PRODUCT	12.3714	37.8875	0.6956	2.13028	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of SUM
+PRODUCT running	0	0	0.889486	2.72405	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of SUM running
+PROPER	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TRIM
+QUARTILE	22.4	68.6	27.5463	84.3605	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of PERCENTILE
+RAND	420.629	1288.17	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TODAY
+RANK	17.2171	52.7275	2.72937	8.3587	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+RANK.EQ	17.2171	52.7275	2.72937	8.3587	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of RANK
+RIGHT	32.2686	98.8225	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of LEFT
+ROUND	9.33871	32.3082	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+ROUNDDOWN	9.92571	30.3975	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ROUND
+ROUNDUP	9.92571	30.3975	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ROUND
+ROW	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+ROWS	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of ROW
+SEARCH	23.3543	71.5225	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SMALL	22.3943	68.5825	21.3423	65.3609	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of LARGE
+STDEV	20.3314	62.265	2.41531	7.3969	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+STDEV.S	20.3314	62.265	2.41531	7.3969	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of STDEV
+SUBSTITUTE	8.63	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUM running	0	0	0.889486	2.72405	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUMIF =	0	0	1.37731	4.21802	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUMIF running	32.1314	98.4025	6.04486	18.5124	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUMIFS =	0	0	0.888571	2.72125	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+SUMPRODUCT	20.6457	63.2275	3.43846	10.5303	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+TEXT	481.971	1476.04	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+TEXTJOIN	28.5486	87.43	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+TODAY	420.629	1288.17	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+TRIM	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+UPPER	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of TRIM
+VALUE	28.2343	86.4675	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+VLOOKUP *	56.7371	173.758	12.1809	37.3041	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+VLOOKUP exact	1	625	0	0	0	0.04935	483.179	1479.73	measured	16.118.1 (1219)	2026-12-28	
+VLOOKUP exact number	523.905	1604.46	0	0	0	0.04935	344.521	1055.1	measured	16.118.1 (1219)	2026-12-28	
+VLOOKUP sorted	1230.29	3767.75	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+WORKDAY	27.8571	85.3125	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of NETWORKDAYS
+XLOOKUP exact	1	625	0	0	0	0.04935	519.357	1590.53	measured	16.118.1 (1219)	2026-12-28	
+YEAR	3.37714	10.3425	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	price of MONTH
+array IF	22.9486	70.28	19.4107	59.4452	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+array compare number	22.6914	69.4925	6.25377	19.1522	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+array compare text	17.4571	53.4625	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+array empty	0	0	3.0372	9.30143	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+array math	22.3771	68.53	7.34354	22.4896	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	
+join	1	166.667	0	0	0	0.04935	0	0	measured	16.118.1 (1219)	2026-12-28	

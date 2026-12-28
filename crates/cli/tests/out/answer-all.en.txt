@@ -9,8 +9,8 @@ outside this file.
 
 https://ADDRESS
 
-  Orders!F         ███████████████▏            58%  less than 1 second
-  Report!B         ██████████▉                 42%  less than 1 second
+  Orders!F         ██████████████████▉         73%  less than 1 second
+  Report!B         ███████▏                    27%  less than 1 second
 
 What makes the file big
    Your data on “Orders”: 97 kB (When Excel reads it: 713 kB)
@@ -22,6 +22,6 @@ Who needs which sheet?
    Charts, pivot tables, lists, colour rules and other files may read it too.
    We do not look there.
 
-These times are for the computer on which we measured. A part of the work
-rests on an estimate, because we have not measured every function yet. Trust
-the shares more than the seconds.
+These times are for the one Mac on which we measured Excel. A part of the work
+rests on an estimate, because we have not measured every function yet, and
+nothing in Excel for Windows. Trust the shares more than the seconds.

@@ -71,7 +71,7 @@ for path in sorted(glob.glob(os.path.join(folder, '*.xlsx'))):
             rest, all_ = loan, 0.0
             for _ in range(360): z = rest * rate / 12; rest = max(0.0, rest + z - s[2, 3]); all_ += z
             return all_
-        say(abs(s[4, 1] - paid(s[2, 1], s[2, 2])) < 1e-6 and all(abs(s[c, r] - paid(s[c, 5], s[6, r])) < 1e-5 for c in range(7, 31) for r in range(6, 36)) and t['cells'] == 24 * 30 and t['formulas_each_time'] == 720 * 721, 'table')
+        say(abs(s[4, 1] - paid(s[2, 1], s[2, 2])) < 1e-6 and all(abs(s[c, r] - paid(s[c, 5], s[6, r])) < 1e-5 for c in range(7, 47) for r in range(6, 66)) and t['cells'] == 40 * 60 and t['formulas_each_time'] == 2400 * 721, 'table')
     print('%-34s %7d bytes  %3d parts  %6d formulas  %s' % (base, os.path.getsize(path), len(parts), got['formulas'], ' | '.join(sheets)))
 
 # ---------------------------------------------------------------- the repaired files

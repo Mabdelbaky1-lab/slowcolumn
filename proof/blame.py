@@ -494,6 +494,46 @@ def one_question_mark_among_many_keys():
     return Book(s, t), look
 
 
+def keys_and_a_running_sum(made):
+    """20,000 keys. B counts how often a key stands in the whole list, D adds up from row to row, over typed texts"""
+    key = lambda r: 'Dept %02d|A%d' % (r * 7 % 40, 1000 + r * 5 % 12)
+    s = Sheet('Bookings').fill('A', 2, 20001, lambda r: F('E%d&"|"&F%d' % (r, r), key(r), t='str') if made else key(r))
+    s.fill('B', 2, 20001, lambda r: F('COUNTIF($A$2:$A$20001,A%d)' % r, 42)).fill('C', 2, 20001, lambda r: r % 500)
+    s.fill('E', 2, 20001, lambda r: 'Dept %02d' % (r * 7 % 40)).fill('F', 2, 20001, lambda r: 'A%d' % (1000 + r * 5 % 12))
+    s.fill('D', 2, 20001, lambda r: F('SUMIF($E$2:E%d,E%d,$C$2:C%d)' % (r, r, r), 1))
+    return Book(s)
+
+
+# One core of the real program needed 8.7 seconds for exactly this column on 28 December 2026, and the price of typed texts gives 0.9.
+SEEN = 8.7e9
+
+
+@case
+def texts_that_a_formula_made():
+    """The measured list alone would name D, but the real program needs more time for B"""
+    def look(a):
+        r = a.more['like']
+        b = next(c for c in r['columns'] if c['column'] == 'B')
+        if b['work_ns']['most'] < SEEN:
+            yield 'like: B needs %.1f s at most, the real program needed %.1f' % (b['work_ns']['most'] / 1e9, SEEN / 1e9)
+        if '1!B' not in head(r)['columns']:
+            yield 'like: %s' % head(r)
+    return keys_and_a_running_sum(True), look
+
+
+@case
+def the_same_texts_typed():
+    """Without a formula behind the texts the measured price holds, so this case shows that the one above tests something. And nobody has measured an index of the
+    program for Windows: there a condition can be far cheaper than on the Mac"""
+    def look(a):
+        b = next(c for c in a.more['like']['columns'] if c['column'] == 'B')
+        if b['work_ns']['most'] >= SEEN / 2:
+            yield 'like: typed texts are as dear as made ones: %s' % b['work_ns']
+        if b['work_ns']['least'] * 20 > b['work_ns']['most']:
+            yield 'like: the index of Windows is not thought of: %s' % b['work_ns']
+    return keys_and_a_running_sum(False), look
+
+
 @case
 def only_a_dear_colour_rule():
     """No formula in any cell, but one rule counts 60,000 rows for every visible cell. "Nothing is calculated" would be false"""

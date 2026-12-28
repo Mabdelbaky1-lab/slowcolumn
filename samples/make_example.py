@@ -31,10 +31,11 @@ def example(lang, after):
     s.line(1, [w['shop'], w['sales'], w['count'], w['part'], w['rank'], None, w['quarter'], 3], [1] * 7)
     s.line(2, [w['state'], w['paid']], [1], first=7)
     A = lambda c: '%s!$%s:$%s' % (O, c, c)
+    LONG = '%s!$B$2:$B$400000' % O          # somebody typed a large number to be safe. It also keeps the first column far enough ahead for the word "sure"
     if after:
-        f = [lambda r: 'SUMIFS(%s,%s,$A%d,%s,$H$1,%s,$H$2)' % (A('E'), A('B'), r, A('F'), A('G')), lambda r: 'COUNTIFS(%s,$A%d)' % (A('B'), r)]
+        f = [lambda r: 'SUMIFS(%s,%s,$A%d,%s,$H$1,%s,$H$2)' % (A('E'), A('B'), r, A('F'), A('G')), lambda r: 'COUNTIFS(%s,$A%d)' % (LONG, r)]
     else:
-        f = [lambda r: 'SUMPRODUCT((%s=$A%d)*(%s=$H$1)*(%s=$H$2),%s)' % (A('B'), r, A('F'), A('G'), A('E')), lambda r: 'SUMPRODUCT((%s=$A%d)*1)' % (A('B'), r)]
+        f = [lambda r: 'SUMPRODUCT((%s=$A%d)*(%s=$H$1)*(%s=$H$2),%s)' % (A('B'), r, A('F'), A('G'), A('E')), lambda r: 'SUMPRODUCT((%s=$A%d)*1)' % (LONG, r)]
     all_, n = sum(sales.values()), SHOPS
     order = sorted(sales.values(), reverse=True)
     for k in range(1, n + 1):

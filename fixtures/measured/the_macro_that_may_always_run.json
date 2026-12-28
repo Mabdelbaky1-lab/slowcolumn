@@ -29,8 +29,8 @@
     "columns_with_unknown_time"
    ],
    "seconds": {
-    "least": 1.846e-06,
-    "about": 1.968e-05,
+    "least": 7.24e-08,
+    "about": 3.09e-06,
     "most": null
    }
   },
@@ -80,13 +80,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 18000,
-    "most": 32990
+    "least": 600.0,
+    "most": 104935
    },
    "seconds": {
-    "least": 1.846e-06,
-    "about": 4.061e-06,
-    "most": 0.000132
+    "least": 7.24e-08,
+    "about": 1.556e-06,
+    "most": 0.0004197
    },
    "useful_cores": {
     "least": 300.0,
@@ -116,7 +116,7 @@
     "seconds": {
      "least": 0,
      "about": 0,
-     "most": 0.000132
+     "most": 0.0004197
     },
     "verdict": "fine",
     "sure": "sure",
@@ -160,11 +160,11 @@
     "most": 0
    },
    "work_ns": {
-    "least": 15616,
+    "least": 1534,
     "most": null
    },
    "seconds": {
-    "least": 1.249e-05,
+    "least": 1.227e-06,
     "about": null,
     "most": null
    },
@@ -176,7 +176,7 @@
    "sure": "not_sure",
    "proof": "time_not_in_the_file",
    "share": {
-    "least": 0.4863,
+    "least": 0.0284,
     "most": 1.0
    },
    "why": {
@@ -189,7 +189,7 @@
    "patterns": [
     {
      "id": "unknown_function",
-     "share_cheap": 0.07788,
+     "share_cheap": 0.8044,
      "share_dear": 1.0
     }
    ],
@@ -242,7 +242,7 @@
      "row": 1,
      "formulas": 2,
      "seconds": {
-      "least": 1.149e-08,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -251,7 +251,7 @@
      "row": 150,
      "formulas": 2,
      "seconds": {
-      "least": 1.149e-08,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -260,7 +260,7 @@
      "row": 300,
      "formulas": 2,
      "seconds": {
-      "least": 1.149e-08,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -274,7 +274,7 @@
   "longest_chain": 2,
   "circles": 0,
   "share_of_work_in_one_chain": 0.003333,
-  "share_of_work_on_one_core": 0.3906
+  "share_of_work_on_one_core": 0.162
  },
  "sheets": [
   {
@@ -323,12 +323,7 @@
    }
   ]
  },
- "findings": [
-  {
-   "id": "work_for_one_core",
-   "count": 1
-  }
- ],
+ "findings": [],
  "settings": {
   "calculation": "automatic",
   "engine": 191029,
@@ -356,13 +351,13 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
-  "state": "partly",
-  "measured_share": 0.9123,
+  "cores_used": 5.1,
+  "state": "measured",
+  "measured_share": 0.9681,
   "list": {
    "state": "measured",
    "not_measured": []
@@ -371,8 +366,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -380,21 +375,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 16.22
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -415,8 +410,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 12.0,
-     "most": 18.75
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -424,20 +419,20 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "unknown",
     "call_ns": {
-     "least": 4.05,
+     "least": 4.11,
      "most": null
     },
     "cell_ns": {
@@ -459,7 +454,6 @@
   ]
  },
  "not_known": [
-  "some_prices_are_not_measured",
   "unknown_functions",
   "functions_that_are_sometimes_always_calculated",
   "computer_and_program"
@@ -489,7 +483,7 @@
    "with": {}
   },
   "own": {
-   "about": 1.968e-05,
+   "about": 3.09e-06,
    "most": null
   },
   "marks": [
@@ -500,7 +494,7 @@
    }
   ],
   "times": {
-   "key": "ans.calculated.partly",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],

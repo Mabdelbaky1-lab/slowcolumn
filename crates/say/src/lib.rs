@@ -211,7 +211,7 @@ pub fn needs_a_second_look(a: &Answer, chosen: bool) -> bool {
     let old = match a.program {
         Version::Old => true,
         Version::Build(n) => n < 13_000,
-        Version::NotKnown => false,
+        Version::NotKnown | Version::Mac => false,
     };
     old && !chosen && first::searches_named(a)
 }

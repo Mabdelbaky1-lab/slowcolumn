@@ -14,8 +14,7 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 
 <p align="center"><a href="README.md">English</a> · العربية</p>
 
-<!-- REPEAT 1: as in README.md -->
-<p align="center"><a href="https://mabdelbaky1-lab.github.io/slowcolumn/ar/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/answer-ar-dark.png"><img src="docs/pictures/answer-ar-light.png" width="820" alt="نتيجة ملف المثال: قد تجعلك المعادلات تنتظر على جهاز بطيء، والأرجح أن الأبطأ هو العمود B في ورقة التقرير. وتحتها الملف مرسوم كورقة، يأخذ فيها العمود B نسبة 59 بالمئة من العرض، والعمود C نسبة 27 بالمئة، وعمود في ورقة أخرى 13 بالمئة."></picture></a></p>
+<p align="center"><a href="https://mabdelbaky1-lab.github.io/slowcolumn/ar/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/answer-ar-dark.png"><img src="docs/pictures/answer-ar-light.png" width="820" alt="نتيجة ملف المثال: المعادلات هي سبب الانتظار، والأبطأ هو العمود B في ورقة التقرير. وتحتها الملف مرسوم كورقة، يأخذ فيها العمود B نسبة 71 بالمئة من العرض، وعمود في ورقة أخرى 16 بالمئة، والعمود C نسبة 13 بالمئة."></picture></a></p>
 
 <div dir="rtl">
 
@@ -25,7 +24,8 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 
 ### العمود، والسبب، ومعادلة أخرى
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-ar-dark.png"><img src="docs/pictures/change-ar-light.png" width="780" alt="النصيحة الأولى في المثال، العمود B، 59 بالمئة: كل خلية تمر على القائمة كلها. السبب: 640 خلية فيها هذه المعادلة، وكل منها تقرأ 4 ملايين خلية. وتحته المعادلة الحالية، ثم درجة التأكد."></picture></p>
+<!-- REPEAT 1: node tools/pictures.mjs again, when the formulas are confirmed. Then this picture shows the new formula. The prices are done -->
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-ar-dark.png"><img src="docs/pictures/change-ar-light.png" width="780" alt="النصيحة الأولى في المثال، العمود B، 71 بالمئة: كل خلية تمر على القائمة كلها. السبب: 640 خلية فيها هذه المعادلة، وكل منها تقرأ 4 ملايين خلية. وتحته المعادلة الحالية، ثم درجة التأكد."></picture></p>
 
 في المثال 640 صفًا في ورقة «التقرير»، يمر كل منها على أربعة أعمدة كاملة بكل صفوفها، وعددها 1,048,576. ومجموع ذلك 2.7 مليار خلية، وكلها تقريبًا فارغة. أما المعادلة الأخرى فتتوقف عند آخر صف مستخدم وتعطي النتائج نفسها.
 
@@ -58,8 +58,7 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 ## ما درجة التأكد؟
 
 - **العمل يُحصى.** يقرأ البرنامج كل معادلة ويحصي الخلايا التي يجب أن تقرأها. وعندما يمكن أن يتوقف البحث مبكرًا، يعرف الحد الأدنى والحد الأقصى.
-  <!-- REPEAT 2: when the prices are measured: **الوقت يُحسب.** قسنا في إكسل، على جهاز واحد، الوقت الذي تحتاجه كل دالة للخلية الواحدة، و[الجدول](docs/prices.md) منشور للجميع. والجهاز الأبطأ يحتاج إلى وقت أطول، وقد يبلغ أضعاف ذلك، ولذلك فالنسب أدق من الثواني. اضغط <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> في إكسل واكتب كم ثانية يحتاج، فتتوافق كل الأوقات مع جهازك. -->
-- **الوقت تقديري.** مصدره قياسات نشرها آخرون، وقد يختلف كثيرًا على جهازك. و[الجدول](docs/prices.md) منشور للجميع. والنسب أدق من الثواني. اضغط <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> في إكسل واكتب كم ثانية يحتاج، فتتوافق كل الأوقات مع جهازك.
+- **الوقت يُحسب.** قسنا في إكسل نفسه، على جهاز ماك واحد، الوقت الذي تحتاجه كل دالة للخلية الواحدة. وكان تقديرنا الأول، المأخوذ من صفحات قديمة، خاطئًا في خمسة من ستة ملفات اختبار، فصحّحه هذا القياس: [ماذا قسنا، وما الذي لم يُحسم بعد](docs/prices.md). ولم نقس إكسل على ويندوز بعد، وكثيرًا ما يحتاج جهاز آخر إلى أضعاف هذا الوقت، ولذلك فالنسب أدق من الثواني. اضغط <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> في إكسل واكتب كم ثانية يحتاج، فتتوافق كل الأوقات مع جهازك.
 - **كل نتيجة تذكر درجة التأكد**: مؤكد، أو شبه مؤكد، أو غير مؤكد، مع السبب. ولا نقول عن عمود إنه السبب دون دليل.
 
 لا يستطيع البرنامج أن يرى جهازك، ولا الوظائف الإضافية، ولا وحدات الماكرو، ولا البيانات القادمة من ملفات أخرى. ويقرأ ملفات <code dir="ltr">.xlsx</code> و<code dir="ltr">.xlsm</code>، ولا يقرأ <code dir="ltr">.xls</code> القديم ولا <code dir="ltr">.xlsb</code> ولا ملفًا محميًا بكلمة مرور.
@@ -84,8 +83,6 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 
 ## في سطر الأوامر
 
-<!-- REPEAT 3: after the test in Excel again. tests/readme.py says whether it still agrees with the program -->
-
 اكتب اسم البرنامج ثم اسم الملف. وللنتيجة بالعربية أضف <code dir="ltr">--lang ar</code>.
 
 </div>
@@ -93,17 +90,17 @@ Three rules, because GitHub sets the direction of each paragraph by its first le
 ```console
 $ slowcolumn example.xlsx
 
-On a slow computer, the formulas may make you wait. The slowest is most likely
-column B on the sheet “Report”.
-Calculating the whole file takes up to 8 minutes.
+Your formulas make you wait. The slowest is column B on the sheet “Report”.
+Calculating the whole file takes about 6 seconds, and this column alone about
+5 seconds. Change one number in column B on the sheet “Orders”, and Excel
+repeats up to about 5 seconds of it.
 
-  Report!B         ███████████████▍            59%  up to 5 minutes
-  Report!C         ███████▏                    27%  up to 2 minutes
-  Items!B          ███▌                        13%  up to 1 minute
-  the rest         ▎                            1%
+  Report!B         ██████████████████▌         71%  about 5 seconds
+  Items!B          ████▎                       16%  about 1 second
+  Report!C         ███▎                        13%  less than 1 second
 
 1. Every cell goes through the whole list
-   Report!B2:B641, Paid this quarter, about 59%, up to 5 minutes
+   Report!B2:B641, Paid this quarter, about 71%, about 5 seconds
    640 cells hold this formula, and each reads 4 million cells.
    ...
 ```
@@ -119,8 +116,7 @@ $ slowcolumn check example.xlsx --max-cells 1000000
 
 example.xlsx is over the limit: its formulas read 10 million cells.
 Allowed: 1 million cells.
-On a slow computer, the formulas may make you wait. The slowest is most likely
-column B on the sheet “Report”.
+Your formulas make you wait. The slowest is column B on the sheet “Report”.
 ```
 
 <div dir="rtl">

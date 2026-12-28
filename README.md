@@ -10,8 +10,7 @@ Not published yet. REPEAT marks what has to be looked at again after the test in
 
 <p align="center">English · <a href="README.ar.md">العربية</a></p>
 
-<!-- REPEAT 1: node tools/pictures.mjs again, when the prices are measured and the formulas are confirmed. Then this picture says "Your formulas make you wait", and the next one shows the new formula -->
-<p align="center"><a href="https://mabdelbaky1-lab.github.io/slowcolumn/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/answer-en-dark.png"><img src="docs/pictures/answer-en-light.png" width="820" alt="The answer for our example: On a slow computer, the formulas may make you wait. The slowest is most likely column B on the sheet Report. Below, the workbook is drawn as a sheet. Column B takes 59 percent of the width, column C 27 percent, and a column on another sheet 13 percent."></picture></a></p>
+<p align="center"><a href="https://mabdelbaky1-lab.github.io/slowcolumn/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/answer-en-dark.png"><img src="docs/pictures/answer-en-light.png" width="820" alt="The answer for our example: Your formulas make you wait. The slowest is column B on the sheet Report. Below, the workbook is drawn as a sheet. Column B takes 71 percent of the width, a column on another sheet 16 percent, and column C 13 percent."></picture></a></p>
 
 <!-- REPEAT 8: "on a phone" stays only when somebody has opened a file on one, see docs/TESTED.md -->
 Drop your file on the page, or press “Try an example” there. Your browser reads the file right there in the page. It is free, and it works on Windows, on a Mac and on a phone.
@@ -20,7 +19,8 @@ Drop your file on the page, or press “Try an example” there. Your browser re
 
 ### The column, the reason, and another formula
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-en-dark.png"><img src="docs/pictures/change-en-light.png" width="780" alt="The first advice for the example, column B, 59 percent: Every cell goes through the whole list. Why: 640 cells hold this formula, and each reads 4 million cells. Below stands the formula, a SUMPRODUCT over whole columns, and how sure the answer is."></picture></p>
+<!-- REPEAT 1: node tools/pictures.mjs again, when the formulas are confirmed. Then this picture shows the new formula. The prices are done -->
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/change-en-dark.png"><img src="docs/pictures/change-en-light.png" width="780" alt="The first advice for the example, column B, 71 percent: Every cell goes through the whole list. Why: 640 cells hold this formula, and each reads 4 million cells. Below stands the formula, a SUMPRODUCT over whole columns, and how sure the answer is."></picture></p>
 
 In the example, 640 rows of the sheet “Report” each go through four whole columns, all 1,048,576 rows of them. Together that is 2.7 billion cells, and nearly all of them are empty. The other formula stops at the last used row and gives the same results.
 
@@ -53,8 +53,7 @@ All promises, and what is not promised: [docs/PRIVACY.md](docs/PRIVACY.md).
 ## How sure is it?
 
 - **The work is counted.** SlowColumn reads every formula and counts the cells it has to read. Where a search can stop early, it knows the least and the most.
-  <!-- REPEAT 2: when the prices are measured: "**The time is calculated.** We measured in Excel, on one computer, how long each function needs for one cell. The [table](docs/prices.md) is public. A slower computer needs longer, often several times as long, so trust the shares more than the seconds." -->
-- **The time is an estimate.** It comes from measurements that others have published, and yours may be very different. The [table](docs/prices.md) is public. Trust the shares more than the seconds. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in Excel, type how many seconds it needs, and all times fit your computer.
+- **The time is calculated.** We measured in the real Excel, on one Mac, how long each function needs for one cell. Our first guess from old pages had been wrong in five of six test workbooks, and this measurement repaired it: [what we measured, and what is still open](docs/prices.md). We have not measured Excel for Windows yet, and another computer often needs several times as long. So trust the shares more than the seconds. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F9</kbd> in Excel, type how many seconds it needs, and all times fit your computer.
 - **Every answer says how sure it is**: sure, fairly sure, or not sure, with the reason. A column that cannot be proven is not blamed.
 
 It cannot see your computer, your add-ins, macros, or data that comes from other files. It reads `.xlsx` and `.xlsm`, not the older `.xls`, not `.xlsb`, and no file with a password.
@@ -79,22 +78,20 @@ Both together work well: find the column here, and measure it there.
 
 ## In the command line
 
-<!-- REPEAT 3: after the test in Excel again. tests/readme.py says whether it still agrees with the program -->
-
 ```console
 $ slowcolumn example.xlsx
 
-On a slow computer, the formulas may make you wait. The slowest is most likely
-column B on the sheet “Report”.
-Calculating the whole file takes up to 8 minutes.
+Your formulas make you wait. The slowest is column B on the sheet “Report”.
+Calculating the whole file takes about 6 seconds, and this column alone about
+5 seconds. Change one number in column B on the sheet “Orders”, and Excel
+repeats up to about 5 seconds of it.
 
-  Report!B         ███████████████▍            59%  up to 5 minutes
-  Report!C         ███████▏                    27%  up to 2 minutes
-  Items!B          ███▌                        13%  up to 1 minute
-  the rest         ▎                            1%
+  Report!B         ██████████████████▌         71%  about 5 seconds
+  Items!B          ████▎                       16%  about 1 second
+  Report!C         ███▎                        13%  less than 1 second
 
 1. Every cell goes through the whole list
-   Report!B2:B641, Paid this quarter, about 59%, up to 5 minutes
+   Report!B2:B641, Paid this quarter, about 71%, about 5 seconds
    640 cells hold this formula, and each reads 4 million cells.
    ...
 ```
@@ -106,8 +103,7 @@ $ slowcolumn check example.xlsx --max-cells 1000000
 
 example.xlsx is over the limit: its formulas read 10 million cells.
 Allowed: 1 million cells.
-On a slow computer, the formulas may make you wait. The slowest is most likely
-column B on the sheet “Report”.
+Your formulas make you wait. The slowest is column B on the sheet “Report”.
 ```
 
 It ends with 0 when the file is within the limit, with 1 when it is over it, and with 2 when it could not be read. `--json` gives the whole answer to other programs, without names and formulas unless you ask for them.

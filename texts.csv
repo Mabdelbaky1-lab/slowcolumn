@@ -53,7 +53,7 @@ practice.why.07,"8,000 invisible text boxes","8,000 مربع نص غير مرئ�
 practice.why.08,"5,000 hidden names that point nowhere","5,000 اسم مخفي لا يشير إلى شيء","page ""Practice files"""
 practice.why.09,"Not slow, but the pivot data is stored twice",ليس بطيئًا، لكن بيانات الجدول المحوري مخزنة مرتين,"page ""Practice files"""
 practice.why.10,"Links to three files, two of them on a network",ارتباطات بثلاثة ملفات، اثنان منها على الشبكة,"page ""Practice files"""
-practice.why.11,The data table calculates the plan 720 times,جدول البيانات يعيد حساب الخطة 720 مرة,"page ""Practice files"""
+practice.why.11,The data table calculates the plan 2,400 times,جدول البيانات يعيد حساب الخطة 2,400 مرة,"page ""Practice files"""
 practice.why.12,Healthy: this file is not the reason,سليم: هذا الملف ليس السبب,"page ""Practice files"""
 start.stays,Your file stays on this computer,ملفك يبقى على جهازك,"empty page, second headline"
 start.stays.touch,Your file stays on this device,ملفك يبقى على جهازك,the same on a phone or tablet
@@ -124,10 +124,10 @@ ans.change,"Change one number in column {col}, and Excel repeats up to {time} of
 ans.change.sheet,"Change one number in column {col} on the sheet {sheet}, and Excel repeats up to {time} of it.",إذا غيّرت رقمًا واحدًا في العمود {col} في ورقة {sheet}، يعيد إكسل جزءًا من الحساب قد يستغرق {time}.,"ans.change, when the typed column stands on another sheet than the named one"
 ans.change.most,"Change one number in column {col}, and Excel does almost all of this again.",إذا غيّرت رقمًا واحدًا في العمود {col}، يعيد إكسل حساب كل ذلك تقريبًا.,the same when it is 90 percent or more
 ans.change.most.sheet,"Change one number in column {col} on the sheet {sheet}, and Excel does almost all of this again.",إذا غيّرت رقمًا واحدًا في العمود {col} في ورقة {sheet}، يعيد إكسل حساب كل ذلك تقريبًا.,"ans.change.most, when the typed column stands on another sheet than the named one"
-ans.calculated,"These times are for the computer on which we measured. A slower computer needs longer, often several times as long. Trust the shares more than the seconds.",هذه الأوقات محسوبة للجهاز الذي أجرينا عليه القياس. والجهاز الأبطأ يحتاج إلى وقت أطول، وقد يبلغ أضعاف ذلك. والنِّسب أدق من الثواني.,"answer, small, under the picture, as long as no own time stands in the field. prices.state is ""measured"""
+ans.calculated,"These times are for the one Mac on which we measured Excel. Another computer often needs several times as long, and we have not measured Excel for Windows yet. Trust the shares more than the seconds.",هذه الأوقات محسوبة لجهاز ماك واحد قسنا عليه إكسل. وكثيرًا ما يحتاج جهاز آخر إلى أضعافها، ولم نقس إكسل على ويندوز بعد. والنِّسب أدق من الثواني.,"answer, small, under the picture, as long as no own time stands in the field. prices.state is ""measured"""
 ans.calculated.mine,The shares are calculated from the file. The seconds follow from the time that you typed.,النسب محسوبة من الملف. أما الثواني فمأخوذة من الوقت الذي كتبته.,"the same place, while an own time stands in the field"
 ans.calculated.estimate,"These times are an estimate. They come from measurements that others have published, and yours may be very different. The order of the columns is more certain than the seconds.",هذه الأوقات تقديرية، ومصدرها قياسات نشرها آخرون، وقد تختلف كثيرًا على جهازك. وترتيب الأعمدة أوثق من الثواني.,"the same place, as long as the time per cell was not measured in the real Excel"
-ans.calculated.partly,"These times are for the computer on which we measured. A part of the work rests on an estimate, because we have not measured every function yet. Trust the shares more than the seconds.",هذه الأوقات محسوبة للجهاز الذي أجرينا عليه القياس. ويعتمد جزء من العمل على تقدير، لأننا لم نقس كل الدوال بعد. والنِّسب أدق من الثواني.,"the same place, prices.state is ""partly"""
+ans.calculated.partly,"These times are for the one Mac on which we measured Excel. A part of the work rests on an estimate, because we have not measured every function yet, and nothing in Excel for Windows. Trust the shares more than the seconds.",هذه الأوقات محسوبة لجهاز ماك واحد قسنا عليه إكسل. ويعتمد جزء من العمل على تقدير، لأننا لم نقس كل الدوال بعد، ولم نقس إكسل على ويندوز. والنِّسب أدق من الثواني.,"the same place, prices.state is ""partly"""
 ans.look,"If this file makes you wait, look first at column {col} on the sheet {sheet}.",إذا كان هذا الملف يجعلك تنتظر، فابدأ بالعمود {col} في ورقة {sheet}.,"first sentence: one_of_these with a single column. It is the best place to look, but not proven"
 ans.look.block,"If this file makes you wait, look first at columns {col} on the sheet {sheet}.",إذا كان هذا الملف يجعلك تنتظر، فابدأ بالأعمدة {col} في ورقة {sheet}.,the same for a block
 ans.look.block.pair,"If this file makes you wait, look first at columns {col} on the sheet {sheet}.",إذا كان هذا الملف يجعلك تنتظر، فابدأ بالعمودين {col} في ورقة {sheet}.,the same for two columns
@@ -173,6 +173,7 @@ prog.file,"{program}, like the file",{program}، كما في الملف,"first c
 prog.file.unknown,"not known, the file does not say it",غير معروف، فالملف لا يذكره,"first choice, when the file does not name the program (often files from a Mac or from another program)"
 prog.new,Excel 2021 or newer,إكسل 2021 أو أحدث,"choice, and {program}. Microsoft 365 is meant too"
 prog.old,Excel 2016 or 2019,إكسل 2016 أو 2019,"choice, and {program}"
+prog.mac,Excel 365 on a Mac,إكسل 365 على ماك,"choice. No file says it, so it is never the first choice by itself. It is the Excel in which we measured"
 prog.changed,You chose this. The first choice leads back to what the file says.,هذا اختيارك. ويعيدك الخيار الأول إلى ما يذكره الملف.,"behind the choice, as soon as it is not the first one"
 prog.hint,Another Excel can be slow in another place. Choose the one you use.,قد يكون البطء في مكان آخر عند إصدار آخر. اختر الإصدار الذي تستخدمه.,"behind the choice, at the beginning"
 when.full,Everything is calculated,حساب الملف كله,"two choices above the picture, with the time behind it"
@@ -305,7 +306,7 @@ note.many,This file has more than 4 million formulas. We only know roughly what 
 sure.high,Sure,مؤكد,one of three words
 sure.mid,Fairly sure,شبه مؤكد,one of three words
 sure.low,Not sure,غير مؤكد,one of three words
-sure.high.text,We counted every cell that these formulas read. The time per cell was measured in Excel.,أحصينا كل خلية تقرؤها هذه المعادلات، ووقت الخلية الواحدة مقيس في إكسل.,"behind ""Sure"""
+sure.high.text,"We counted every cell that these formulas read. The time per cell was measured in Excel, on one Mac.",أحصينا كل خلية تقرؤها هذه المعادلات، ووقت الخلية الواحدة مقيس في إكسل على جهاز ماك واحد.,"behind ""Sure"""
 sure.high.estimate,We counted every cell that these formulas read. The time per cell is an estimate from published measurements.,أحصينا كل خلية تقرؤها هذه المعادلات. أما وقت الخلية الواحدة فهو تقدير من قياسات منشورة.,"behind ""Sure"", as long as the time per cell was not measured in the real Excel"
 sure.mid.text,The work is counted. How long it takes differs from computer to computer and from version to version.,العمل محسوب بدقة، أما الوقت فيختلف من جهاز إلى آخر ومن إصدار إلى آخر.,why only fairly sure
 sure.low.index,"Excel may remember parts of such a search from row to row. We counted with that. If your version does not, this column takes longer than shown here.",قد يتذكر إكسل أجزاء من هذا البحث من صف إلى آخر، وقد راعينا ذلك في الحساب. وإذا كان إصدارك لا يفعل ذلك، فسيستغرق هذا العمود وقتًا أطول مما هو معروض هنا.,"behind ""Not sure"""
@@ -717,7 +718,7 @@ how.head,How the times are calculated,كيف تُحسب الأوقات,last part
 how.count.head,The work is counted,العمل يُحصى,small headline
 how.count,We read every formula and count the cells it has to read.,نقرأ كل معادلة ونحصي الخلايا التي يجب أن تقرأها.,last part of the answer
 how.price.head,The time per cell is measured,وقت الخلية الواحدة مقيس,small headline
-how.price,"We measured in Excel, on one computer, how long each function needs for one cell. The table is public.",قسنا في إكسل، على جهاز واحد، الوقت الذي تحتاجه كل دالة للخلية الواحدة. والجدول منشور للجميع.,last part of the answer. Only when it was really measured in Excel
+how.price,"We measured in Excel, on one Mac, how long each function needs for one cell. We have not measured Excel for Windows yet. The table is public.",قسنا في إكسل، على جهاز ماك واحد، الوقت الذي تحتاجه كل دالة للخلية الواحدة. ولم نقس إكسل على ويندوز بعد. والجدول منشور للجميع.,last part of the answer. Only when it was really measured in Excel
 how.price.head.estimate,The time per cell is an estimate,وقت الخلية الواحدة تقدير,"last part of the answer, as long as the time per cell was not measured in the real Excel"
 how.price.estimate,It comes from measurements that others have published. We have not measured it in Excel ourselves yet.,وهو مأخوذ من قياسات نشرها آخرون. ولم نقسه بأنفسنا في إكسل بعد.,"last part of the answer, as long as the time per cell was not measured in the real Excel"
 how.not.head,Some things nobody can see in a file,بعض الأمور لا تظهر في الملف,small headline

@@ -3,7 +3,7 @@
 //   const question = askEngine(file, { show: 'names' }, (part) => bar.value = part);
 //   const { report } = await question.answer;      // the JSON of report.schema.json
 //   question.stop();                               // answer becomes { report: null }
-const PROGRAMS = { file: 0, unknown: 1, older: 2, 2016: 2, 2019: 10417, 2021: 14332, 2024: 17932, 365: 3 };
+const PROGRAMS = { file: 0, unknown: 1, older: 2, 2016: 2, 2019: 10417, 2021: 14332, 2024: 17932, 365: 3, mac: 4 };
 
 function engineWith(moduleBytes, workerText) {
   const module = WebAssembly.compile(moduleBytes);

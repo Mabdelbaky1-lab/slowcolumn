@@ -448,6 +448,7 @@ pub fn json(a: &Answer, t: &Tables, show: Show, say: &dyn Fn(&mut Json)) -> Stri
     match a.program {
         Version::Build(u32::MAX) => j.key("build").text("newest"),
         Version::Build(n) => j.key("build").int(n as u64),
+        Version::Mac => j.key("build").text("mac"),
         Version::Old => j.key("build").text("old"),
         Version::NotKnown => j.key("build").raw("null"),
     }

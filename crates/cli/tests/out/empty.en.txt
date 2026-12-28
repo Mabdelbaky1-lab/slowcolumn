@@ -8,6 +8,6 @@ What to change
    that points to these rows becomes shorter or shows #REF!, so try it in a
    copy of the file first.
 
-These times are for the computer on which we measured. A part of the work
-rests on an estimate, because we have not measured every function yet. Trust
-the shares more than the seconds.
+These times are for the one Mac on which we measured Excel. A part of the work
+rests on an estimate, because we have not measured every function yet, and
+nothing in Excel for Windows. Trust the shares more than the seconds.

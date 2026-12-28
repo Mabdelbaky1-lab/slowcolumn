@@ -2,7 +2,7 @@
 //   node crates/web/run.mjs engine_web.wasm FILE [--json] [--show bare|names|formulas] [--cores N] [--program 365|...] [--prices FILE] [--time]
 import { openSync, readSync, fstatSync, readFileSync, writeSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
-const PROGRAMS = { unknown: 1, older: 2, 2016: 2, 2019: 10417, 2021: 14332, 2024: 17932, 365: 3 };
+const PROGRAMS = { unknown: 1, older: 2, 2016: 2, 2019: 10417, 2021: 14332, 2024: 17932, 365: 3, mac: 4 };
 const [module, path, ...rest] = process.argv.slice(2);
 const o = { show: 'bare', cores: availableParallelism(), program: 0, prices: '' };
 while (rest.length) {
@@ -15,8 +15,8 @@ while (rest.length) {
 }
 const file = openSync(path), size = fstatSync(file).size;
 let memory;
-// A place in the memory of the module. A 32-bit module gives it as a signed number: above 2 GB it would be below zero. A 64-bit module gives a BigInt.
-const place = (x) => (typeof x === 'bigint' ? Number(x) : x >>> 0);
+// A place in the memory of the module. A 32-bit module gives it as a signed number: above 2 GB it would be below zero.
+const place = (x) => x >>> 0;
 const page = {
   file_bytes(at, to, bytes) {
     const out = new Uint8Array(memory.buffer, place(to), place(bytes));

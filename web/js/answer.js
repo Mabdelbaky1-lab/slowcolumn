@@ -81,7 +81,7 @@
     }
     /* The first choice is what the file says, and it always leads back */
     const says = ctx.answer.saved.index_for_searches, chosen = ctx.answer.program, select = Object.assign(el('select'), { id: 'program', autocomplete: 'off' })
-    for (const [value, text] of [['file', says === null ? t['prog.file.unknown'] : words.say.fill('prog.file', { program: t[says ? 'prog.new' : 'prog.old'] })], ['365', t['prog.new']], ['2016', t['prog.old']]]) select.append(Object.assign(el('option', '', text), { value, selected: value === chosen }))
+    for (const [value, text] of [['file', says === null ? t['prog.file.unknown'] : words.say.fill('prog.file', { program: t[says ? 'prog.new' : 'prog.old'] })], ['365', t['prog.new']], ['2016', t['prog.old']], ['mac', t['prog.mac']]]) select.append(Object.assign(el('option', '', text), { value, selected: value === chosen }))
     const hint = el('span', 'quiet small', t[chosen === 'file' ? 'prog.hint' : 'prog.changed']); hint.id = 'program-hint'; hint.setAttribute('role', 'status'); select.setAttribute('aria-describedby', 'program-hint'); select.onchange = () => ctx.act.program(select.value)
     box.append(el('div', 'mine program', Object.assign(el('label', '', t['prog.label']), { htmlFor: 'program' }), select, hint)); return box
   }

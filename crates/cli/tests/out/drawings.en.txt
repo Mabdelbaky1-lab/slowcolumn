@@ -7,5 +7,6 @@ What to change
    Home > Find & Select > Selection Pane shows them all. Look first: charts
    and buttons are in the same list. Then delete the invisible ones.
 
-These times are for the computer on which we measured. A slower computer needs
-longer, often several times as long. Trust the shares more than the seconds.
+These times are for the one Mac on which we measured Excel. Another computer
+often needs several times as long, and we have not measured Excel for Windows
+yet. Trust the shares more than the seconds.

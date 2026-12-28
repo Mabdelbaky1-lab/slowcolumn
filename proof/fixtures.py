@@ -6,6 +6,7 @@ engine: every run asks the engine again and compares, and every answer must have
 
 PROGRAM is the real program, without --unproven. SAMPLES holds the 24 samples, example/ and more/ (tests/more_workbooks.py).
   fixtures/today      the prices that are built in, and only formulas that are confirmed
+  fixtures/guess      the list from before any measurement, for a few workbooks: an old Excel and a link to another file still rest on such prices
   fixtures/measured   proof/like-measured.tsv, as the list looks after a measurement, and all formulas, as if they were confirmed"""
 import glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +15,8 @@ from schema import SCHEMA, fits
 program, samples = sys.argv[1:3]
 write = '--write' in sys.argv
 OUT = os.path.join(HERE, '..', 'fixtures')
-MORE = {'today': [], 'measured': ['--prices', os.path.join(HERE, 'like-measured.tsv'), '--unproven']}
+FEW = ('example', '01-', '04-', '12-')
+MORE = {'today': [], 'guess': ['--prices', os.path.join(HERE, 'estimated-prices.tsv')], 'measured': ['--prices', os.path.join(HERE, 'like-measured.tsv'), '--unproven']}
 files = sorted(p for pattern in ('*.xlsx', 'example/*.xlsx', 'more/*.xls[xm]') for p in glob.glob(os.path.join(samples, pattern)))
 bad = n = 0
 names = [os.path.splitext(os.path.basename(p))[0] for p in files]
@@ -24,6 +26,8 @@ for kind, more in MORE.items():
     os.makedirs(os.path.join(OUT, kind), exist_ok=True)
     there = {os.path.splitext(f)[0] for f in os.listdir(os.path.join(OUT, kind))}
     for path, name in zip(files, names):
+        if kind == 'guess' and not name.startswith(FEW):
+            continue
         r = json.loads(subprocess.run([program, path, '--json', '--show', 'formulas', '--cores', '10', *more], capture_output=True, timeout=60).stdout)
         n += 1
         wrong = fits(r, SCHEMA)

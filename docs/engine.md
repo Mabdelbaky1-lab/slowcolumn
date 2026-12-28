@@ -52,10 +52,12 @@ It is written in Rust without a foreign package. The core has no `unsafe` code a
 | C5. A branch of `IF` costs at least nothing. | it may never be taken |
 | C6. A circle costs between one round and all rounds that the file allows. It is reported only when every step of it is sure. | the number of rounds stands in no file |
 | C7. A function that is not known has no upper price, and it may ask to be calculated always. | macros and add-ins |
-| C8. The version number of the file is translated: minus 10,000 for new files from Windows, "old" for a small `lastEdited`, "not known" for the Mac, whose number is a date. | each program writes another number |
+| C8. The version number of the file is translated: minus 10,000 for new files from Windows, "old" for a small `lastEdited`, "not known" for the Mac, whose number is a date. A person can choose "Excel 365 on a Mac", the program of the measurement. | each program writes another number |
 | C9. A search word that can hold `*` or `?` gets the price of a pattern without an index as its upper border. The engine knows it from the formula and from the cells. | no page says whether an index helps there |
 | C10. Inside a colour rule no index is counted on, and all of it is work for one core. | nobody has seen an index there |
 | C11. A column that meets a row makes a table: `A1:A3000=TRANSPOSE(A1:A3000)` is nine million comparisons, not 3,000. The same holds for `MMULT`. | one cell can do more than a whole column beside it |
+| C12. Texts that a formula has made, inside the list of a condition such as `COUNTIF`, get the price of a pattern as their upper border too. | in the real Excel one such list needed nine times as long as typed texts, and nobody knows yet why |
+| C13. The prices were measured in Excel for the Mac, which has an index for exact searches and none for conditions. For Windows, where Microsoft names an index for conditions, the measured price is only the dear end. | nobody has measured Excel for Windows yet |
 
 ### After every change
 
@@ -129,11 +131,11 @@ For two versions of one file: `file.saved` is the time of the last saving, or nu
 
 ## Prices
 
-All in one file, [`prices.tsv`](../crates/core/prices.tsv), and as a page for people: [prices.md](prices.md). `prices.state` says how much of the work of this one file rests on measured prices; `prices.list` says it about the whole table. `tools/take_prices.py` takes a measurement over, and refuses it when the engine does not name the columns that Excel itself needs the most time for.
+All in one file, [`prices.tsv`](../crates/core/prices.tsv), and as a page for people: [prices.md](prices.md). `prices.state` says how much of the work of this one file rests on measured prices; `prices.list` says it about the whole table. `tools/take_prices.py` takes a measurement over, and refuses it when the engine does not name the columns that Excel itself needs the most time for. The two ends of a measured price are as far apart as a column of a real workbook was from the list: 1.75 times. The proof `against_excel.py` asks the engine about the six workbooks of the trial. It needs the folder of the trial, so it runs only on the computer of the measurement.
 
 ## Time and memory
 
-Apple M5 with 10 cores, 28 December 2026, a workbook with 361,080 formulas (35 MB unpacked): the command needs 0.2 seconds and 13 MB, the web module in Node 0.4 seconds and 31 MB.
+Apple M5 with 10 cores, 28 December 2026, a workbook with 361,080 formulas (35 MB unpacked): the command needs 0.2 seconds and 13 MB, the web module in Node 0.4 seconds and 10 MB.
 
 ## The proofs
 
@@ -148,7 +150,7 @@ EXAMPLE=samples/out/example proof/all.sh "$PWD/proof/module.sh" samples/out     
 | Proof | What it does |
 |---|---|
 | `check_illnesses.py` | 67 small workbooks with one illness each. The numbers were worked out by hand, or come from examples of Microsoft |
-| `blame.py` | 35 workbooks that invite a wrong blame |
+| `blame.py` | 38 workbooks that invite a wrong blame |
 | `samples_truth.py` | the twelve practice files, in both languages, against their written truth |
 | `better.py` | random workbooks with nasty values: does the new formula give the same result? In four worlds, because region and spelling change what Excel does |
 | `after_advice.py` | follows each advice and asks again. Our own advice may never make a file worse |
@@ -159,16 +161,18 @@ EXAMPLE=samples/out/example proof/all.sh "$PWD/proof/module.sh" samples/out     
 | `damage.py` | hostile and damaged files |
 | `many_different.py`, `large_chain.py` | a million different formulas, more than 4 million formulas |
 | `same_answer.py` | the command and the module, letter for letter |
+| `against_excel.py` | does the first sentence name the column that the real Excel needed the most time for? Six workbooks, one Mac |
 
 A change of the engine begins with a workbook that shows the fault. Add it to `illnesses.py` or `blame.py`, see it fail, and then repair the engine.
 
 ## What nobody has proven
 
-1. What `prices.md` marks as an estimate was not measured.
+1. What `prices.md` marks as an estimate was not measured. The rest was measured once, on one Mac. Excel for Windows was not measured at all.
 2. "The same result" was checked against a model of Microsoft's written rules. The proof workbooks ask the real Excel, and until they have agreed no formula is shown.
 3. How Excel deals out the work to the cores is not public. The number of useful cores is a border that comes from the order of calculation.
 4. How often Excel makes an index again, and how many rounds a circle needs: only borders.
 5. Text functions on very long texts can need more time than their upper price.
 6. A second circle in one group of cells can be missed when the first way into it goes through a branch of `IF`. The answer then says less, not something false.
 7. Dates and amounts that are written as text are known for 13 languages, for all currencies of ISO 4217 and for all signs of money in Unicode. In another language such a text is refused only when numbers stand in the same list or among the keys.
-8. No published number exists for the time of colour rules, drop-down lists, comments and drawings, so the engine gives none.
+8. Exact searches in a list of texts that formulas have made: the price of typed texts stands there, and nobody has compared.
+9. No published number exists for the time of colour rules, drop-down lists, comments and drawings, so the engine gives none.

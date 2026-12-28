@@ -25,9 +25,9 @@
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 0.000122,
-    "about": 0.0002485,
-    "most": 0.00746
+    "least": 0.0001015,
+    "about": 0.0002968,
+    "most": 0.01086
    }
   },
   "after_every_change": {
@@ -39,27 +39,27 @@
    "formulas": 403,
    "formulas_perhaps": 0,
    "seconds": {
-    "least": 0.000122,
-    "about": 0.0002485,
-    "most": 0.00746
+    "least": 0.0001015,
+    "about": 0.0002968,
+    "most": 0.01086
    },
    "starts": [
     {
      "column": "1!G",
      "formulas": 401,
      "seconds": {
-      "least": 0.0001219,
-      "about": 0.0006078,
-      "most": 0.01491
+      "least": 0.0001014,
+      "about": 0.0006685,
+      "most": 0.02169
      }
     },
     {
      "column": "1!E",
      "formulas": 2,
      "seconds": {
-      "least": 1.6e-08,
-      "about": 8.221e-08,
-      "most": 2.08e-06
+      "least": 5.112e-08,
+      "about": 3.872e-07,
+      "most": 1.444e-05
      }
     }
    ],
@@ -92,13 +92,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 1188800,
-    "most": 1863986
+    "least": 840469,
+    "most": 2711405
    },
    "seconds": {
-    "least": 0.0001219,
-    "about": 0.0002481,
-    "most": 0.007456
+    "least": 0.0001014,
+    "about": 0.000296,
+    "most": 0.01085
    },
    "useful_cores": {
     "least": 400.0,
@@ -108,7 +108,7 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 0.9965,
+    "least": 0.9833,
     "most": 0.9997
    },
    "why": {
@@ -122,8 +122,8 @@
     {
      "id": "same_in_every_row",
      "function": "SUM",
-     "share_cheap": 0.9774,
-     "share_dear": 0.974
+     "share_cheap": 0.9966,
+     "share_dear": 0.946
     }
    ],
    "functions": [
@@ -137,15 +137,15 @@
      "1!G"
     ],
     "seconds": {
-     "least": 0.0001219,
-     "about": 0.0002481,
-     "most": 0.007456
+     "least": 0.0001014,
+     "about": 0.000296,
+     "most": 0.01085
     },
     "verdict": "fine",
     "sure": "sure",
     "proof": "too_small_even_in_the_dear_case",
     "share": {
-     "least": 0.9965,
+     "least": 0.9833,
      "most": 0.9997
     }
    },
@@ -166,87 +166,6 @@
    }
   },
   {
-   "id": "1!G",
-   "sheet": 1,
-   "column": "G",
-   "to_column": "G",
-   "first_row": 1,
-   "last_row": 1,
-   "formulas": 1,
-   "different_formulas": 1,
-   "cells_read": {
-    "least": 1.0,
-    "most": 1.0
-   },
-   "empty_cells_read": {
-    "least": 0,
-    "most": 0
-   },
-   "work_ns": {
-    "least": 168.0,
-    "most": 278.72
-   },
-   "seconds": {
-    "least": 1.344e-07,
-    "about": 2.164e-07,
-    "most": 2.23e-06
-   },
-   "useful_cores": {
-    "least": 1.0,
-    "most": 1.0
-   },
-   "verdict": "fine",
-   "sure": "sure",
-   "proof": "too_small_even_in_the_dear_case",
-   "share": {
-    "least": 0.0001802,
-    "most": 0.001824
-   },
-   "why": {
-    "code": "small_steps",
-    "function": "OFFSET",
-    "grows": false,
-    "grows_across": false,
-    "whole_columns": false
-   },
-   "patterns": [],
-   "functions": [
-    "OFFSET"
-   ],
-   "after_every_change": {
-    "formulas": 1,
-    "formulas_perhaps": 0,
-    "starts_it": 1,
-    "hangs_on": [
-     "1!G"
-    ],
-    "seconds": {
-     "least": 1.344e-07,
-     "about": 2.164e-07,
-     "most": 2.23e-06
-    },
-    "verdict": "fine",
-    "sure": "sure",
-    "proof": "too_small_even_in_the_dear_case",
-    "share": {
-     "least": 0.0001802,
-     "most": 0.001824
-    }
-   },
-   "checks": [],
-   "in_circles": 0,
-   "one_core": false,
-   "unknown_functions": 0,
-   "formulas_not_understood": 0,
-   "cells_known_only_when_calculating": false,
-   "formula": {
-    "cell": "G1",
-    "text": "=OFFSET($C$2,1,0)",
-    "key": "97572a319d6b6dae",
-    "below": []
-   }
-  },
-  {
    "id": "1!E",
    "sheet": 1,
    "column": "E",
@@ -264,13 +183,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 96.0,
-    "most": 150.0
+    "least": 421.63,
+    "most": 1455
    },
    "seconds": {
-    "least": 7.68e-08,
-    "about": 1.2e-07,
-    "most": 1.2e-06
+    "least": 3.373e-07,
+    "about": 7.832e-07,
+    "most": 1.164e-05
    },
    "useful_cores": {
     "least": 1.0,
@@ -280,12 +199,12 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 0.000103,
-    "most": 0.0009818
+    "least": 0.0003107,
+    "most": 0.01135
    },
    "why": {
     "code": "small_steps",
-    "function": null,
+    "function": "TODAY",
     "grows": false,
     "grows_across": false,
     "whole_columns": false
@@ -302,16 +221,16 @@
      "1!E"
     ],
     "seconds": {
-     "least": 7.68e-08,
-     "about": 1.2e-07,
-     "most": 1.2e-06
+     "least": 3.373e-07,
+     "about": 7.832e-07,
+     "most": 1.164e-05
     },
     "verdict": "fine",
     "sure": "sure",
     "proof": "too_small_even_in_the_dear_case",
     "share": {
-     "least": 0.000103,
-     "most": 0.0009818
+     "least": 0.0003107,
+     "most": 0.01135
     }
    },
    "checks": [],
@@ -345,13 +264,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 60.0,
-    "most": 109.97
+    "least": 2.0,
+    "most": 349.78
    },
    "seconds": {
-    "least": 4.8e-08,
-    "about": 8.123e-08,
-    "most": 8.797e-07
+    "least": 1.6e-09,
+    "about": 2.645e-08,
+    "most": 2.798e-06
    },
    "useful_cores": {
     "least": 1.0,
@@ -361,8 +280,8 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 6.434e-05,
-    "most": 0.0007197
+    "least": 1.473e-06,
+    "most": 0.002743
    },
    "why": {
     "code": "small_steps",
@@ -381,16 +300,16 @@
      "1!E"
     ],
     "seconds": {
-     "least": 4.8e-08,
-     "about": 8.123e-08,
-     "most": 8.797e-07
+     "least": 1.6e-09,
+     "about": 2.645e-08,
+     "most": 2.798e-06
     },
     "verdict": "fine",
     "sure": "sure",
     "proof": "too_small_even_in_the_dear_case",
     "share": {
-     "least": 6.434e-05,
-     "most": 0.0007197
+     "least": 1.473e-06,
+     "most": 0.002743
     }
    },
    "checks": [],
@@ -405,6 +324,87 @@
     "key": "17a2355d277516f9",
     "below": []
    }
+  },
+  {
+   "id": "1!G",
+   "sheet": 1,
+   "column": "G",
+   "to_column": "G",
+   "first_row": 1,
+   "last_row": 1,
+   "formulas": 1,
+   "different_formulas": 1,
+   "cells_read": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "empty_cells_read": {
+    "least": 0,
+    "most": 0
+   },
+   "work_ns": {
+    "least": 2.0,
+    "most": 349.78
+   },
+   "seconds": {
+    "least": 1.6e-09,
+    "about": 2.645e-08,
+    "most": 2.798e-06
+   },
+   "useful_cores": {
+    "least": 1.0,
+    "most": 1.0
+   },
+   "verdict": "fine",
+   "sure": "sure",
+   "proof": "too_small_even_in_the_dear_case",
+   "share": {
+    "least": 1.473e-06,
+    "most": 0.002743
+   },
+   "why": {
+    "code": "small_steps",
+    "function": null,
+    "grows": false,
+    "grows_across": false,
+    "whole_columns": false
+   },
+   "patterns": [],
+   "functions": [
+    "OFFSET"
+   ],
+   "after_every_change": {
+    "formulas": 1,
+    "formulas_perhaps": 0,
+    "starts_it": 1,
+    "hangs_on": [
+     "1!G"
+    ],
+    "seconds": {
+     "least": 1.6e-09,
+     "about": 2.645e-08,
+     "most": 2.798e-06
+    },
+    "verdict": "fine",
+    "sure": "sure",
+    "proof": "too_small_even_in_the_dear_case",
+    "share": {
+     "least": 1.473e-06,
+     "most": 0.002743
+    }
+   },
+   "checks": [],
+   "in_circles": 0,
+   "one_core": false,
+   "unknown_functions": 0,
+   "formulas_not_understood": 0,
+   "cells_known_only_when_calculating": false,
+   "formula": {
+    "cell": "G1",
+    "text": "=OFFSET($C$2,1,0)",
+    "key": "97572a319d6b6dae",
+    "below": []
+   }
   }
  ],
  "typing_calculates": "at_once",
@@ -417,27 +417,27 @@
      "row": 2,
      "formulas": 403,
      "seconds": {
-      "least": 0.000122,
-      "about": 0.0006079,
-      "most": 0.01492
+      "least": 0.0001015,
+      "about": 0.0006689,
+      "most": 0.02171
      }
     },
     {
      "row": 1501,
      "formulas": 403,
      "seconds": {
-      "least": 0.000122,
-      "about": 0.0006079,
-      "most": 0.01492
+      "least": 0.0001015,
+      "about": 0.0006689,
+      "most": 0.02171
      }
     },
     {
      "row": 3001,
      "formulas": 403,
      "seconds": {
-      "least": 0.000122,
-      "about": 0.0006079,
-      "most": 0.01492
+      "least": 0.0001015,
+      "about": 0.0006689,
+      "most": 0.02171
      }
     }
    ]
@@ -448,7 +448,7 @@
  "order_of_calculation": {
   "longest_chain": 2,
   "circles": 0,
-  "share_of_work_in_one_chain": 0.002645,
+  "share_of_work_in_one_chain": 0.002516,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -545,13 +545,13 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "measured",
-  "measured_share": 0.9965,
+  "measured_share": 0.9976,
   "list": {
    "state": "measured",
    "not_measured": []
@@ -560,8 +560,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -569,21 +569,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 16.22
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -604,8 +604,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 12.0,
-     "most": 18.75
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -613,43 +613,43 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "SUM",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 12.37,
+     "most": 37.89
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.6956,
+     "most": 2.13
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "OFFSET",
     "call_ns": {
-     "least": 120.0,
-     "most": 187.5
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -657,21 +657,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "TODAY",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 420.63,
+     "most": 1288
     },
     "cell_ns": {
      "least": 0,
@@ -679,15 +679,15 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -723,8 +723,8 @@
    "with": {}
   },
   "own": {
-   "about": 0.0002485,
-   "most": 0.00746
+   "about": 0.0002968,
+   "most": 0.01086
   },
   "marks": [],
   "times": {

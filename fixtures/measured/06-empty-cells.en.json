@@ -25,9 +25,9 @@
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 3.774e-06,
-    "about": 8.488e-06,
-    "most": 0.0002819
+    "least": 1.339e-06,
+    "about": 8.714e-06,
+    "most": 0.0007121
    }
   },
   "after_every_change": {
@@ -72,13 +72,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 36800,
-    "most": 70473
+    "least": 11095,
+    "most": 178022
    },
    "seconds": {
-    "least": 3.774e-06,
-    "about": 8.488e-06,
-    "most": 0.0002819
+    "least": 1.339e-06,
+    "about": 8.714e-06,
+    "most": 0.0007121
    },
    "useful_cores": {
     "least": 400.0,
@@ -93,7 +93,7 @@
    },
    "why": {
     "code": "small_steps",
-    "function": null,
+    "function": "MAX",
     "grows": false,
     "grows_across": false,
     "whole_columns": false
@@ -148,27 +148,27 @@
      "row": 2,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 201,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 401,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     }
    ]
@@ -181,27 +181,27 @@
      "row": 2,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 201,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 401,
      "formulas": 1,
      "seconds": {
-      "least": 9.436e-09,
-      "about": 5.198e-08,
-      "most": 1.409e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     }
    ]
@@ -325,13 +325,13 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "partly",
-  "measured_share": 0.8159,
+  "measured_share": 0.9261,
   "list": {
    "state": "measured",
    "not_measured": []
@@ -340,8 +340,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -349,21 +349,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 16.22
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -384,8 +384,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 12.0,
-     "most": 18.75
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -393,37 +393,37 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "MAX",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 25.74,
+     "most": 78.82
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.8434,
+     "most": 2.58
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -474,8 +474,8 @@
    "with": {}
   },
   "own": {
-   "about": 8.488e-06,
-   "most": 0.0002819
+   "about": 8.714e-06,
+   "most": 0.0007121
   },
   "marks": [],
   "times": {

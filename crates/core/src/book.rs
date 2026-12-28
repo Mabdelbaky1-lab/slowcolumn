@@ -122,6 +122,8 @@ impl Writer {
 pub enum Version {
     /// The build number of the program for Windows, for example 16130.
     Build(u32),
+    /// Microsoft 365 for the Mac. Its number is a date, so no file says it: a person chooses it. What it does was measured, see prices.tsv.
+    Mac,
     /// Older than the first builds that have an index.
     Old,
     NotKnown,

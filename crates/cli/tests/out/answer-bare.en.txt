@@ -1,27 +1,27 @@
 Your formulas make you wait. The slowest is column B on the sheet “Sheet 1”.
-Calculating the whole file takes about 2 seconds, and this column alone about
-1 second. Change one number in column B on the sheet “Sheet 3”, and Excel
-repeats up to about 2 seconds of it.
+Calculating the whole file takes about 6 seconds, and this column alone about
+5 seconds. Change one number in column B on the sheet “Sheet 3”, and Excel
+repeats up to about 5 seconds of it.
 
-  'Sheet 1'!B      ███████████████▍            59%  about 1 second
-  'Sheet 1'!C      ███████▏                    27%  less than 1 second
-  'Sheet 2'!B      ███▌                        13%  less than 1 second
-  the rest         ▎                            1%
+  'Sheet 1'!B      ██████████████████▌         71%  about 5 seconds
+  'Sheet 2'!B      ████▎                       16%  about 1 second
+  'Sheet 1'!C      ███▎                        13%  less than 1 second
 
 1. Every cell goes through the whole list
-   'Sheet 1'!B2:B641, about 59%, about 1 second
+   'Sheet 1'!B2:B641, about 71%, about 5 seconds
    640 cells hold this formula, and each reads 4 million cells.
    Write instead  (--show formulas)
 
 2. Every cell goes through the whole list
-   'Sheet 1'!C2:C641, about 27%, less than 1 second
-   640 cells hold this formula, and each reads 1 million cells.
-   Write instead  (--show formulas)
-
-3. Every cell goes through the whole list
-   'Sheet 2'!B2:B211, about 13%, less than 1 second
+   'Sheet 2'!B2:B211, about 16%, about 1 second
    210 cells hold this formula, and each reads 2 million cells.
    Write instead  (--show formulas)
 
-These times are for the computer on which we measured. A slower computer needs
-longer, often several times as long. Trust the shares more than the seconds.
+3. Every cell goes through the whole list
+   'Sheet 1'!C2:C641, about 13%, less than 1 second
+   640 cells hold this formula, and each reads 400,000 cells.
+   Write instead  (--show formulas)
+
+These times are for the one Mac on which we measured Excel. Another computer
+often needs several times as long, and we have not measured Excel for Windows
+yet. Trust the shares more than the seconds.

@@ -27,9 +27,9 @@
    ],
    "but": [],
    "seconds": {
-    "least": 1.24,
-    "about": 2.82,
-    "most": 94.62
+    "least": 2.77,
+    "about": 8.81,
+    "most": 351.47
    }
   },
   "after_every_change": {
@@ -74,13 +74,13 @@
     "most": 5646105000
    },
    "work_ns": {
-    "least": 12127448160,
-    "most": 23654283628
+    "least": 22975216012,
+    "most": 87867607578
    },
    "seconds": {
-    "least": 1.24,
-    "about": 2.82,
-    "most": 94.62
+    "least": 2.77,
+    "about": 8.81,
+    "most": 351.47
    },
    "useful_cores": {
     "least": 1800,
@@ -376,27 +376,27 @@
      "row": 2,
      "formulas": 12,
      "seconds": {
-      "least": 0.008292,
-      "about": 0.0461,
-      "most": 1.26
+      "least": 0.01848,
+      "about": 0.1326,
+      "most": 4.69
      }
     },
     {
      "row": 76,
      "formulas": 12,
      "seconds": {
-      "least": 0.008292,
-      "about": 0.0461,
-      "most": 1.26
+      "least": 0.01848,
+      "about": 0.1326,
+      "most": 4.69
      }
     },
     {
      "row": 151,
      "formulas": 12,
      "seconds": {
-      "least": 0.008292,
-      "about": 0.0461,
-      "most": 1.26
+      "least": 0.01848,
+      "about": 0.1326,
+      "most": 4.69
      }
     }
    ]
@@ -409,9 +409,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -424,9 +424,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -439,9 +439,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -454,9 +454,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -469,9 +469,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -484,9 +484,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -499,9 +499,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -514,9 +514,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -529,9 +529,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -544,9 +544,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -559,9 +559,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -574,9 +574,9 @@
      "row": 1,
      "formulas": 150,
      "seconds": {
-      "least": 0.1037,
-      "about": 0.5762,
-      "most": 15.77
+      "least": 0.231,
+      "about": 1.66,
+      "most": 58.58
      }
     }
    ]
@@ -589,27 +589,27 @@
      "row": 2,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 1501,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 3001,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     }
    ]
@@ -622,27 +622,27 @@
      "row": 2,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 1501,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 3001,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     }
    ]
@@ -655,27 +655,27 @@
      "row": 2,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 1501,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     },
     {
      "row": 3001,
      "formulas": 1800,
      "seconds": {
-      "least": 1.24,
-      "about": 6.91,
-      "most": 189.23
+      "least": 2.77,
+      "about": 19.9,
+      "most": 702.94
      }
     }
    ]
@@ -820,11 +820,11 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "measured",
   "measured_share": 1.0,
   "list": {
@@ -835,8 +835,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -844,21 +844,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 16.22
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -879,68 +879,68 @@
    {
     "key": "SUMPRODUCT",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 20.65,
+     "most": 63.23
     },
     "cell_ns": {
-     "least": 1.6,
-     "most": 2.5
+     "least": 3.44,
+     "most": 10.53
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "array compare number",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 22.69,
+     "most": 69.49
     },
     "cell_ns": {
-     "least": 3.2,
-     "most": 5.0
+     "least": 6.25,
+     "most": 19.15
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "array compare text",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 17.46,
+     "most": 53.46
     },
     "cell_ns": {
-     "least": 6.4,
-     "most": 10.0
+     "least": 0,
+     "most": 0
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "array empty",
@@ -949,42 +949,42 @@
      "most": 0
     },
     "cell_ns": {
-     "least": 1.6,
-     "most": 2.5
+     "least": 3.04,
+     "most": 9.3
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "array math",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 22.38,
+     "most": 68.53
     },
     "cell_ns": {
-     "least": 2.4,
-     "most": 3.75
+     "least": 7.34,
+     "most": 22.49
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -1016,9 +1016,9 @@
     "key": "ans.time.all.block",
     "with": {
      "time": {
-      "least": 1.24,
-      "about": 2.82,
-      "most": 94.62
+      "least": 2.77,
+      "about": 8.81,
+      "most": 351.47
      }
     }
    },
@@ -1041,9 +1041,9 @@
     "key": "card.head",
     "with": {
      "time": {
-      "least": 1.24,
-      "about": 2.82,
-      "most": 94.62
+      "least": 2.77,
+      "about": 8.81,
+      "most": 351.47
      }
     }
    },
@@ -1064,15 +1064,15 @@
    "key": "ask.start.slow",
    "with": {
     "time": {
-     "least": 1.24,
-     "about": 2.82,
-     "most": 94.62
+     "least": 2.77,
+     "about": 8.81,
+     "most": 351.47
     }
    }
   },
   "own": {
-   "about": 2.82,
-   "most": 94.62
+   "about": 8.81,
+   "most": 351.47
   },
   "marks": [
    {

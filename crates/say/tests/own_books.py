@@ -355,18 +355,18 @@ def two_lists_of_two_sizes():
     """A typed number starts only a part of the work"""
     s, d = wide('B', rows=300)
     e = Sheet('More').fill('A', 2, 3001, lambda r: r % 90).fill('B', 2, 3001, lambda r: r)
-    s.fill('H', 2, 230, lambda r: F('SUMPRODUCT((More!$A$2:$A$3001=$C%d)*More!$B$2:$B$3001)' % r, 1)).fill('C', 2, 230, lambda r: r % 90)
+    s.fill('H', 2, 120, lambda r: F('SUMPRODUCT((More!$A$2:$A$3001=$C%d)*More!$B$2:$B$3001)' % r, 1)).fill('C', 2, 120, lambda r: r % 90)
     return Book(s, d, e)
 
 
 @book(heavy='ans.one ans.time ans.change')
 def two_lists_on_one_sheet():
     s = Sheet('Plan').fill('A', 2, 2001, lambda r: r).fill('D', 2, 2001, lambda r: r)
-    s.fill('B', 2, 2001, lambda r: F('SUM($A$2:A%d)' % r, 1)).fill('E', 2, 1501, lambda r: F('SUM($D$2:D%d)*2' % r, 1))
+    s.fill('B', 2, 2001, lambda r: F('SUM($A$2:A%d)' % r, 1)).fill('E', 2, 1001, lambda r: F('SUM($D$2:D%d)*2' % r, 1))
     return Book(s)
 
 
-@book(today='ans.look.block ans.time.spread')
+@book(guess='ans.look.block ans.time.spread')
 def three_totals_that_may_be_slow():
     s = Sheet('Plan')
     for c in 'ABC':
@@ -374,6 +374,12 @@ def three_totals_that_may_be_slow():
     for a, c in zip('ABC', 'EFG'):
         s.fill(c, 2, 7001, lambda r, a=a: F('SUM(%s$2:%s%d)' % (a, a, r), 1))
     return Book(s)
+
+
+@book()
+def a_name_that_hides_an_offset():
+    s = Sheet('Report').fill('A', 2, 301, lambda r: r).fill('B', 2, 301, lambda r: F('Sales+A%d' % r, 1))
+    return Book(s, Sheet('Data').fill('A', 1, 6001, lambda r: r), names=name('Sales', 'SUMPRODUCT(OFFSET(Data!$A$1,0,0,6000,1)*1)'))
 
 
 @book()

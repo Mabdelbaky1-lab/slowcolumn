@@ -76,6 +76,7 @@ pub extern "C" fn ask(size: f64, show: u32, cores: u32, program: u32) -> u32 {
         1 => Some(Version::NotKnown),
         2 => Some(Version::Old),
         3 => Some(Version::Build(u32::MAX)),
+        4 => Some(Version::Mac),
         n => Some(Version::Build(n)),
     };
     let ask = |program| analyse(&mut Page(size as u64), &tables, &Options { cores: cores.max(1), headings: show >= Show::Names, program, unproven: cfg!(feature = "proofs") });

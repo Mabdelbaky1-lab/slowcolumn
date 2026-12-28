@@ -20,22 +20,22 @@
  "answer": {
   "calculate_everything": {
    "code": "one_column",
-   "sure": "fairly_sure",
+   "sure": "sure",
    "felt": "perhaps",
    "columns": [
     "1!B"
    ],
    "but": [],
    "seconds": {
-    "least": 0.004258,
-    "about": 0.7486,
-    "most": 63.19
+    "least": 0.308,
+    "about": 0.9789,
+    "most": 39.05
    }
   },
   "after_every_change": {
    "code": "one_column",
-   "sure": "fairly_sure",
-   "felt": "perhaps",
+   "sure": "sure",
+   "felt": "yes",
    "columns": [
     "1!B"
    ],
@@ -43,18 +43,18 @@
    "formulas": 200,
    "formulas_perhaps": 0,
    "seconds": {
-    "least": 0.004258,
-    "about": 0.7486,
-    "most": 63.19
+    "least": 0.308,
+    "about": 0.9789,
+    "most": 39.05
    },
    "starts": [
     {
      "column": "1!B",
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     }
    ],
@@ -87,21 +87,21 @@
     "most": 627345000
    },
    "work_ns": {
-    "least": 851504000,
-    "most": 42124760000
+    "least": 2552886105,
+    "most": 9763355186
    },
    "seconds": {
-    "least": 0.004258,
-    "about": 0.7486,
-    "most": 63.19
+    "least": 0.308,
+    "about": 0.9789,
+    "most": 39.05
    },
    "useful_cores": {
     "least": 200.0,
     "most": 200.0
    },
    "verdict": "main",
-   "sure": "fairly_sure",
-   "proof": "worst_with_cheap_and_with_dear_prices",
+   "sure": "sure",
+   "proof": "above_all_others_for_every_mixture_of_prices",
    "share": {
     "least": 1.0,
     "most": 1.0
@@ -133,13 +133,13 @@
      "1!B"
     ],
     "seconds": {
-     "least": 0.004258,
-     "about": 0.7486,
-     "most": 63.19
+     "least": 0.308,
+     "about": 0.9789,
+     "most": 39.05
     },
     "verdict": "main",
-    "sure": "fairly_sure",
-    "proof": "worst_with_cheap_and_with_dear_prices",
+    "sure": "sure",
+    "proof": "above_all_others_for_every_mixture_of_prices",
     "share": {
      "least": 1.0,
      "most": 1.0
@@ -290,27 +290,27 @@
      "row": 2,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 101,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 201,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     }
    ]
@@ -323,27 +323,27 @@
      "row": 2,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 1501,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 3001,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     }
    ]
@@ -356,27 +356,27 @@
      "row": 2,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 1501,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 3001,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     }
    ]
@@ -389,27 +389,27 @@
      "row": 2,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 1501,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     },
     {
      "row": 3001,
      "formulas": 200,
      "seconds": {
-      "least": 0.004258,
-      "about": 2.12,
-      "most": 126.37
+      "least": 0.308,
+      "about": 2.21,
+      "most": 78.11
      }
     }
    ]
@@ -549,41 +549,28 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
-  "state": "estimate",
-  "measured_share": 0,
+  "cores_used": 5.1,
+  "state": "measured",
+  "measured_share": 1.0,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": [
    {
     "key": "formula",
     "call_ns": {
-     "least": 100.0,
-     "most": 2000
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -591,21 +578,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2007 to 2015",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 100.0
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -626,73 +613,160 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 5.0,
-     "most": 200.0
-    },
-    "cell_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "blank_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "index_row_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "basis": "own",
-    "program": "-",
-    "day": "2026-12-25"
-   },
-   {
-    "key": "function",
-    "call_ns": {
-     "least": 10.0,
-     "most": 4000
-    },
-    "cell_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "blank_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "index_row_ns": {
-     "least": 0,
-     "most": 0
-    },
-    "basis": "own",
-    "program": "-",
-    "day": "2026-12-25"
-   },
-   {
-    "key": "array",
-    "call_ns": {
-     "least": 20.0,
-     "most": 500.0
-    },
-    "cell_ns": {
-     "least": 5.0,
-     "most": 100.0
-    },
-    "blank_ns": {
      "least": 1.0,
-     "most": 40.0
+     "most": 166.67
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2013",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "SUMPRODUCT",
+    "call_ns": {
+     "least": 20.65,
+     "most": 63.23
+    },
+    "cell_ns": {
+     "least": 3.44,
+     "most": 10.53
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "TODAY",
+    "call_ns": {
+     "least": 420.63,
+     "most": 1288
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "array compare number",
+    "call_ns": {
+     "least": 22.69,
+     "most": 69.49
+    },
+    "cell_ns": {
+     "least": 6.25,
+     "most": 19.15
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "array compare text",
+    "call_ns": {
+     "least": 17.46,
+     "most": 53.46
+    },
+    "cell_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "array empty",
+    "call_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "cell_ns": {
+     "least": 3.04,
+     "most": 9.3
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
+   },
+   {
+    "key": "array math",
+    "call_ns": {
+     "least": 22.38,
+     "most": 68.53
+    },
+    "cell_ns": {
+     "least": 7.34,
+     "most": 22.49
+    },
+    "blank_ns": {
+     "least": 0,
+     "most": 0.04935
+    },
+    "index_row_ns": {
+     "least": 0,
+     "most": 0
+    },
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
  "not_known": [
-  "prices_are_not_measured",
   "computer_and_program"
  ],
  "say": {
@@ -700,7 +774,7 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "ans.again",
+   "key": "ans.volatile.alone",
    "with": {
     "col": {
      "columns": [
@@ -717,24 +791,24 @@
   },
   "then": [
    {
-    "key": "ans.again.time",
+    "key": "ans.volatile.time.alone",
     "with": {
      "time": {
-      "least": 0.004258,
-      "about": 0.7486,
-      "most": 63.19
+      "least": 0.308,
+      "about": 0.9789,
+      "most": 39.05
      }
     }
    }
   ],
   "card": [
    {
-    "key": "card.head.each.maybe",
+    "key": "card.head.each",
     "with": {
      "time": {
-      "least": 0.004258,
-      "about": 0.7486,
-      "most": 63.19
+      "least": 0.308,
+      "about": 0.9789,
+      "most": 39.05
      }
     }
    },
@@ -743,7 +817,7 @@
     "with": {
      "share": {
       "percent": 100.0,
-      "sure": "fairly_sure"
+      "sure": "sure"
      },
      "kind": {
       "text": "kind.product"
@@ -755,15 +829,15 @@
    "key": "ask.start.slow",
    "with": {
     "time": {
-     "least": 0.004258,
-     "about": 0.7486,
-     "most": 63.19
+     "least": 0.308,
+     "about": 0.9789,
+     "most": 39.05
     }
    }
   },
   "own": {
-   "about": 0.7486,
-   "most": 63.19
+   "about": 0.9789,
+   "most": 39.05
   },
   "marks": [
    {
@@ -773,7 +847,7 @@
    }
   ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [
@@ -820,11 +894,11 @@
     "later": [],
     "sure": [
      {
-      "key": "sure.mid",
+      "key": "sure.high",
       "with": {}
      },
      {
-      "key": "sure.mid.text",
+      "key": "sure.high.text",
       "with": {}
      }
     ]

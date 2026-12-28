@@ -25,9 +25,9 @@
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 0.01986,
-    "about": 0.04034,
-    "most": 1.21
+    "least": 0.02147,
+    "about": 0.06124,
+    "most": 2.19
    }
   },
   "after_every_change": {
@@ -72,17 +72,17 @@
     "most": 0
    },
    "work_ns": {
-    "least": 193609600,
-    "most": 302515000
+    "least": 177926095,
+    "most": 548170580
    },
    "seconds": {
-    "least": 0.01986,
-    "about": 0.04034,
-    "most": 1.21
+    "least": 0.02147,
+    "about": 0.06124,
+    "most": 2.19
    },
    "useful_cores": {
-    "least": 10042,
-    "most": 10042
+    "least": 10016,
+    "most": 10016
    },
    "verdict": "candidate",
    "sure": "not_sure",
@@ -102,8 +102,8 @@
     {
      "id": "growing_range",
      "function": "SUM",
-     "share_cheap": 0.9917,
-     "share_dear": 0.9917
+     "share_cheap": 0.9999,
+     "share_dear": 0.9939
     }
    ],
    "functions": [
@@ -198,27 +198,27 @@
      "row": 2,
      "formulas": 20000,
      "seconds": {
-      "least": 0.01986,
-      "about": 0.0988,
-      "most": 2.42
+      "least": 0.02147,
+      "about": 0.1383,
+      "most": 4.39
      }
     },
     {
      "row": 10001,
      "formulas": 10001,
      "seconds": {
-      "least": 0.01485,
-      "about": 0.0739,
-      "most": 1.81
+      "least": 0.0161,
+      "about": 0.1036,
+      "most": 3.28
      }
     },
     {
      "row": 20001,
      "formulas": 1,
      "seconds": {
-      "least": 1.977e-06,
-      "about": 9.839e-06,
-      "most": 0.000241
+      "least": 2.147e-06,
+      "about": 1.381e-05,
+      "most": 0.0004372
      }
     }
    ]
@@ -229,7 +229,7 @@
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
-  "share_of_work_in_one_chain": 9.958e-05,
+  "share_of_work_in_one_chain": 9.984e-05,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -322,11 +322,11 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "measured",
   "measured_share": 1.0,
   "list": {
@@ -337,8 +337,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -346,37 +346,37 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "SUM running",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 0,
+     "most": 0
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.8895,
+     "most": 2.72
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -396,9 +396,9 @@
     "key": "ans.hardly.text",
     "with": {
      "most": {
-      "least": 0.01986,
-      "about": 0.04034,
-      "most": 1.21
+      "least": 0.02147,
+      "about": 0.06124,
+      "most": 2.19
      }
     }
    }
@@ -418,8 +418,8 @@
    "with": {}
   },
   "own": {
-   "about": 0.04034,
-   "most": 1.21
+   "about": 0.06124,
+   "most": 2.19
   },
   "marks": [],
   "times": {

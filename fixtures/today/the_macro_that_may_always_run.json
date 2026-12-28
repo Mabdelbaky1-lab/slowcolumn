@@ -29,8 +29,8 @@
     "columns_with_unknown_time"
    ],
    "seconds": {
-    "least": 1.575e-07,
-    "about": 7.843e-05,
+    "least": 7.24e-08,
+    "about": 3.09e-06,
     "most": null
    }
   },
@@ -80,13 +80,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 31500,
-    "most": 690000
+    "least": 600.0,
+    "most": 104935
    },
    "seconds": {
-    "least": 1.575e-07,
-    "about": 1.843e-05,
-    "most": 0.001035
+    "least": 7.24e-08,
+    "about": 1.556e-06,
+    "most": 0.0004197
    },
    "useful_cores": {
     "least": 300.0,
@@ -116,7 +116,7 @@
     "seconds": {
      "least": 0,
      "about": 0,
-     "most": 0.001035
+     "most": 0.0004197
     },
     "verdict": "fine",
     "sure": "sure",
@@ -160,11 +160,11 @@
     "most": 0
    },
    "work_ns": {
-    "least": 60000,
+    "least": 1534,
     "most": null
    },
    "seconds": {
-    "least": 3e-06,
+    "least": 1.227e-06,
     "about": null,
     "most": null
    },
@@ -176,7 +176,7 @@
    "sure": "not_sure",
    "proof": "time_not_in_the_file",
    "share": {
-    "least": 0.1481,
+    "least": 0.0284,
     "most": 1.0
    },
    "why": {
@@ -189,7 +189,7 @@
    "patterns": [
     {
      "id": "unknown_function",
-     "share_cheap": 0.5,
+     "share_cheap": 0.8044,
      "share_dear": 1.0
     }
    ],
@@ -242,7 +242,7 @@
      "row": 1,
      "formulas": 2,
      "seconds": {
-      "least": 1.525e-09,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -251,7 +251,7 @@
      "row": 150,
      "formulas": 2,
      "seconds": {
-      "least": 1.525e-09,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -260,7 +260,7 @@
      "row": 300,
      "formulas": 2,
      "seconds": {
-      "least": 1.525e-09,
+      "least": 8.582e-10,
       "about": null,
       "most": null
      }
@@ -274,7 +274,7 @@
   "longest_chain": 2,
   "circles": 0,
   "share_of_work_in_one_chain": 0.003333,
-  "share_of_work_on_one_core": 0.2893
+  "share_of_work_on_one_core": 0.162
  },
  "sheets": [
   {
@@ -346,41 +346,28 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
-  "state": "estimate",
-  "measured_share": 0,
+  "cores_used": 5.1,
+  "state": "measured",
+  "measured_share": 0.9681,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": [
    {
     "key": "formula",
     "call_ns": {
-     "least": 100.0,
-     "most": 2000
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -388,21 +375,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2007 to 2015",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 100.0
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -423,8 +410,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 5.0,
-     "most": 200.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -432,20 +419,20 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "own",
-    "program": "-",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "unknown",
     "call_ns": {
-     "least": 100.0,
+     "least": 4.11,
      "most": null
     },
     "cell_ns": {
@@ -467,7 +454,6 @@
   ]
  },
  "not_known": [
-  "prices_are_not_measured",
   "unknown_functions",
   "functions_that_are_sometimes_always_calculated",
   "computer_and_program"
@@ -497,7 +483,7 @@
    "with": {}
   },
   "own": {
-   "about": 7.843e-05,
+   "about": 3.09e-06,
    "most": null
   },
   "marks": [
@@ -508,7 +494,7 @@
    }
   ],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated",
    "with": {}
   },
   "advice": [],

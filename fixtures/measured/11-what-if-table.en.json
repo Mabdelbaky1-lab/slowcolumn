@@ -3,8 +3,8 @@
  "engine": "1.0.0",
  "shows": "formulas",
  "file": {
-  "bytes": 28682,
-  "unpacked": 103513,
+  "bytes": 49790,
+  "unpacked": 180679,
   "written_by": "excel_windows",
   "strict": false,
   "macros": false,
@@ -19,15 +19,15 @@
  },
  "answer": {
   "calculate_everything": {
-   "code": "not_the_formulas",
+   "code": "what_if_table",
    "sure": "fairly_sure",
-   "felt": "hardly",
+   "felt": "perhaps",
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 0.03677,
-    "about": 0.09245,
-    "most": 1.49
+    "least": 0.02245,
+    "about": 0.2376,
+    "most": 16.1
    }
   },
   "after_every_change": {
@@ -39,9 +39,9 @@
    "formulas": 0,
    "formulas_perhaps": 0,
    "seconds": {
-    "least": 0.03677,
-    "about": 0.09238,
-    "most": 1.49
+    "least": 0.02245,
+    "about": 0.2376,
+    "most": 16.09
    },
    "starts": [],
    "counted": "cell_by_cell"
@@ -72,13 +72,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 37440,
-    "most": 76013
+    "least": 10345,
+    "most": 226142
    },
    "seconds": {
-    "least": 2.995e-05,
-    "about": 5.335e-05,
-    "most": 0.0006081
+    "least": 8.276e-06,
+    "about": 4.837e-05,
+    "most": 0.001809
    },
    "useful_cores": {
     "least": 1.0,
@@ -88,12 +88,12 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 0.0002015,
-    "most": 0.001651
+    "least": 5.142e-06,
+    "most": 0.007996
    },
    "why": {
     "code": "small_steps",
-    "function": null,
+    "function": "MAX",
     "grows": false,
     "grows_across": false,
     "whole_columns": false
@@ -151,13 +151,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 25920,
-    "most": 52176
+    "least": 1080,
+    "most": 191844
    },
    "seconds": {
-    "least": 2.658e-06,
-    "about": 1.501e-05,
-    "most": 0.0004174
+    "least": 1.303e-07,
+    "about": 6.374e-06,
+    "most": 0.001535
    },
    "useful_cores": {
     "least": 1.0,
@@ -167,8 +167,8 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 1.789e-05,
-    "most": 0.001133
+    "least": 8.096e-08,
+    "most": 0.006789
    },
    "why": {
     "code": "small_steps",
@@ -228,13 +228,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 425.6,
-    "most": 665.0
+    "least": 263.79,
+    "most": 971.46
    },
    "seconds": {
-    "least": 3.405e-07,
-    "about": 5.32e-07,
-    "most": 5.32e-06
+    "least": 2.11e-07,
+    "about": 5.062e-07,
+    "most": 7.772e-06
    },
    "useful_cores": {
     "least": 1.0,
@@ -244,8 +244,8 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 2.291e-06,
-    "most": 1.446e-05
+    "least": 1.311e-07,
+    "most": 3.461e-05
    },
    "why": {
     "code": "reads_all",
@@ -307,13 +307,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 48.0,
-    "most": 91.22
+    "least": 1.0,
+    "most": 183.12
    },
    "seconds": {
-    "least": 3.84e-08,
-    "about": 6.617e-08,
-    "most": 7.297e-07
+    "least": 8e-10,
+    "about": 1.353e-08,
+    "most": 1.465e-06
    },
    "useful_cores": {
     "least": 1.0,
@@ -323,8 +323,8 @@
    "sure": "sure",
    "proof": "too_small_even_in_the_dear_case",
    "share": {
-    "least": 2.583e-07,
-    "most": 1.983e-06
+    "least": 4.969e-10,
+    "most": 6.524e-06
    },
    "why": {
     "code": "small_steps",
@@ -377,9 +377,9 @@
      "row": 1,
      "formulas": 722,
      "seconds": {
-      "least": 6.547e-06,
-      "about": 3.704e-05,
-      "most": 0.001032
+      "least": 1.411e-06,
+      "about": 3.1e-05,
+      "most": 0.003353
      }
     },
     {
@@ -398,21 +398,21 @@
   {
    "kind": "what_if_table",
    "sheet": 1,
-   "place": "G6:AD35",
+   "place": "G6:AT65",
    "count": 1,
-   "cells": 720,
-   "formulas_each_time": 519840,
+   "cells": 2400,
+   "formulas_each_time": 1732800,
    "seconds": {
-    "least": 0.03677,
-    "about": 0.09238,
-    "most": 1.49
+    "least": 0.02245,
+    "about": 0.2376,
+    "most": 16.09
    },
    "verdict": "main",
    "sure": "fairly_sure",
    "proof": "worst_with_cheap_and_with_dear_prices",
    "share": {
-    "least": 0.9972,
-    "most": 0.9998
+    "least": 0.9853,
+    "most": 1.0
    }
   }
  ],
@@ -420,7 +420,7 @@
  "order_of_calculation": {
   "longest_chain": 721,
   "circles": 0,
-  "share_of_work_in_one_chain": 0.9984,
+  "share_of_work_in_one_chain": 0.9979,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -430,10 +430,10 @@
    "hidden": false,
    "very_hidden": false,
    "right_to_left": false,
-   "cells": 1866,
+   "cells": 3592,
    "formulas": 722,
-   "filled_to": "AD365",
-   "used_to": "AD365",
+   "filled_to": "AT365",
+   "used_to": "AT365",
    "empty_cells_with_format": 0,
    "colour_rules": 0,
    "what_if_tables": 1,
@@ -452,8 +452,8 @@
     "kind": "cells",
     "sheet": 1,
     "parts": 1,
-    "bytes": 25448,
-    "unpacked": 97869
+    "bytes": 46556,
+    "unpacked": 175035
    },
    {
     "kind": "rest",
@@ -509,13 +509,13 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "partly",
-  "measured_share": 0.7735,
+  "measured_share": 0.9293,
   "list": {
    "state": "measured",
    "not_measured": []
@@ -524,8 +524,8 @@
    {
     "key": "formula",
     "call_ns": {
-     "least": 48.0,
-     "most": 75.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -533,21 +533,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 16.22
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -568,8 +568,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 12.0,
-     "most": 18.75
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -577,59 +577,59 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "SUM",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 12.37,
+     "most": 37.89
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.6956,
+     "most": 2.13
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "MAX",
     "call_ns": {
-     "least": 32.0,
-     "most": 50.0
+     "least": 25.74,
+     "most": 78.82
     },
     "cell_ns": {
-     "least": 0.96,
-     "most": 1.5
+     "least": 0.8434,
+     "most": 2.58
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.04865
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
     "basis": "measured",
-    "program": "16.x",
-    "day": "2026-12-27"
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
@@ -659,12 +659,12 @@
     "with": {
      "n": {
       "count": "count.times",
-      "n": 720
+      "n": 2400
      },
      "time": {
-      "least": 0.03677,
-      "about": 0.09238,
-      "most": 1.49
+      "least": 0.02245,
+      "about": 0.2376,
+      "most": 16.09
      }
     }
    }
@@ -674,9 +674,9 @@
     "key": "card.head.each.maybe",
     "with": {
      "time": {
-      "least": 0.03677,
-      "about": 0.09238,
-      "most": 1.49
+      "least": 0.02245,
+      "about": 0.2376,
+      "most": 16.09
      }
     }
    },
@@ -689,15 +689,15 @@
    "key": "ask.start.slow",
    "with": {
     "time": {
-     "least": 0.03677,
-     "about": 0.09245,
-     "most": 1.49
+     "least": 0.02245,
+     "about": 0.2376,
+     "most": 16.1
     }
    }
   },
   "own": {
-   "about": 0.09245,
-   "most": 1.49
+   "about": 0.2376,
+   "most": 16.1
   },
   "marks": [],
   "times": {
@@ -718,7 +718,7 @@
       "with": {
        "n": {
         "count": "say.cells",
-        "n": 720
+        "n": 2400
        },
        "m": {
         "count": "say.formulas",
@@ -730,7 +730,7 @@
       "key": "datatable.work",
       "with": {
        "n": {
-        "n": 519840
+        "n": 1732800
        }
       }
      }
@@ -768,8 +768,8 @@
       }
      }
     },
-    "bytes": 25448,
-    "unpacked": 97869,
+    "bytes": 46556,
+    "unpacked": 175035,
     "todo": {
      "key": "size.data.do",
      "with": {}

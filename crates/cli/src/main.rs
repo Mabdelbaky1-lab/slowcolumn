@@ -124,6 +124,7 @@ fn asked(args: &[String]) -> Result<Asked, Wrong> {
             "--program" => {
                 a.program = Some(match value()? {
                     "365" => Version::Build(u32::MAX),
+                    "mac" => Version::Mac,
                     "2024" => Version::Build(17932),
                     "2021" => Version::Build(14332),
                     "2019" => Version::Build(10417),
@@ -184,7 +185,7 @@ fn help(t: &Texts) -> Vec<Row> {
         &[
             ("--all", "cli.opt.all"),
             ("--wait SECONDS", "cli.opt.wait"),
-            ("--program 2016|2019|2021|2024|365", "cli.opt.program"),
+            ("--program 2016|2019|2021|2024|365|mac", "cli.opt.program"),
             ("--show bare|names|formulas", "cli.opt.show"),
             ("--json", "cli.opt.json"),
             ("--lang en|ar", "cli.opt.lang"),

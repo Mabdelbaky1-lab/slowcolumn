@@ -1,6 +1,6 @@
 """Takes the prices of a trial in the real Excel over into the engine, or says why it does not. It starts no Excel.
 
-    python3 -I tools/take_prices.py RUN --judge against_excel.py --trial FOLDER --computer "ITS NAME"            only says what it would do
+    python3 -I tools/take_prices.py RUN --trial FOLDER --computer "ITS NAME"            only says what it would do
     ... --write                                       and writes crates/core/prices.tsv, proof/like-measured.tsv and docs/prices.md
     ... --into FOLDER                                 writes into another copy of the project. Only there a rehearsal (no real Excel) is taken, to try the way
     python3 -I tools/take_prices.py --page [--check]  writes docs/prices.md from crates/core/prices.tsv, or asks whether it still agrees
@@ -9,9 +9,10 @@ RUN is the folder of one trial, with verdict.json, results.json and prices-measu
 A list is taken only when all of this is true:
   1. the trial says GO or PRICES, came to its end, and was made with the real Excel;
   2. the twelve lines behind nearly every slow workbook were measured (proof/may_publish.py);
-  3. the tool itself, with this list, names the columns that Excel calls the worst (--judge: against_excel.py, which needs the workbooks of the trial).
+  3. the tool itself, with this list, names the columns that Excel calls the worst (proof/against_excel.py, which needs the workbooks of the trial).
+The borders are as far apart as a real column was from the list (borders() below), and never closer than 1.25.
 The engine has to be built before (cargo build --release). Afterwards: build again, all proofs, and look at the list that is printed at the end."""
-import json, os, re, subprocess, sys, tempfile
+import json, math, os, re, statistics, subprocess, sys, tempfile
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'proof'))
 from may_publish import MUST
@@ -56,6 +57,18 @@ def name(key):
     return '`%s`%s' % (head, ', ' + TAILS.get(tail, tail) if tail else '') if head.isupper() else key
 
 
+# What the trial of 28 December 2026 taught. Numbers from its folder: verdict.json and results.json.
+STORY = ['## What the test in Excel said', '',
+         'Before the test we wrote down which columns of six invented workbooks Excel would need the most time for. Then Excel calculated them, and we compared.', '',
+         '| | The slowest columns were right |', '|---|---|', '| Our first guess, with prices from old pages | in 1 of 6 workbooks |', '| The same calculation with the measured prices | in 5 of 6 |', '| Only counting cells, without any price | in 2 of 6 |', '',
+         '**Our first guess was wrong, and the measurement repaired it.** So this list holds the measured prices. Then we asked {name} itself about the same six workbooks: its first sentence held the slowest column each time, alone in two workbooks and as "one of these" in four, and it called no slow column harmless.', '',
+         'What was wrong or is still open:', '',
+         '- **In one workbook the measured prices still put another column first.** Excel needed the most time for `COUNTIF` over 20,000 texts such as "Dept 07|A1003", which a formula had put together. For each cell that was nine times as long, on one core, as for the short typed texts of our price test. We do not know yet whether the formula, the length or the equal beginnings make the difference. Until somebody has measured it, such a list has a wide upper border, and {name} says "one of these columns" instead of naming one.',
+         '- **A real workbook is not a price test.** The same work needed up to 1.7 times as long, or only three quarters as long, as the list says. So the two ends of every measured price are 1.75 times below and above it.',
+         '- **Exact searches** (`VLOOKUP`, `MATCH`, `XLOOKUP`) needed the same time for 2,000 and for 8,000 formulas: this Excel makes an index once and then asks it. **Conditions** (`SUMIFS`, `COUNTIF`) had no index: every cell was read each time. Microsoft says that Excel for Windows has one there too, so for Windows both cases stand between the borders.',
+         '- **The six workbooks set the width of the borders**, so they are no longer an independent test of them. The next test is one on Windows.', '']
+
+
 def page(table):
     lines = rows(table)
     line = {r[0]: r for r in lines}
@@ -71,9 +84,9 @@ def page(table):
     else:
         s = line['SUM']
         d = dict(x.split('=', 1) for x in taken[1].split('; ')) if taken else {}
-        out += ['Measured in Excel %s on %s%s. A line that is not marked as measured is an estimate, converted to the same computer, with borders twice as far apart.' % (s[10], s[11], ', on a ' + d['computer'] if 'computer' in d else ''), '']
+        out += ['Measured in Excel %s on %s%s. **One computer, one version of Excel. Nobody has measured Excel for Windows yet.** A line that is not marked as measured is an estimate, converted to the same computer, with borders far apart.' % (s[10], s[11], ', on a ' + d['computer'] if 'computer' in d else ''), '']
         if d.get('verdict') == 'PRICES':
-            out += ['Our first guess, written down before the test, was **wrong**: with it the calculation did not name the columns that Excel needed the most time for. The measurement repaired it.', '']
+            out += [l.replace('{name}', json.loads(read(os.path.join(ROOT, 'project.json')))['name']) for l in STORY]
         out += ['Other computers and other versions need another time. In our calculation they need %s times as long as this one, which is an estimate.' % pair(line['machine'], 1), '']
     out += ['## How to read the table', '', '- All prices are nanoseconds on **one** core. A nanosecond is a billionth of a second: 60,000 formulas that read 30,000 cells each, at 1 nanosecond for a cell, need 1.8 seconds.',
             '- Every price has two ends. The true one should lie between them. Only a column that is the slowest for every mixture of prices between these ends is called "sure".',
@@ -83,7 +96,7 @@ def page(table):
     skip = ('machine', 'cores_used', 'since_search', 'since_compare', 'noticed', 'noticed_typing')
     for r in lines:
         if r[0] not in skip:
-            out.append('| %s | %s | %s |' % (name(r[0]).replace('|', '\\|'), ' | '.join(pair(r, i) for i in (1, 3, 5, 7)), basis[r[9]]))
+            out.append('| %s | %s | %s |' % (name(r[0]).replace('|', '\\|'), ' | '.join(pair(r, i) for i in (1, 3, 5, 7)), name(r[12][9:]) + ', which was measured' if r[12].startswith('price of ') else basis[r[9]]))
     out += ['', '## Other numbers', '',
             '- Other computers: %s times as long as %s (%s).' % (pair(line['machine'], 1), line['machine'][10] if 'measurement' in line['machine'][10] else 'the computer of 2015 to which the prices belong', basis[line['machine'][9]].strip('*')),
             '- All cores together: %s times as fast as one core (%s).' % (pair(line['cores_used'], 1), basis[line['cores_used'][9]].strip('*')),
@@ -96,9 +109,29 @@ def page(table):
     return '\n'.join(out)
 
 
+def borders(run, trial, engine, folder, convert, drift):
+    """How far may a price be from the truth? The price tests ask one simple formula at a time. In a real workbook the same work can need more or less. So every column of the
+    six workbooks that Excel needed at least 50 ms for is compared with the list, and the largest difference becomes the width for all prices. Columns with a part that
+    nobody has measured are left out: their borders are wide already. This only ever makes the answer more careful."""
+    exact = os.path.join(folder, 'exact.tsv')
+    convert(1, exact)
+    verdict, cores = (json.loads(read(os.path.join(run, f))) for f in ('verdict.json', 'prices-measured.json'))
+    worst = (max(1.25, drift, 1 / drift), 'the smallest width that we take')
+    for number, b in sorted(verdict['books'].items()):
+        r = json.loads(subprocess.run([engine, os.path.join(trial, 'books', 'calc-trial-%s.xlsx' % number), '--json', '--show', 'names', '--prices', exact, '--program', 'mac'], stdout=subprocess.PIPE, check=True).stdout)
+        sheets = {s['sheet']: s['name'] for s in r['sheets']}
+        for c in r['columns']:
+            name = '%s!%s' % (sheets[c['sheet']], c['column'] if c['column'] == c['to_column'] else c['column'] + ':' + c['to_column'])
+            ms, low, high = b.get('times', {}).get(name, 0), c['work_ns']['least'], c['work_ns']['most']
+            if ms >= 50 and high and high <= 1.1 * low and not c['one_core']:
+                k = ms * 1e6 * cores['cores'] / statistics.mean((low, high))
+                worst = max(worst, (max(k, 1 / k), 'workbook %s, %s: %.2f times the list' % (number, name, k)))
+    return math.ceil(worst[0] * 20) / 20, worst[1]
+
+
 # ---- from the trial --------------------------------------------------------------------------------------------------------------------
 def take():
-    run, judge, trial, computer, into, write = sys.argv[1], option('--judge'), option('--trial'), option('--computer'), option('--into'), '--write' in sys.argv
+    run, trial, computer, into, write = sys.argv[1], option('--trial'), option('--computer'), option('--into'), '--write' in sys.argv
     target = into or ROOT
     try:
         verdict, results = (json.loads(read(os.path.join(run, f)).lstrip('\ufeff')) for f in ('verdict.json', 'results.json'))
@@ -117,20 +150,24 @@ def take():
     drift = results.get('drift')
     if not drift:
         refuse('the trial did not measure the same work twice, so nobody knows how exact it is')
-    spread, program, day = max(1.25, drift, 1 / drift), re.sub(r'\s+', ' ', results['excel']), results['started'][:10]
+    if not trial:
+        refuse('nobody asked the tool itself yet: --trial FOLDER')
+    program, day = re.sub(r'\s+', ' ', results['excel']), results['started'][:10]
     with tempfile.TemporaryDirectory() as folder:
         new = os.path.join(folder, 'new.tsv')
-        subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'proof', 'prices_from_trial.py'), prices, ESTIMATES, new, '--spread', '%g' % spread, '--program', program, '--day', day, '--computer', 'the computer of the measurement'], check=True)
+        engine = os.path.join(ROOT, 'target', 'release', json.loads(read(os.path.join(ROOT, 'project.json')))['command'])
+        convert = lambda width, place: subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'proof', 'prices_from_trial.py'), prices, ESTIMATES, place, '--results', os.path.join(run, 'results.json'), '--spread', '%g' % width,
+                                                       '--program', program, '--day', day, '--computer', 'the computer of the measurement'], check=True)
+        spread, because = borders(run, trial, engine, folder, convert, drift)
+        convert(spread, new)
+        print('The width of the borders comes from', because)
         table = read(new)
         line = {r[0]: r for r in rows(table)}
         missing = [k for k in MUST if k not in line or line[k][9] != 'measured']
         print('%s, Excel %s, %s. Borders: %.2f times cheaper and dearer. %d lines measured, %d not.' % (verdict['verdict'], program, day, spread, sum(r[9] == 'measured' for r in line.values()), sum(r[9] != 'measured' for r in line.values())))
         if missing:
             refuse('these prices were not measured: ' + ', '.join(missing))
-        if not judge or not trial:
-            refuse('nobody asked the tool itself yet: --judge against_excel.py --trial FOLDER')
-        engine = os.path.join(ROOT, 'target', 'release', json.loads(read(os.path.join(ROOT, 'project.json')))['command'])
-        asked = subprocess.run([sys.executable, '-I', judge, engine, trial, folder, run], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        asked = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'proof', 'against_excel.py'), engine, trial, run, '--list', new], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         print(asked.stdout.decode().rstrip())
         if asked.returncode:
             refuse('with these prices the tool does not name the columns that Excel calls the worst, or blames a wrong one')

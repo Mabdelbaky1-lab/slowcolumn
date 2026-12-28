@@ -25,9 +25,9 @@
    "columns": [],
    "but": [],
    "seconds": {
-    "least": 2.5e-07,
-    "about": 3.01e-05,
-    "most": 0.00174
+    "least": 1.339e-06,
+    "about": 8.714e-06,
+    "most": 0.0007121
    }
   },
   "after_every_change": {
@@ -72,13 +72,13 @@
     "most": 0
    },
    "work_ns": {
-    "least": 50000,
-    "most": 1160000
+    "least": 11095,
+    "most": 178022
    },
    "seconds": {
-    "least": 2.5e-07,
-    "about": 3.01e-05,
-    "most": 0.00174
+    "least": 1.339e-06,
+    "about": 8.714e-06,
+    "most": 0.0007121
    },
    "useful_cores": {
     "least": 400.0,
@@ -93,7 +93,7 @@
    },
    "why": {
     "code": "small_steps",
-    "function": null,
+    "function": "MAX",
     "grows": false,
     "grows_across": false,
     "whole_columns": false
@@ -148,27 +148,27 @@
      "row": 2,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 201,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 401,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     }
    ]
@@ -181,27 +181,27 @@
      "row": 2,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 201,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     },
     {
      "row": 401,
      "formulas": 1,
      "seconds": {
-      "least": 6.25e-10,
-      "about": 2.129e-07,
-      "most": 8.7e-06
+      "least": 3.347e-09,
+      "about": 4.92e-08,
+      "most": 3.56e-06
      }
     }
    ]
@@ -320,41 +320,28 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
-  "state": "estimate",
-  "measured_share": 0,
+  "cores_used": 5.1,
+  "state": "partly",
+  "measured_share": 0.9261,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": [
    {
     "key": "formula",
     "call_ns": {
-     "least": 100.0,
-     "most": 2000
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -362,21 +349,21 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2007 to 2015",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
     "key": "value",
     "call_ns": {
      "least": 0,
-     "most": 100.0
+     "most": 16.45
     },
     "cell_ns": {
      "least": 0,
@@ -397,8 +384,8 @@
    {
     "key": "operator",
     "call_ns": {
-     "least": 5.0,
-     "most": 200.0
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -406,42 +393,42 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "own",
-    "program": "-",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
-    "key": "read",
+    "key": "MAX",
     "call_ns": {
-     "least": 20.0,
-     "most": 500.0
+     "least": 25.74,
+     "most": 78.82
     },
     "cell_ns": {
-     "least": 7.0,
-     "most": 45.0
+     "least": 0.8434,
+     "most": 2.58
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.3
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2013",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
  "not_known": [
-  "prices_are_not_measured",
+  "some_prices_are_not_measured",
   "computer_and_program"
  ],
  "say": {
@@ -487,12 +474,12 @@
    "with": {}
   },
   "own": {
-   "about": 3.01e-05,
-   "most": 0.00174
+   "about": 8.714e-06,
+   "most": 0.0007121
   },
   "marks": [],
   "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ans.calculated.partly",
    "with": {}
   },
   "advice": [],

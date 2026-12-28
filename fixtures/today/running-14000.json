@@ -19,17 +19,15 @@
  },
  "answer": {
   "calculate_everything": {
-   "code": "one_of_these",
-   "sure": "not_sure",
-   "felt": "perhaps",
-   "columns": [
-    "1!C"
-   ],
+   "code": "not_the_formulas",
+   "sure": "fairly_sure",
+   "felt": "hardly",
+   "columns": [],
    "but": [],
    "seconds": {
-    "least": 0.007261,
-    "about": 0.1836,
-    "most": 2.23
+    "least": 0.01052,
+    "about": 0.03005,
+    "most": 1.08
    }
   },
   "after_every_change": {
@@ -74,17 +72,17 @@
     "most": 0
    },
    "work_ns": {
-    "least": 1452183600,
-    "most": 1485503600
+    "least": 87189854,
+    "most": 269309306
    },
    "seconds": {
-    "least": 0.007261,
-    "about": 0.1836,
-    "most": 2.23
+    "least": 0.01052,
+    "about": 0.03005,
+    "most": 1.08
    },
    "useful_cores": {
-    "least": 7043,
-    "most": 7043
+    "least": 7016,
+    "most": 7016
    },
    "verdict": "candidate",
    "sure": "not_sure",
@@ -104,8 +102,8 @@
     {
      "id": "growing_range",
      "function": "SUM",
-     "share_cheap": 0.9988,
-     "share_dear": 0.9764
+     "share_cheap": 0.9998,
+     "share_dear": 0.9913
     }
    ],
    "functions": [
@@ -197,27 +195,27 @@
      "row": 2,
      "formulas": 14000,
      "seconds": {
-      "least": 0.007261,
-      "about": 0.5193,
-      "most": 4.46
+      "least": 0.01052,
+      "about": 0.06785,
+      "most": 2.15
      }
     },
     {
      "row": 7001,
      "formulas": 7001,
      "seconds": {
-      "least": 0.005444,
-      "about": 0.3879,
-      "most": 3.32
+      "least": 0.007891,
+      "about": 0.05082,
+      "most": 1.61
      }
     },
     {
      "row": 14001,
      "formulas": 1,
      "seconds": {
-      "least": 1.037e-06,
-      "about": 7.372e-05,
-      "most": 0.0006291
+      "least": 1.503e-06,
+      "about": 9.671e-06,
+      "most": 0.0003064
      }
     }
    ]
@@ -228,7 +226,7 @@
  "order_of_calculation": {
   "longest_chain": 1,
   "circles": 0,
-  "share_of_work_in_one_chain": 0.000142,
+  "share_of_work_in_one_chain": 0.0001425,
   "share_of_work_on_one_core": 0
  },
  "sheets": [
@@ -316,41 +314,28 @@
  },
  "prices": {
   "for": "one core",
-  "yardstick": "a computer of 2015",
+  "yardstick": "the computer of the measurement",
   "this_computer": {
-   "least": 0.05,
-   "most": 3.0
+   "least": 0.8,
+   "most": 8.0
   },
-  "cores": 10.0,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 8.0,
-  "state": "estimate",
-  "measured_share": 0,
+  "cores_used": 5.1,
+  "state": "measured",
+  "measured_share": 1.0,
   "list": {
-   "state": "estimate",
-   "not_measured": [
-    "cores_used",
-    "SUM",
-    "SUM running",
-    "SUMIFS =",
-    "COUNTIF =",
-    "COUNTIF >",
-    "COUNTIF running",
-    "SUMPRODUCT",
-    "MATCH exact",
-    "VLOOKUP exact",
-    "array compare text",
-    "array math"
-   ]
+   "state": "measured",
+   "not_measured": []
   },
   "table": [
    {
     "key": "formula",
     "call_ns": {
-     "least": 100.0,
-     "most": 2000
+     "least": 1.0,
+     "most": 166.67
     },
     "cell_ns": {
      "least": 0,
@@ -358,42 +343,41 @@
     },
     "blank_ns": {
      "least": 0,
-     "most": 0
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2007 to 2015",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    },
    {
-    "key": "SUM",
+    "key": "SUM running",
     "call_ns": {
-     "least": 20.0,
-     "most": 500.0
+     "least": 0,
+     "most": 0
     },
     "cell_ns": {
-     "least": 14.8,
-     "most": 14.8
+     "least": 0.8895,
+     "most": 2.72
     },
     "blank_ns": {
      "least": 0,
-     "most": 0.3
+     "most": 0.04935
     },
     "index_row_ns": {
      "least": 0,
      "most": 0
     },
-    "basis": "read",
-    "program": "2013",
-    "day": "2026-12-25"
+    "basis": "measured",
+    "program": "16.118.1 (1219)",
+    "day": "2026-12-28"
    }
   ]
  },
  "not_known": [
-  "prices_are_not_measured",
   "computer_and_program"
  ],
  "say": {
@@ -401,131 +385,45 @@
   "not_the_reason": false,
   "notes": [],
   "first": {
-   "key": "ans.look",
-   "with": {
-    "col": {
-     "columns": [
-      "1!C"
-     ]
-    },
-    "sheet": {
-     "sheet": 1
-    }
-   }
+   "key": "ans.hardly",
+   "with": {}
   },
   "then": [
    {
-    "key": "ans.time.spread",
+    "key": "ans.hardly.text",
     "with": {
-     "time": {
-      "least": 0.007261,
-      "about": 0.1836,
-      "most": 2.23
-     }
-    }
-   },
-   {
-    "key": "ans.change.most",
-    "with": {
-     "col": {
-      "columns": [
-       "1!B"
-      ]
+     "most": {
+      "least": 0.01052,
+      "about": 0.03005,
+      "most": 1.08
      }
     }
    }
   ],
   "card": [
    {
-    "key": "card.head.maybe",
-    "with": {
-     "time": {
-      "least": 0.007261,
-      "about": 0.1836,
-      "most": 2.23
-     }
-    }
+    "key": "card.head.hardly",
+    "with": {}
    },
    {
-    "key": "card.one",
-    "with": {
-     "share": {
-      "percent": 100.0,
-      "sure": "not_sure"
-     },
-     "kind": {
-      "text": "kind.grow"
-     }
-    }
+    "key": "card.hardly",
+    "with": {}
    }
   ],
   "ask": {
-   "key": "ask.start.slow",
-   "with": {
-    "time": {
-     "least": 0.007261,
-     "about": 0.1836,
-     "most": 2.23
-    }
-   }
-  },
-  "own": {
-   "about": 0.1836,
-   "most": 2.23
-  },
-  "marks": [
-   {
-    "column": "1!C",
-    "everything": "worst",
-    "after_each_change": "none"
-   }
-  ],
-  "times": {
-   "key": "ans.calculated.estimate",
+   "key": "ask.start.hardly",
    "with": {}
   },
-  "advice": [
-   {
-    "column": "1!C",
-    "kind": "grow",
-    "title": {
-     "key": "grow.title",
-     "with": {}
-    },
-    "why": [
-     {
-      "key": "grow.why",
-      "with": {
-       "n": {
-        "count": "say.cells",
-        "n": 14000
-       },
-       "total": {
-        "count": "say.cells",
-        "n": 98007000
-       }
-      }
-     }
-    ],
-    "offer": {
-     "is": "unproven"
-    },
-    "how": [],
-    "checked": [],
-    "broken": [],
-    "later": [],
-    "sure": [
-     {
-      "key": "sure.low",
-      "with": {}
-     },
-     {
-      "key": "sure.low.text",
-      "with": {}
-     }
-    ]
-   }
-  ],
+  "own": {
+   "about": 0.03005,
+   "most": 1.08
+  },
+  "marks": [],
+  "times": {
+   "key": "ans.calculated",
+   "with": {}
+  },
+  "advice": [],
   "big": [
    {
     "name": {

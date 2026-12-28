@@ -63,7 +63,7 @@
    "seconds": {
     "least": 0,
     "about": 0,
-    "most": 15.01
+    "most": 43.08
    },
    "verdict": "candidate",
    "sure": "not_sure",
@@ -181,11 +181,11 @@
    "least": 0.8,
    "most": 8.0
   },
-  "cores": 7.8,
+  "cores": 6.63,
   "cores_at_least": 2.0,
   "people_notice_ms": 100.0,
   "people_wait_ms": 1000,
-  "cores_used": 6.0,
+  "cores_used": 5.1,
   "state": "none",
   "measured_share": 1.0,
   "list": {

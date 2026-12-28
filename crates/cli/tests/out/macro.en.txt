@@ -8,6 +8,6 @@ Columns whose time we do not know
    Test it: make a copy of the file, delete this column in the copy, and press
    Ctrl+Alt+F9. Is it fast now? Then this column was the reason.
 
-These times are for the computer on which we measured. A part of the work
-rests on an estimate, because we have not measured every function yet. Trust
-the shares more than the seconds.
+These times are for the one Mac on which we measured Excel. Another computer
+often needs several times as long, and we have not measured Excel for Windows
+yet. Trust the shares more than the seconds.

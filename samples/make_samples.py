@@ -236,7 +236,7 @@ def s10_other_files(b, w, R, n=300):
     truth(b.lang, 'other-files', card='A11', says='links', cause='links to other workbooks', column='Price list!B:D', formulas=4 * n, linked=3 * n, files=3, on_network=2)
 
 def s11_what_if(b, w, R, n=360):
-    b.calc = ' calcMode="autoNoTable"' if AFTER else ''; s = b.sheet(w['plan'], (18, 14, 12, 12, 4, 12) + (11,) * 24); pay = 5400
+    b.calc = ' calcMode="autoNoTable"' if AFTER else ''; s = b.sheet(w['plan'], (18, 14, 12, 12, 4, 12) + (11,) * 40); pay = 5400
     def model(loan, rate):
         rest = loan; out = []
         for _ in range(n): z = rest * rate / 12; rest = max(0.0, rest + z - pay); out.append((z, rest))
@@ -245,12 +245,12 @@ def s11_what_if(b, w, R, n=360):
     s.line(1, [w['loan'], loan, w['paid'], F('SUM(B6:B%d)' % (n + 5), paid)], [1, 3, 1, 3]); s.line(2, [w['rate'], rate], [1, 5]); s.line(3, [w['payment'], pay], [1, 3]); s.line(5, [w['month'], w['interest'], w['rest']], [1] * 3)
     for i, (z, rest) in enumerate(rows):
         r = i + 6; before = '$B$1' if i == 0 else 'C%d' % (r - 1); s.line(r, [i + 1, F('%s*$B$2/12' % before, z), F('MAX(0,%s+B%d-$B$3)' % (before, r), rest)], [0, 6, 6])
-    s.put(6, 5, F('D1', paid), 1); loans = [500000 + 25000 * i for i in range(24)]; rates = [0.02 + 0.00125 * i for i in range(30)]
+    s.put(6, 5, F('D1', paid), 1); loans = [500000 + 12500 * i for i in range(40)]; rates = [0.02 + 0.000625 * i for i in range(60)]
     for i, x in enumerate(loans): s.put(7 + i, 5, x, 3)
     for j, y in enumerate(rates):
         s.put(6, 6 + j, y, 5)
-        for i, x in enumerate(loans): v = model(x, y)[1]; s.put(7 + i, 6 + j, F('TABLE(B1,B2)', v, '<f t="dataTable" ref="G6:AD35" dt2D="1" dtr="1" r1="B1" r2="B2"/>') if i == j == 0 else v, 3)
-    truth(b.lang, 'what-if-table', card='A12', says='column, after every change', cause='data table calculates the whole model again', column='Loan plan!G:AD', formulas=2 * n + 2, cells=720, formulas_each_time=720 * (2 * n + 1))
+        for i, x in enumerate(loans): v = model(x, y)[1]; s.put(7 + i, 6 + j, F('TABLE(B1,B2)', v, '<f t="dataTable" ref="G6:AT65" dt2D="1" dtr="1" r1="B1" r2="B2"/>') if i == j == 0 else v, 3)
+    truth(b.lang, 'what-if-table', card='A12', says='column, after every change', cause='data table calculates the whole model again', column='Loan plan!G:AT', formulas=2 * n + 2, cells=2400, formulas_each_time=2400 * (2 * n + 1))
 
 def s12_healthy(b, w, R, n=3000):
     r_ = b.sheet(w['report'], (14, 14)); s = b.sheet(w['orders'], (12, 14, 12, 10, 10, 12)); s.line(1, [w['date'], w['shop'], w['item'], w['pieces'], w['price'], w['value']], [1] * 6); rows = orders(b, w, R, n); g = {}

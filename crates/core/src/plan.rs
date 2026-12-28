@@ -253,6 +253,8 @@ pub struct Maker<'a> {
     words: [(u64, u64); 2],
     search_index: Option<bool>,
     compare_index: Option<bool>,
+    /// The program is the one in which the lines for single functions were measured.
+    mac: bool,
 }
 
 fn mix(h: u64, x: u64) -> u64 {
@@ -284,6 +286,11 @@ fn near(mut e: End) -> End {
 pub fn index_known(tables: &Tables, since: P, version: Version) -> Option<bool> {
     let from = tables.price(since).call.lo;
     match version {
+        // The lines for single functions were measured on a Mac. One with a price for the rows of an index has an index.
+        Version::Mac => {
+            let (name, kind) = if since == P::SinceSearch { (&b"MATCH"[..], Kind::Exact) } else { (&b"COUNTIF"[..], Kind::Equal) };
+            tables.function(name).and_then(|f| tables.kind(f as u32, kind)).map(|l| tables.prices[l].row.hi > 0.0)
+        }
         _ if from <= 0.0 => Some(true),
         Version::Build(b) => Some(b as f64 >= from),
         Version::Old => Some(false),
@@ -307,11 +314,12 @@ impl<'a> Maker<'a> {
             words: [(0, 0); 2],
             search_index: since(P::SinceSearch),
             compare_index: since(P::SinceCompare),
+            mac: version == Version::Mac,
         }
     }
     /// Rules for colours: nobody has seen that the program keeps an index for them, so none is counted on.
     pub fn without_index(&mut self) {
-        (self.search_index, self.compare_index) = (Some(false), Some(false));
+        (self.search_index, self.compare_index, self.mac) = (Some(false), Some(false), false);
     }
     /// The work of a formula that stands in column `g.col` down to `last_row`. Its text is written as seen from column `written` and row `g.row`.
     pub fn make(&mut self, g: &Group, text: &[u8], last_row: u32, written: u16) -> Plan {
@@ -436,6 +444,29 @@ impl<'a> Maker<'a> {
         };
         let c = block(area, self.here.1, self.here.2).c0 as usize - 1;
         self.grid.cells.get(sheet as usize).and_then(|s| s.columns.get(c)).is_some_and(|c| c.texts > c.numbers)
+    }
+    /// The part of a list that holds texts out of formulas, at most.
+    fn made(&self, v: Val) -> f64 {
+        let Val::Area(a) = v else { return 0.0 };
+        let a = &self.plan.areas[a as usize];
+        let sheet = match a.on {
+            Where::Here => self.here.0,
+            Where::Sheet(s) | Where::Sheets(s, _) => s,
+            _ => return 0.0,
+        };
+        let c = block(a, self.here.1, self.here.2);
+        let columns = self.grid.cells.get(sheet as usize).into_iter().flat_map(|s| s.columns.iter().skip(c.c0 as usize - 1).take((c.c1 - c.c0 + 1) as usize));
+        let (made, filled) = columns.fold((0.0, 0.0), |(m, f), c| (m + c.made as f64, f + (c.texts + c.numbers + c.errors) as f64));
+        if filled > 0.0 && made > 0.0 {
+            // The area can be just the part with the formulas.
+            if still(a) && (c.r1 - c.r0) as f64 >= filled {
+                (made / filled).min(1.0)
+            } else {
+                1.0
+            }
+        } else {
+            made.min(1.0)
+        }
     }
     fn ask(&mut self, a: Asked) {
         if !self.plan.asked.contains(&a) {
@@ -1299,13 +1330,17 @@ impl<'a> Maker<'a> {
         let exact = numbers.then(|| line(self, Kind::EqualNumber)).flatten().or_else(|| line(self, kind));
         // An index only exists for lists that stand still, and only in newer versions. The measured lines for "greater than" and for patterns
         // hold for every version.
+        // Excel for the Mac read every cell when it was measured. Microsoft says that Excel for Windows keeps an index here, and nobody has measured that one:
+        // then the line without an index is only the dear end.
+        let no_index = |l: usize| self.tables.prices[l].row.hi <= 0.0;
         let (cheap, dear) = match (exact, self.compare_index) {
             _ if grow => (running, running),
             (Some(l), _) if kind != Kind::Equal => (l, l),
+            (Some(l), _) if self.mac && still => (l, l),
             (_, Some(false)) => (running, running),
             _ if !still => (running, running),
-            (Some(l), Some(true)) => (l, l),
-            (Some(l), None) => (l, running),
+            (Some(l), Some(true)) => (if no_index(l) { P::IndexCompare as usize } else { l }, l),
+            (Some(l), None) => (if no_index(l) { P::IndexCompare as usize } else { l }, running),
             (None, v) => (P::IndexCompare as usize, if v == Some(true) { P::IndexCompare as usize } else { plain }),
         };
         let exact = cheap >= P::Last as usize;
@@ -1314,7 +1349,10 @@ impl<'a> Maker<'a> {
         for v in lists {
             self.asked(v, &often, func, Why::Compare, cheap, dear);
             if !(kind == Kind::Pattern && exact) {
-                self.patterns(v, star, &often, func, Why::Compare);
+                // Texts that a formula has made: in the real program one such list needed nine times as long as typed texts of the same number, and nobody
+                // knows yet why. So the dearest comparison that was measured, the one with a pattern, is its upper border.
+                let made = if kind == Kind::Equal { self.made(v) } else { 0.0 };
+                self.patterns(v, star.max(made), &often, func, Why::Compare);
             }
         }
         for &(what, v, _) in got.iter().filter(|g| g.0 == b's') {

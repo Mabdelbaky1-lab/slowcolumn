@@ -43,6 +43,8 @@ def dear(source, times):
 # Name: prices, cores, more. "slow" and "some" are the measured list on a computer that is so many times slower.
 WAYS = {
     'today': ['--cores', '10'],
+    # The list from before any measurement: the sentences for it stay, because an old Excel and links to other files still rest on it
+    'guess': ['--prices', os.path.join(TOP, 'proof', 'estimated-prices.tsv'), '--cores', '10'],
     'like': ['--prices', like, '--cores', '10', '--unproven'],
     'proof': ['--prices', like, '--cores', '10'],
     'some': ['--prices', machine(like, 20, 200), '--cores', '10', '--unproven'],
